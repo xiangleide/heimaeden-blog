@@ -75,7 +75,13 @@ lint_allow = ["cjk-body"]
 - Reddit：`r/Hugo`、`r/CloudFlare`、`r/webdev`
 - Cloudflare Community
 
-**输出**：3-5 条最常见的踩坑 + 来源链接。
+**§0 搜索结果**（5 条社区锚点 · D24-WebSearch）：
+
+1. **[PaperMod #1559: Cover image broken in non-production mode](https://github.com/adityatelange/hugo-PaperMod/issues/1559)** — HeimaEden 用的就是 PaperMod 主题，e54c7f0 commit 修的 cover path bug 与此 PaperMod upstream 问题同型。本 Spoke 聚焦 body image path，但 cover path 家族根因相同。
+2. **[Hugo Discourse: Hugo does not see static images](https://discourse.gohugo.io/t/hugo-does-not-see-static-images/51890)** — Render-image 钩子只解析 `assets/` 下路径，`static/` 目录的图片 Markdown 引用 `/images/...` 在 production 构建时不会被钩子处理 → 浏览器看到 404。
+3. **[GitHub gohugoio/hugo #12189: Hugo fails to locate page resources and taxonomy terms as of 0.123.x](https://github.com/gohugoio/hugo/issues/12189)** — Hugo v0.123.x 引入的路径解析回归，resources.Get 在某些 edge case 下找不到 Page Bundle 内的资源。HeimaEden Hugo v0.164 仍需注意。
+4. **[Hugo Discourse: Deployed Hugo on GitHub Pages, theme & images missing](https://discourse.gohugo.io/t/deployed-hugo-on-github-pages-theme-images-are-missing/53986)** — `baseURL` 末尾漏 `/` 或 `relURL` 缺失导致 subpath 部署 404。HeimaEden 是 root domain (heimaeden.com) 不直接命中，但 baseURL 末尾 `/` 仍是默认最佳实践。
+5. **[jiangbyte: Hugo 相对路径图片显示问题的分析与解决](https://jiangbyte.github.io/posts/2026/06/05/hugo-相对路径图片显示问题的分析与解决/)** — 中文社区同类问题复盘（2026-06），印证「`assets/` vs `static/` 选错目录 + Markdown 引用绝对路径不一致」是中文 Hugo 用户最常踩的两个坑。
 
 **为什么**：
 1. 实操时对可能的坑有心理预期（避免重复踩 D24 cover path bug）
@@ -202,13 +208,21 @@ lint_allow = ["cjk-body"]
 
 ## 已知问题与社区报告
 
-<留空 — 用户 §0 搜索结果填入 + 实操中遇到的新坑>
+基于 §0 5 条社区锚点（2026-09-01 WebSearch）+ HeimaEden 内部历史：
 
-预期会收录的社区坑（待验证）：
-1. `hugo --gc` 不清理 public/ 同名 stale 文件（D17 已修 S18 spoke）
-2. render-image 钩子路径与 `static/` 直接复制冲突（同类型 D24 e54c7f0 已修）
-3. CF Pages preview branch 与 production 共享 SSL/TLS 导致 redirect 环（Hub cluster §4）
-4. 大图（>1440px）被 srcset 兜底但 size 未优化（D20 image-size 治理）
+1. **PaperMod upstream cover path bug**（[adityatelange/hugo-PaperMod#1559](https://github.com/adityatelange/hugo-PaperMod/issues/1559)）：PaperMod 主题 `cover.html` partial 在 `hugo server` 模式下跳过响应式图分支，`path.Join .RelPermalink .Params.cover.image` 产生 broken URL。**Workaround**：override partial 用 `$cover.Permalink`。HeimaEden 已自定义 `layouts/_partials/cover.html`（per CLAUDE.md §2 目录映射），D24 e54c7f0 修了同型 bug 的 5 篇 cover。
+
+2. **render-image 钩子只解析 `assets/`**（[Hugo Discourse 51890](https://discourse.gohugo.io/t/hugo-does-not-see-static-images/51890)）：Hugo embedded image render hook（v0.123+）按 Page Resource → Global Resource (`assets/`) 顺序解析。`static/` 目录下的图片 Markdown 引用 `/images/...` 在 production 构建时钩子无法解析，silent pass-through → 浏览器 404。**HeimaEden 影响面**：所有图片必须在 `assets/images/<cat>/<slug>/`，**不能用** `static/images/`。
+
+3. **Hugo v0.123.x Page Resource 路径回归**（[gohugoio/hugo#12189](https://github.com/gohugoio/hugo/issues/12189)）：v0.123.x 引入的 `$page.Resources.GetMatch` 在某些 edge case（文件名大小写、Bundle 内子目录）下找不到资源。HeimaEden 当前 Hugo v0.164 仍受影响——见 [S18 Spoke]({{< ref "posts/static-site/hugo-draft-stale-dev-server-fix" >}}) 同族根因。
+
+4. **`baseURL` 末尾 `/` 与 `relURL` 缺失**（[Hugo Discourse 53986](https://discourse.gohugo.io/t/deployed-hugo-on-github-pages-theme-images-are-missing/53986)）：subpath 部署（GitHub Pages project pages）常见坑；HeimaEden 是 root domain 不直接命中，但 baseURL 末尾 `/` 仍是 hard rule。本地 dev 用 `--baseURL http://localhost:1313/`（per `docs/dev-server-baseurl.md`）规避生产 URL 干扰。
+
+5. **中文社区印证**（[jiangbyte 2026-06-05](https://jiangbyte.github.io/posts/2026/06/05/hugo-相对路径图片显示问题的分析与解决/)）：与 §0 第 1 / 第 2 项同类——「`assets/` vs `static/` 选错目录」+「Markdown 引用绝对路径不一致」是中文 Hugo 用户最高频的两个坑。
+
+**HeimaEden 内部关联坑**（不在 §0 但同链路）：
+- `hugo --gc` 不清理 public/ 同名 stale 文件（[S18 Spoke]({{< ref "posts/static-site/hugo-draft-stale-dev-server-fix" >}}) D17 已修）
+- 大图（>1440px）被 srcset 兜底但 size 未优化（D20 image-size 治理）
 
 ---
 
