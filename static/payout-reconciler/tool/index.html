@@ -32,9 +32,12 @@
     header {
       background: var(--card);
       border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
     .nav {
-      max-width: 980px;
+      max-width: 1020px;
       margin: 0 auto;
       padding: 14px 24px;
       display: flex;
@@ -48,10 +51,21 @@
       font-size: 16px;
       color: var(--text);
       text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      display: inline-block;
     }
     .nav-links {
       display: flex;
       gap: 18px;
+      align-items: center;
       font-size: 14px;
       flex-wrap: wrap;
     }
@@ -60,7 +74,7 @@
       text-decoration: none;
       font-weight: 500;
     }
-    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
     main {
       max-width: 980px;
       margin: 28px auto 64px;
@@ -207,12 +221,17 @@
 <body>
   <header>
     <nav class="nav">
-      <a class="brand" href="/payout-reconciler/">HeimaEden Payout Reconciler</a>
+      <a class="brand" href="/payout-reconciler/">
+        <span class="brand-dot"></span>
+        HeimaEden Payout Reconciler
+      </a>
       <div class="nav-links">
-        <a href="/payout-reconciler/">Product Overview</a>
-        <a href="/payout-reconciler/#samples">Sample Export Pack</a>
-        <a href="/payout-reconciler/guides/why-shopify-payout-does-not-match-bank-deposit/">Troubleshooting Guide</a>
-        <a href="/support">Support</a>
+        <a href="/payout-reconciler/">Overview</a>
+        <a class="active" href="/payout-reconciler/tool/">Free CSV Tool</a>
+        <a href="/payout-reconciler/#samples">Sample Pack</a>
+        <a href="/payout-reconciler/#guides">Guides</a>
+        <a href="/payout-reconciler/#pricing">Pricing</a>
+        <a href="/support/">Support</a>
       </div>
     </nav>
   </header>
