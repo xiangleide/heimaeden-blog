@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HeimaEden Payout Reconciler — Shopify Payments to Excel, Xero &amp; QBO CSV</title>
+  <meta name="description" content="Reconcile Shopify Payments bank deposits to the exact cent. Export balanced 2-sheet Excel, Xero Manual Journal CSV, and QuickBooks Online Journal CSV reports for $15/mo flat." />
+  <meta property="og:title" content="HeimaEden Payout Reconciler — Flat-Rate Shopify Payments Reconciliation" />
+  <meta property="og:description" content="Exact-cent two-layer payout reconciliation for Shopify Payments. Unlimited orders for $15/mo flat, 14-day free trial, zero accounting OAuth risk, zero buyer PII." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://heimaeden.com/payout-reconciler/" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #059669;
+      --accent-dark: #047857;
+      --accent-soft: #ecfdf5;
+      --accent-border: #a7f3d0;
+      --border: #e2e8f0;
+      --subtle: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    main {
+      max-width: 1020px;
+      margin: 32px auto 64px;
+      padding: 0 24px;
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 44px 40px;
+      margin-bottom: 24px;
+    }
+    .pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #065f46;
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: 34px;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 740px;
+      margin: 0 0 26px;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { background: var(--subtle); }
+    .trust-strip {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 36px;
+      margin-bottom: 24px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+    }
+    h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+    p, li {
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card-highlight {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+    .price {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 8px 0 4px;
+    }
+    .price small {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .sample-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .sample-link {
+      display: block;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.15s ease;
+    }
+    .sample-link:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .sample-link strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .sample-link span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .callout {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-top: 18px;
+    }
+    .callout strong { color: #065f46; }
+    code {
+      background: var(--subtle);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--text);
+    }
+    footer {
+      max-width: 1020px;
+      margin: 0 auto 48px;
+      padding: 20px 24px 0;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: #64748b;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 640px) {
+      .hero, .section { padding: 24px 20px; }
+      h1 { font-size: 27px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="/payout-reconciler/">
+        <span class="brand-dot"></span>
+        HeimaEden Payout Reconciler
+      </a>
+      <div class="nav-links">
+        <a href="/payout-reconciler/tool/">Free CSV Tool</a>
+        <a href="#samples">Sample Export Pack</a>
+        <a href="#guides">Guides</a>
+        <a href="#pricing">Pricing</a>
+        <a href="/support">Support</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="pill">Flat-Rate $15/mo &bull; Unlimited Orders &bull; 14-Day Free Trial</span>
+      <h1>Match every Shopify Payments bank deposit to the exact cent.</h1>
+      <p class="lead">
+        Sync up to 12 months of Shopify Payments payouts automatically, verify every bank deposit with a transparent two-layer ledger engine, and export balanced reports for <strong>Excel</strong>, <strong>Xero</strong>, and <strong>QuickBooks Online</strong> — without risky accounting OAuth write access or BFCM order-tier price jumps.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" id="primary-install-cta" href="mailto:heimaeden@proton.me?subject=Early%20Access%20%E2%80%94%20HeimaEden%20Payout%20Reconciler">Request Early Access (In Shopify Review)</a>
+        <a class="btn btn-secondary" href="/payout-reconciler/tool/">Try Free Browser CSV Tool</a>
+        <a class="btn btn-secondary" href="#samples">Download Sample Export Pack</a>
+      </div>
+      <div class="trust-strip">
+        <span>&#10003; Exact-cent integer math (no float rounding)</span>
+        <span>&#10003; Protected Customer Data Level 1 (zero buyer PII)</span>
+        <span>&#10003; Zero accounting OAuth write access</span>
+        <span>&#10003; Built for Shopify Payments</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Transparent Two-Layer Reconciliation Engine</h2>
+      <p>Raw Shopify exports break down when reserves, Shopify Capital repayments, hybrid gift cards, or cross-month refunds enter a payout. Payout Reconciler separates bank verification from order-level allocation so your books never show false discrepancies.</p>
+      <div class="grid-2">
+        <div class="card card-highlight">
+          <h3>Layer 1 — Exact Bank Deposit Anchor</h3>
+          <p>Verifies <code>&Sigma; non-TRANSFER balanceTransactions.net === Payout.net</code> down to the exact cent across all 6 ledger buckets: <strong>Charges</strong>, <strong>Refunds</strong>, <strong>Adjustments</strong>, <strong>Reserved Funds</strong>, <strong>Retried Payouts</strong>, and <strong>Capital Advance</strong>.</p>
+        </div>
+        <div class="card">
+          <h3>Layer 2 — Illustrative Order Breakdown</h3>
+          <p>Proportionally allocates <strong>Gross Sales</strong>, <strong>Discounts</strong>, <strong>Shipping</strong>, <strong>Taxes</strong>, <strong>Refunds</strong>, and <strong>Processing Fees</strong>. Any gift card split or cross-period remainder goes into an explicit <code>Unallocated / Other</code> line so every journal stays 100% balanced.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="samples">
+      <h2>No-Login Sample Export Pack (Inspect Before Installing)</h2>
+      <p>Accountants and bookkeepers can verify our exact column headers, numeric formatting, formula-injection sanitization, and debit/credit balance before ever connecting a store. All 4 files below were generated directly by our reconciliation engine using anonymized sample data:</p>
+      <div class="sample-list">
+        <a class="sample-link" href="/payout-reconciler/samples/shopify-payouts-2026-12.xlsx" download>
+          <strong>Accountant Excel (.xlsx)</strong>
+          <span>2-sheet workbook: Summary + Transaction Ledger, pure numeric cells</span>
+        </a>
+        <a class="sample-link" href="/payout-reconciler/samples/shopify-payouts-2026-12-xero.csv" download>
+          <strong>Xero Manual Journal CSV</strong>
+          <span>Official *Narration, *Date, *AccountCode, *TaxRate, *Amount headers</span>
+        </a>
+        <a class="sample-link" href="/payout-reconciler/samples/shopify-payouts-2026-12-qbo.csv" download>
+          <strong>QuickBooks Online Journal CSV</strong>
+          <span>Balanced multi-line Journal Entry import with Shopify Clearing Account</span>
+        </a>
+        <a class="sample-link" href="/payout-reconciler/samples/shopify-payouts-2026-12-transactions.csv" download>
+          <strong>Generic Transaction CSV</strong>
+          <span>Flat transaction audit log for custom ERP or spreadsheet workflows</span>
+        </a>
+      </div>
+      <div class="callout">
+        <strong>Standard Accounting Workflow (Shopify Clearing Account):</strong>
+        Each Xero and QBO journal debits <code>Shopify Clearing Account</code> for the exact net bank deposit. When the payout hits your bank feed, match that bank deposit to <code>Shopify Clearing Account</code> so the clearing balance nets to <code>0.00</code> — eliminating duplicate revenue or duplicate deposit entries.
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <h2>Simple Flat-Rate Pricing — Unlimited Order Volume</h2>
+      <p>No surprise upgrades during Black Friday / Cyber Monday. All paid subscriptions are billed natively through Shopify with a 14-day free trial and one-click cancellation inside the app.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Free Preview</h3>
+          <div class="price">$0 <small>/ month</small></div>
+          <ul>
+            <li>Auto-sync Last 12 Months of Shopify Payments payouts</li>
+            <li>Inspect Layer 1 &amp; Layer 2 breakdowns in-app</li>
+            <li>Interactive Sample Preview mode</li>
+          </ul>
+        </div>
+        <div class="card card-highlight">
+          <h3>Pro Flat Monthly</h3>
+          <div class="price">$15 <small>/ month</small></div>
+          <ul>
+            <li><strong>14-day free trial</strong></li>
+            <li>Unlimited orders &amp; unlimited payouts</li>
+            <li>All 4 export formats (Single + Full-Month Bundle)</li>
+            <li>Custom Chart of Accounts names</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Pro Flat Annual</h3>
+          <div class="price">$144 <small>/ year ($12/mo)</small></div>
+          <ul>
+            <li><strong>14-day free trial</strong> &bull; Save 20%</li>
+            <li>Unlimited orders &amp; unlimited payouts</li>
+            <li>All 4 export formats (Single + Full-Month Bundle)</li>
+            <li>Custom Chart of Accounts names</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="guides">
+      <h2>Troubleshooting Guides &amp; Free Tool</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3><a href="/payout-reconciler/tool/" style="color: var(--accent); text-decoration: none;">Free Payout CSV Summarizer &rarr;</a></h3>
+          <p>Drop a raw Shopify Payout Transactions CSV directly in your browser (zero server upload) to verify Layer 1 totals in 3 seconds.</p>
+        </div>
+        <div class="card">
+          <h3><a href="/payout-reconciler/guides/why-shopify-payout-does-not-match-bank-deposit/" style="color: var(--accent); text-decoration: none;">Why Payouts Don't Match Sales Reports &rarr;</a></h3>
+          <p>How settlement timing, Reserved Funds, Shopify Capital repayments, and cross-month refunds create bank deposit gaps.</p>
+        </div>
+        <div class="card">
+          <h3><a href="/payout-reconciler/guides/import-shopify-payouts-xero-quickbooks-csv/" style="color: var(--accent); text-decoration: none;">Import Payouts to Xero &amp; QBO via CSV &rarr;</a></h3>
+          <p>Step-by-step Clearing Account journal setup for Xero Manual Journals and QuickBooks Online Journal Entries without OAuth risk.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Frequently Asked Questions</h2>
+      <p><strong>Does this app connect to QuickBooks Online or Xero via OAuth to push entries automatically?</strong><br />
+      No — by design. Many merchants and bookkeepers prefer not to grant third-party apps write access to a live general ledger. We verify every payout to the exact cent and export balanced Xero Manual Journal CSV, QuickBooks Online Journal Entry CSV, and 2-sheet Excel files you control.</p>
+
+      <p><strong>What happens when an order uses Gift Cards + Shopify Payments, or has a partial manual refund?</strong><br />
+      Layer 1 locks strictly onto your Shopify Payments ledger so your bank deposit match is always 100% exact. Layer 2 allocates sales, discounts, shipping, and taxes proportionally and routes any hybrid-payment or cross-period remainder into an explicit <code>Unallocated / Other</code> line.</p>
+
+      <p><strong>Do you access buyer personal data?</strong><br />
+      No. HeimaEden Payout Reconciler operates strictly at Shopify Protected Customer Data Level 1 — we never query, log, or store buyer names, emails, phone numbers, or shipping/billing addresses.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      <a href="/payout-reconciler/tool/">Free CSV Tool</a> &nbsp;|&nbsp;
+      <a href="/support">Support &amp; Quick Start</a> &nbsp;|&nbsp;
+      <a href="/privacy">Privacy Policy</a> &nbsp;|&nbsp;
+      <a href="mailto:heimaeden@proton.me">heimaeden@proton.me</a> &nbsp;|&nbsp;
+      &copy; 2026 HeimaEden
+    </p>
+    <p>Shopify, Shopify Payments, Xero, and QuickBooks Online are trademarks of their respective owners. HeimaEden Payout Reconciler is an independent app by HeimaEden and is not affiliated with or endorsed by Shopify Inc., Xero Limited, or Intuit Inc.</p>
+  </footer>
+
+  <script>
+    // Single constant to swap in the live Shopify App Store URL once approved:
+    const APP_STORE_URL = "";
+    if (APP_STORE_URL) {
+      const cta = document.getElementById("primary-install-cta");
+      if (cta) {
+        cta.href = APP_STORE_URL;
+        cta.textContent = "Install on Shopify App Store (14-Day Free Trial)";
+      }
+    }
+  </script>
+</body>
+</html>

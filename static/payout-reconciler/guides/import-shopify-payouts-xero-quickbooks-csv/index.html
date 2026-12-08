@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Import Shopify Payouts into Xero &amp; QuickBooks Online via CSV — HeimaEden</title>
+  <meta name="description" content="Step-by-step accounting workflow for importing balanced Shopify Payments payout journals into Xero and QuickBooks Online using a Shopify Clearing Account — without risky accounting OAuth write access." />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #059669; --border: #e2e8f0; --soft: #ecfdf5; --soft-border: #a7f3d0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); }
+    .nav { max-width: 820px; margin: 0 auto; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand { font-weight: 700; color: var(--text); text-decoration: none; }
+    .nav-links { display: flex; gap: 16px; font-size: 14px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 500; }
+    .nav-links a:hover { color: var(--accent); }
+    article { max-width: 820px; margin: 32px auto 64px; padding: 36px 40px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; }
+    h1 { margin: 0 0 10px; font-size: 29px; line-height: 1.25; letter-spacing: -0.02em; }
+    h2 { margin-top: 28px; font-size: 20px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    p, li { color: var(--muted); font-size: 15.5px; }
+    .meta { font-size: 13px; color: #64748b; margin-bottom: 20px; }
+    .box { background: var(--soft); border: 1px solid var(--soft-border); border-radius: 10px; padding: 16px 20px; margin: 22px 0; }
+    .box strong { color: #065f46; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 10px; overflow-x: auto; font-size: 13px; line-height: 1.5; }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 5px; font-size: 13.5px; color: var(--text); }
+    pre code { background: transparent; color: inherit; padding: 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 13px; color: #64748b; }
+    @media (max-width: 640px) { article { margin: 16px; padding: 24px 20px; } h1 { font-size: 24px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="/payout-reconciler/">HeimaEden Payout Reconciler</a>
+      <div class="nav-links">
+        <a href="/payout-reconciler/tool/">Free CSV Tool</a>
+        <a href="/payout-reconciler/guides/why-shopify-payout-does-not-match-bank-deposit/">Mismatch Guide</a>
+        <a href="/support">Support</a>
+      </div>
+    </nav>
+  </header>
+
+  <article>
+    <h1>How to Import Shopify Payouts into Xero &amp; QuickBooks Online Using a Clearing Account</h1>
+    <div class="meta">Accounting Workflow Guide &bull; Updated December 2026 &bull; 5 min read</div>
+
+    <p>Many small Shopify stores and independent bookkeepers want clean, reconciled accounting entries in Xero or QuickBooks Online without paying $29–$89+/month for order-tiered OAuth sync tools — and without granting third-party apps write access to a live general ledger.</p>
+
+    <h2>Step 1: Create One "Shopify Clearing Account"</h2>
+    <p>In your Chart of Accounts (Xero or QuickBooks Online), add a single Current Asset / Bank Clearing account named <code>Shopify Clearing Account</code>. Why? Because your bank feed already imports the net cash deposit from Shopify. If your journal debited your checking account directly, you would double-count cash.</p>
+    <ul>
+      <li><strong>The Journal Entry</strong> records Gross Sales, Shipping, Sales Tax, Discounts, Refunds, Processing Fees, and <strong>Debits</strong> <code>Shopify Clearing Account</code> for the exact net payout amount.</li>
+      <li><strong>The Bank Feed</strong> receives the real bank deposit from Shopify and categorizes/matches it as a <strong>Credit</strong> to <code>Shopify Clearing Account</code>.</li>
+      <li><strong>Result:</strong> <code>Shopify Clearing Account</code> nets to <code>0.00</code> after every payout, proving to the penny that your books match your bank.</li>
+    </ul>
+
+    <h2>Step 2: Xero Manual Journal CSV Format</h2>
+    <p>Xero accepts multi-line journals via <em>Accounting &rarr; Manual Journals &rarr; Import</em>. Use Xero's exact official header row so Xero parses every payout with zero errors:</p>
+    <pre><code>*Narration,*Date,Description,*AccountCode,*TaxRate,*Amount
+Shopify Payout #9900001001,2026-12-03,Gross Sales,Shopify Gross Sales,Tax Exempt,-300.00
+Shopify Payout #9900001001,2026-12-03,Discounts,Shopify Discounts,Tax Exempt,20.00
+Shopify Payout #9900001001,2026-12-03,Shipping Income,Shopify Shipping Income,Tax Exempt,-25.00
+Shopify Payout #9900001001,2026-12-03,Sales Tax Collected,Sales Tax Payable,Tax Exempt,-26.40
+Shopify Payout #9900001001,2026-12-03,Processing Fees,Shopify Processing Fees,Tax Exempt,10.21
+Shopify Payout #9900001001,2026-12-03,Net Payout Clearing,Shopify Clearing Account,Tax Exempt,256.39</code></pre>
+    <p><em>Tip:</em> In Xero Manual Journal CSVs, credits are negative numbers and debits are positive numbers, and every journal's <code>*Amount</code> column must sum to <code>0.00</code>.</p>
+
+    <h2>Step 3: QuickBooks Online Journal Entry CSV Format</h2>
+    <p>QuickBooks Online natively imports multi-line journal entries via <em>Settings &#9881; &rarr; Import Data &rarr; Journal Entries</em>. Group all lines of a payout under the same <code>JournalNo</code> and <code>JournalDate</code>, with separate <code>Debits</code> and <code>Credits</code> columns that sum to the exact same total.</p>
+
+    <div class="box">
+      <strong>Download Ready-to-Test Sample Files (Zero Login):</strong><br />
+      Inspect our verified <a href="/payout-reconciler/samples/shopify-payouts-2026-12-xero.csv" download>Xero Manual Journal CSV</a>, <a href="/payout-reconciler/samples/shopify-payouts-2026-12-qbo.csv" download>QuickBooks Online Journal CSV</a>, and <a href="/payout-reconciler/samples/shopify-payouts-2026-12.xlsx" download>2-Sheet Accountant Excel (.xlsx)</a> — or visit the <a href="/payout-reconciler/">HeimaEden Payout Reconciler overview</a> to see how you can automate 12 months of payouts for $15/mo flat.
+    </div>
+
+    <footer>
+      <p>
+        Related: <a href="/payout-reconciler/guides/why-shopify-payout-does-not-match-bank-deposit/">Why Your Shopify Payout Doesn't Match Your Sales Report &rarr;</a>
+      </p>
+    </footer>
+  </article>
+</body>
+</html>

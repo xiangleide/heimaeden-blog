@@ -1,0 +1,9 @@
+Transaction Date,Type,Order,Card Brand,Card Source,Payout Status,Payout Date,Available On,Amount,Fee,Net,Checkout,Payment Method Name,Presentment Amount,Presentment Currency,Currency,Payout ID
+2026-12-01 09:14:22 -0500,charge,#1041,visa,online,paid,2026-12-03,2026-12-03,180.00,5.52,174.48,chk_1041,shopify_payments,180.00,USD,USD,9900001001
+2026-12-01 11:30:05 -0500,charge,#1042,mastercard,online,paid,2026-12-03,2026-12-03,151.40,4.69,146.71,chk_1042,shopify_payments,151.40,USD,USD,9900001001
+2026-12-02 14:22:18 -0500,refund,#1038,visa,online,paid,2026-12-03,2026-12-03,-64.80,0.00,-64.80,chk_1038,shopify_payments,-64.80,USD,USD,9900001001
+2026-12-03 06:00:00 -0500,transfer,,,,paid,2026-12-03,2026-12-03,-256.39,0.00,-256.39,,,,,USD,9900001001
+2026-11-29 10:05:11 -0500,charge,#1039,amex,online,paid,2026-12-01,2026-12-01,240.00,7.26,232.74,chk_1039,shopify_payments,240.00,USD,USD,9900001002
+2026-11-29 16:40:00 -0500,adjustment,#1021,,,paid,2026-12-01,2026-12-01,-15.00,0.00,-15.00,,shopify_payments,-15.00,USD,USD,9900001002
+2026-11-30 08:15:00 -0500,reserved_funds,,,,paid,2026-12-01,2026-12-01,-45.00,0.00,-45.00,,shopify_payments,-45.00,USD,USD,9900001002
+2026-12-01 06:00:00 -0500,transfer,,,,paid,2026-12-01,2026-12-01,-172.74,0.00,-172.74,,,,,USD,9900001002

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why Your Shopify Payout Doesn't Match Your Sales Report or Bank Deposit — HeimaEden</title>
+  <meta name="description" content="Learn the 5 accounting reasons Shopify Payments bank deposits rarely equal your Shopify Sales Report: settlement timing, Reserved Funds, Shopify Capital repayments, cross-month refunds, and hybrid gift cards." />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #059669; --border: #e2e8f0; --soft: #ecfdf5; --soft-border: #a7f3d0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); }
+    .nav { max-width: 820px; margin: 0 auto; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand { font-weight: 700; color: var(--text); text-decoration: none; }
+    .nav-links { display: flex; gap: 16px; font-size: 14px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 500; }
+    .nav-links a:hover { color: var(--accent); }
+    article { max-width: 820px; margin: 32px auto 64px; padding: 36px 40px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; }
+    h1 { margin: 0 0 10px; font-size: 29px; line-height: 1.25; letter-spacing: -0.02em; }
+    h2 { margin-top: 28px; font-size: 20px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    p, li { color: var(--muted); font-size: 15.5px; }
+    .meta { font-size: 13px; color: #64748b; margin-bottom: 20px; }
+    .box { background: var(--soft); border: 1px solid var(--soft-border); border-radius: 10px; padding: 16px 20px; margin: 22px 0; }
+    .box strong { color: #065f46; }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 5px; font-size: 13.5px; color: var(--text); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 13px; color: #64748b; }
+    @media (max-width: 640px) { article { margin: 16px; padding: 24px 20px; } h1 { font-size: 24px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="/payout-reconciler/">HeimaEden Payout Reconciler</a>
+      <div class="nav-links">
+        <a href="/payout-reconciler/tool/">Free CSV Tool</a>
+        <a href="/payout-reconciler/guides/import-shopify-payouts-xero-quickbooks-csv/">Xero &amp; QBO Guide</a>
+        <a href="/support">Support</a>
+      </div>
+    </nav>
+  </header>
+
+  <article>
+    <h1>Why Your Shopify Payout Doesn't Match Your Sales Report or Bank Deposit</h1>
+    <div class="meta">Accounting Troubleshooting Guide &bull; Updated December 2026 &bull; 4 min read</div>
+
+    <p>Every month-end, thousands of Shopify merchants open their bank statement, compare the total Shopify Payments deposits against Shopify's <strong>Total Sales</strong> report, and see a mysterious gap. The money isn't missing — you are comparing two different accounting objects (order accrual vs. payment gateway settlement).</p>
+
+    <h2>1. Settlement Timing vs. Order Date</h2>
+    <p>Shopify's Sales Report groups orders by the date the customer checked out. Shopify Payments payouts group transactions by the date funds settle into your bank account (typically 2–4 business days later). Orders placed on the 29th–31st of the month appear in this month's sales report, but their cash lands in next month's bank deposit.</p>
+
+    <h2>2. Processing Fees, Refunds, and Disputes Are Netted Out</h2>
+    <p>Bank deposits are always <strong>net cash</strong>. Shopify deducts credit card processing fees, customer refunds, and chargeback dispute fees directly from the payout before sending the transfer to your bank.</p>
+
+    <h2>3. Reserved Funds and Shopify Capital Repayments</h2>
+    <p>Two of the most commonly missed lines in raw Shopify exports are:</p>
+    <ul>
+      <li><strong>Reserved Funds (<code>reserved_funds</code>):</strong> Temporary rolling holds or releases that reduce or increase a specific payout without changing your order sales total.</li>
+      <li><strong>Shopify Capital Repayments:</strong> Daily percentage remittances automatically withheld from your payout. These are liability repayments, <em>not</em> sales reductions or merchant fees.</li>
+    </ul>
+
+    <h2>4. Cross-Month Refunds and Partial Manual Refunds</h2>
+    <p>When a customer returns an item in December from an order placed in October, the negative refund hits your December payout. If you try to reconcile December solely by downloading December's Orders CSV, the original October order is missing — leaving an unexplained variance.</p>
+
+    <h2>5. Gift Cards &amp; Hybrid Payments</h2>
+    <p>When a customer pays $100 using a $40 gift card and $60 on Visa via Shopify Payments, only $60 enters the Shopify Payments payout. Treating the full $100 order breakdown as cash received will overstate your payout by $40.</p>
+
+    <h2>The Clean Fix: Two-Layer Reconciliation</h2>
+    <p>Instead of forcing your Sales Report to equal your bank account, reconcile in two explicit layers:</p>
+    <ol>
+      <li><strong>Layer 1 (Exact Bank Anchor):</strong> Sum all non-<code>transfer</code> rows in your Shopify Payments payout transactions across <em>Charges</em>, <em>Refunds</em>, <em>Adjustments</em>, <em>Reserved Funds</em>, <em>Retried Payouts</em>, and <em>Shopify Capital</em>. This sum must equal your bank deposit to the exact cent: <code>&Sigma; non-TRANSFER net === Payout Net</code>.</li>
+      <li><strong>Layer 2 (Order Allocation):</strong> Proportionally split the payout into Gross Sales, Discounts, Shipping, Taxes, Refunds, and Processing Fees, routing any hybrid gift-card or cross-period remainder into an explicit <code>Unallocated / Other</code> line so your accounting journal stays balanced.</li>
+    </ol>
+
+    <div class="box">
+      <strong>Verify Your Own Payout CSV Right Now (Free, Browser-Only):</strong><br />
+      Export a Payout Transactions CSV from <em>Shopify Admin &rarr; Finances &rarr; Payouts</em> and drop it into our <a href="/payout-reconciler/tool/">Free Client-Side Payout CSV Summarizer</a> (zero server upload) to verify Layer 1 totals in 3 seconds — or check out <a href="/payout-reconciler/">HeimaEden Payout Reconciler</a> to automate 12 months of two-layer payouts and export balanced Excel, Xero, and QuickBooks Online CSVs.
+    </div>
+
+    <footer>
+      <p>
+        Next guide: <a href="/payout-reconciler/guides/import-shopify-payouts-xero-quickbooks-csv/">How to Import Shopify Payouts into Xero &amp; QuickBooks Online Using a Clearing Account &rarr;</a>
+      </p>
+    </footer>
+  </article>
+</body>
+</html>

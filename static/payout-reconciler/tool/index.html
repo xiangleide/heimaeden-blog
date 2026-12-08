@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Shopify Payout CSV Summarizer (100% Client-Side) — HeimaEden</title>
+  <meta name="description" content="Verify your Shopify Payments Payout Transactions CSV directly in your browser with zero server uploads. Exact-cent Layer 1 totals across charges, refunds, reserves, Capital, and fees." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #059669;
+      --accent-dark: #047857;
+      --accent-soft: #ecfdf5;
+      --accent-border: #a7f3d0;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #92400e;
+      --border: #e2e8f0;
+      --subtle: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 14px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    main {
+      max-width: 980px;
+      margin: 28px auto 64px;
+      padding: 0 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 20px;
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.02em; }
+    h2 { margin: 0 0 12px; font-size: 19px; }
+    p, li { color: var(--muted); font-size: 15px; }
+    .privacy-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #065f46;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .dropzone {
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 32px 20px;
+      text-align: center;
+      background: var(--bg);
+      transition: border-color 0.15s ease, background 0.15s ease;
+      cursor: pointer;
+    }
+    .dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary { background: var(--card); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { background: var(--subtle); }
+    .error-box {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-size: 14px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 22px; font-weight: 700; color: var(--text); margin-top: 4px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { background: var(--bg); font-weight: 600; color: var(--text); }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .badge-ok {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #065f46;
+      border: 1px solid var(--accent-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-warn {
+      display: inline-block;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .upgrade-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-top: 20px;
+    }
+    .upgrade-box strong { color: var(--warn-text); }
+    .hidden { display: none; }
+    footer {
+      max-width: 980px;
+      margin: 0 auto 48px;
+      padding: 20px 24px 0;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: #64748b;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    @media (max-width: 640px) {
+      .card { padding: 20px 16px; }
+      table { display: block; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="/payout-reconciler/">HeimaEden Payout Reconciler</a>
+      <div class="nav-links">
+        <a href="/payout-reconciler/">Product Overview</a>
+        <a href="/payout-reconciler/#samples">Sample Export Pack</a>
+        <a href="/payout-reconciler/guides/why-shopify-payout-does-not-match-bank-deposit/">Troubleshooting Guide</a>
+        <a href="/support">Support</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <span class="privacy-badge">&#128274; 100% Client-Side &bull; Zero Server Upload &bull; Exact Integer-Cent Math</span>
+      <h1>Free Shopify Payout CSV Summarizer</h1>
+      <p>
+        Drop a raw Shopify Payments <strong>Payout Transactions CSV</strong> exported from <em>Shopify Admin &rarr; Finances &rarr; Payouts &rarr; Export</em>. Everything runs locally in your browser to summarize Layer 1 ledger buckets (Charges, Refunds, Adjustments, Reserves, Capital, Fees) and automatically exclude <code>transfer</code> bank payout rows.
+      </p>
+
+      <div class="dropzone" id="dropzone">
+        <strong>Drop your Shopify Payout Transactions CSV here</strong>
+        <p style="margin: 6px 0 0; font-size: 14px;">Your file stays inside your browser memory and is never uploaded.</p>
+        <input type="file" id="csvFileInput" accept=".csv,text/csv" class="hidden" />
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="chooseFileBtn">Choose CSV File</button>
+          <button type="button" class="btn btn-secondary" id="loadSampleBtn">Load Sample Payout CSV</button>
+        </div>
+      </div>
+
+      <div id="errorBox" class="error-box"></div>
+    </section>
+
+    <section class="card hidden" id="resultsSection">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;">
+        <h2 style="margin: 0;" id="resultsTitle">Layer 1 Summary</h2>
+        <button type="button" class="btn btn-secondary" id="downloadCsvBtn">Download Clean Summary CSV</button>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <h3 style="margin: 18px 0 6px;">Layer 1 — Ledger Buckets (Non-Transfer Rows)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Bucket</th>
+            <th class="num">Count</th>
+            <th class="num">Gross</th>
+            <th class="num">Fee</th>
+            <th class="num">Net</th>
+          </tr>
+        </thead>
+        <tbody id="bucketsBody"></tbody>
+      </table>
+
+      <h3 style="margin: 24px 0 6px;">Per-Payout Verification</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Payout ID</th>
+            <th>Date</th>
+            <th class="num">Transactions</th>
+            <th class="num">Calculated Ledger Net</th>
+            <th class="num">Bank Transfer Anchor</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="payoutsBody"></tbody>
+      </table>
+
+      <div class="upgrade-box">
+        <strong>Why aren't Gross Sales, Discounts, Shipping, and Sales Tax shown here?</strong>
+        <p style="margin: 8px 0 12px; color: #78350f;">
+          Shopify's raw Payout Transactions CSV does not include order-level shipping, tax, or discount columns — and cross-month refunds often reference orders outside a single month's export. <strong>HeimaEden Payout Reconciler</strong> connects natively via Shopify Admin GraphQL (12-month history, zero buyer PII) to break down every payout into Layer 1 + Layer 2 and export balanced Xero, QuickBooks Online, and 2-sheet Excel files in one click for <strong>$15/mo flat (unlimited orders)</strong>.
+        </p>
+        <a class="btn btn-primary" href="/payout-reconciler/">Explore Automated Shopify App &amp; Sample Pack &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      <a href="/payout-reconciler/">Product Overview</a> &nbsp;|&nbsp;
+      <a href="/support">Support</a> &nbsp;|&nbsp;
+      <a href="/privacy">Privacy Policy</a> &nbsp;|&nbsp;
+      &copy; 2026 HeimaEden
+    </p>
+  </footer>
+
+  <script src="/payout-reconciler/tool/reconcile-csv.js"></script>
+  <script>
+    (function () {
+      const dropzone = document.getElementById("dropzone");
+      const fileInput = document.getElementById("csvFileInput");
+      const chooseFileBtn = document.getElementById("chooseFileBtn");
+      const loadSampleBtn = document.getElementById("loadSampleBtn");
+      const errorBox = document.getElementById("errorBox");
+      const resultsSection = document.getElementById("resultsSection");
+      const resultsTitle = document.getElementById("resultsTitle");
+      const kpiGrid = document.getElementById("kpiGrid");
+      const bucketsBody = document.getElementById("bucketsBody");
+      const payoutsBody = document.getElementById("payoutsBody");
+      const downloadCsvBtn = document.getElementById("downloadCsvBtn");
+
+      let lastResult = null;
+
+      function showError(msg) {
+        errorBox.textContent = msg;
+        errorBox.style.display = "block";
+        resultsSection.classList.add("hidden");
+      }
+
+      function clearError() {
+        errorBox.style.display = "none";
+        errorBox.textContent = "";
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderResult(result, label) {
+        lastResult = result;
+        clearError();
+        resultsTitle.textContent = "Layer 1 Summary — " + label + " (" + result.currency + ")";
+
+        const statusBadge =
+          result.isReconciled === true
+            ? '<span class="badge-ok">Exact Match (Diff 0.00)</span>'
+            : result.isReconciled === false
+              ? '<span class="badge-warn">Diff: ' + escapeHtml(result.diff) + "</span>"
+              : '<span class="badge-ok">Summarized (No Transfer Row)</span>';
+
+        kpiGrid.innerHTML = [
+          '<div class="kpi"><div class="kpi-label">Calculated Ledger Net</div><div class="kpi-value">' + escapeHtml(result.currency + " " + result.totalNet) + "</div></div>",
+          '<div class="kpi"><div class="kpi-label">Processing Fees</div><div class="kpi-value">' + escapeHtml(result.currency + " " + result.totalFee) + "</div></div>",
+          '<div class="kpi"><div class="kpi-label">Transactions / Payouts</div><div class="kpi-value">' + result.nonTransferCount + " / " + result.payouts.length + "</div></div>",
+          '<div class="kpi"><div class="kpi-label">Transfer Anchor Check</div><div style="margin-top: 8px;">' + statusBadge + "</div></div>",
+        ].join("");
+
+        bucketsBody.innerHTML = result.buckets
+          .map(function (b) {
+            return (
+              "<tr>" +
+              "<td>" + escapeHtml(b.label) + "</td>" +
+              '<td class="num">' + b.count + "</td>" +
+              '<td class="num">' + escapeHtml(b.gross) + "</td>" +
+              '<td class="num">' + escapeHtml(b.fee) + "</td>" +
+              '<td class="num"><strong>' + escapeHtml(b.net) + "</strong></td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+
+        payoutsBody.innerHTML = result.payouts
+          .map(function (p) {
+            const pBadge =
+              p.isReconciled === true
+                ? '<span class="badge-ok">Reconciled</span>'
+                : p.isReconciled === false
+                  ? '<span class="badge-warn">Diff ' + escapeHtml(p.diff) + "</span>"
+                  : '<span class="badge-ok">Summarized</span>';
+            return (
+              "<tr>" +
+              "<td>#" + escapeHtml(p.payoutId) + "</td>" +
+              "<td>" + escapeHtml(p.payoutDate || "—") + "</td>" +
+              '<td class="num">' + p.nonTransferCount + "</td>" +
+              '<td class="num">' + escapeHtml(result.currency + " " + p.ledgerNet) + "</td>" +
+              '<td class="num">' + escapeHtml(p.bankDeposit !== null ? result.currency + " " + p.bankDeposit : "—") + "</td>" +
+              "<td>" + pBadge + "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+
+        resultsSection.classList.remove("hidden");
+        resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function processCsvText(text, label) {
+        try {
+          const result = window.PayoutCsvEngine.summarizePayoutCsv(text);
+          renderResult(result, label);
+        } catch (err) {
+          showError(err instanceof Error ? err.message : "Failed to parse CSV file.");
+        }
+      }
+
+      function handleFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          processCsvText(String(e.target.result || ""), file.name);
+        };
+        reader.onerror = function () {
+          showError("Could not read the selected file.");
+        };
+        reader.readAsText(file);
+      }
+
+      chooseFileBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        fileInput.click();
+      });
+
+      dropzone.addEventListener("click", function () {
+        fileInput.click();
+      });
+
+      fileInput.addEventListener("change", function () {
+        if (fileInput.files && fileInput.files[0]) {
+          handleFile(fileInput.files[0]);
+        }
+      });
+
+      dropzone.addEventListener("dragover", function (e) {
+        e.preventDefault();
+        dropzone.classList.add("dragover");
+      });
+
+      dropzone.addEventListener("dragleave", function () {
+        dropzone.classList.remove("dragover");
+      });
+
+      dropzone.addEventListener("drop", function (e) {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      loadSampleBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        fetch("/payout-reconciler/samples/sample-raw-payout-transactions.csv")
+          .then(function (res) {
+            if (!res.ok) throw new Error("Could not load sample CSV.");
+            return res.text();
+          })
+          .then(function (text) {
+            processCsvText(text, "Sample Shopify Payout CSV");
+          })
+          .catch(function (err) {
+            showError(err instanceof Error ? err.message : "Failed to load sample CSV.");
+          });
+      });
+
+      downloadCsvBtn.addEventListener("click", function () {
+        if (!lastResult) return;
+        const csv = window.PayoutCsvEngine.buildSummaryCsv(lastResult);
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "shopify-payout-layer1-summary.csv";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+    })();
+  </script>
+</body>
+</html>
