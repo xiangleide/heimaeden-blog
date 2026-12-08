@@ -204,14 +204,16 @@
     .upgrade-box strong { color: var(--warn-text); }
     .hidden { display: none; }
     footer {
-      max-width: 980px;
+      max-width: 1020px;
       margin: 0 auto 48px;
       padding: 20px 24px 0;
       border-top: 1px solid var(--border);
       font-size: 13px;
       color: #64748b;
     }
+    footer p { font-size: 13px; color: #64748b; margin: 6px 0; }
     footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
     @media (max-width: 640px) {
       .card { padding: 20px 16px; }
       table { display: block; overflow-x: auto; }
@@ -306,11 +308,15 @@
 
   <footer>
     <p>
-      <a href="/payout-reconciler/">Product Overview</a> &nbsp;|&nbsp;
-      <a href="/support">Support</a> &nbsp;|&nbsp;
-      <a href="/privacy">Privacy Policy</a> &nbsp;|&nbsp;
+      <a href="/payout-reconciler/">Overview</a> &nbsp;|&nbsp;
+      <a href="/payout-reconciler/tool/">Free CSV Tool</a> &nbsp;|&nbsp;
+      <a href="/payout-reconciler/#samples">Sample Pack</a> &nbsp;|&nbsp;
+      <a href="/support/">Support</a> &nbsp;|&nbsp;
+      <a href="/privacy/">Privacy Policy</a> &nbsp;|&nbsp;
+      <a href="mailto:heimaeden@proton.me">heimaeden@proton.me</a> &nbsp;|&nbsp;
       &copy; 2026 HeimaEden
     </p>
+    <p>Shopify, Shopify Payments, Xero, and QuickBooks Online are trademarks of their respective owners. HeimaEden Payout Reconciler is an independent app by HeimaEden and is not affiliated with or endorsed by Shopify Inc., Xero Limited, or Intuit Inc.</p>
   </footer>
 
   <script src="/payout-reconciler/tool/reconcile-csv.js"></script>

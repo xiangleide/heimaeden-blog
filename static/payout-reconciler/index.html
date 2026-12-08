@@ -156,6 +156,7 @@
       border-radius: 16px;
       padding: 32px 36px;
       margin-bottom: 24px;
+      scroll-margin-top: 76px;
     }
     h2 {
       margin: 0 0 12px;
@@ -412,9 +413,11 @@
 
   <footer>
     <p>
+      <a href="/payout-reconciler/">Overview</a> &nbsp;|&nbsp;
       <a href="/payout-reconciler/tool/">Free CSV Tool</a> &nbsp;|&nbsp;
-      <a href="/support">Support &amp; Quick Start</a> &nbsp;|&nbsp;
-      <a href="/privacy">Privacy Policy</a> &nbsp;|&nbsp;
+      <a href="/payout-reconciler/#samples">Sample Pack</a> &nbsp;|&nbsp;
+      <a href="/support/">Support</a> &nbsp;|&nbsp;
+      <a href="/privacy/">Privacy Policy</a> &nbsp;|&nbsp;
       <a href="mailto:heimaeden@proton.me">heimaeden@proton.me</a> &nbsp;|&nbsp;
       &copy; 2026 HeimaEden
     </p>
@@ -431,6 +434,23 @@
         cta.textContent = "Install on Shopify App Store (14-Day Free Trial)";
       }
     }
+
+    // Sync active top-nav highlight with in-page section hash (#samples, #guides, #pricing)
+    (function () {
+      const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
+      function syncActiveNav() {
+        const hash = window.location.hash;
+        const targetHref =
+          hash === "#samples" || hash === "#guides" || hash === "#pricing"
+            ? "/payout-reconciler/" + hash
+            : "/payout-reconciler/";
+        navLinks.forEach(function (a) {
+          a.classList.toggle("active", a.getAttribute("href") === targetHref);
+        });
+      }
+      syncActiveNav();
+      window.addEventListener("hashchange", syncActiveNav);
+    })();
   </script>
 </body>
 </html>

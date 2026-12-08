@@ -26,7 +26,9 @@
     code { background: #f1f5f9; padding: 2px 6px; border-radius: 5px; font-size: 13.5px; color: var(--text); }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 13px; color: #64748b; }
+    .related { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 14px; color: #64748b; }
+    footer { max-width: 1020px; margin: 0 auto 48px; padding: 20px 24px 0; border-top: 1px solid var(--border); font-size: 13px; color: #64748b; }
+    footer p { font-size: 13px; color: #64748b; margin: 6px 0; }
     @media (max-width: 640px) { article { margin: 16px; padding: 24px 20px; } h1 { font-size: 24px; } }
   </style>
 </head>
@@ -85,11 +87,22 @@
       Export a Payout Transactions CSV from <em>Shopify Admin &rarr; Finances &rarr; Payouts</em> and drop it into our <a href="/payout-reconciler/tool/">Free Client-Side Payout CSV Summarizer</a> (zero server upload) to verify Layer 1 totals in 3 seconds — or check out <a href="/payout-reconciler/">HeimaEden Payout Reconciler</a> to automate 12 months of two-layer payouts and export balanced Excel, Xero, and QuickBooks Online CSVs.
     </div>
 
-    <footer>
-      <p>
-        Next guide: <a href="/payout-reconciler/guides/import-shopify-payouts-xero-quickbooks-csv/">How to Import Shopify Payouts into Xero &amp; QuickBooks Online Using a Clearing Account &rarr;</a>
-      </p>
-    </footer>
+    <div class="related">
+      Next guide: <a href="/payout-reconciler/guides/import-shopify-payouts-xero-quickbooks-csv/">How to Import Shopify Payouts into Xero &amp; QuickBooks Online Using a Clearing Account &rarr;</a>
+    </div>
   </article>
+
+  <footer>
+    <p>
+      <a href="/payout-reconciler/">Overview</a> &nbsp;|&nbsp;
+      <a href="/payout-reconciler/tool/">Free CSV Tool</a> &nbsp;|&nbsp;
+      <a href="/payout-reconciler/#samples">Sample Pack</a> &nbsp;|&nbsp;
+      <a href="/support/">Support</a> &nbsp;|&nbsp;
+      <a href="/privacy/">Privacy Policy</a> &nbsp;|&nbsp;
+      <a href="mailto:heimaeden@proton.me">heimaeden@proton.me</a> &nbsp;|&nbsp;
+      &copy; 2026 HeimaEden
+    </p>
+    <p>Shopify, Shopify Payments, Xero, and QuickBooks Online are trademarks of their respective owners. HeimaEden Payout Reconciler is an independent app by HeimaEden and is not affiliated with or endorsed by Shopify Inc., Xero Limited, or Intuit Inc.</p>
+  </footer>
 </body>
 </html>
