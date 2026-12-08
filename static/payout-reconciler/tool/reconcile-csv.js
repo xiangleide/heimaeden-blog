@@ -28,7 +28,7 @@
     const cleaned = String(raw).trim().replace(/,/g, "").replace(/^[^0-9+-]+/, "");
     if (!cleaned) return 0n;
 
-    const match = cleaned.match(/^([+-]?)(\d+)(?:\.(\d+))?$/);
+    const match = cleaned.match(/^([+-]?)[^0-9.+-]*(\d+)(?:\.(\d+))?$/);
     if (!match) return 0n;
 
     const sign = match[1] === "-" ? -1n : 1n;
@@ -119,6 +119,7 @@
     const t = String(rawType || "").trim().toLowerCase();
     if (!t) return "OTHER_ADJUSTMENT";
     if (t === "transfer" || t === "payout" || t === "bank_transfer") return "TRANSFER";
+    if (t.includes("chargeback") || t.includes("dispute")) return "ADJUSTMENTS";
     if (t.includes("charge") || t === "sale") return "CHARGES";
     if (t.includes("refund")) return "REFUNDS";
     if (t.includes("reserve")) return "RESERVED_FUNDS";

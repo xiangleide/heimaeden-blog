@@ -36,6 +36,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
+      line-height: 1.5;
     }
     .nav {
       max-width: 1020px;
@@ -46,6 +47,7 @@
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
+      line-height: 1.5;
     }
     .brand {
       font-weight: 700;
@@ -76,6 +78,7 @@
       font-weight: 500;
     }
     .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .brand:hover, .nav-links a:hover { text-decoration: none; }
     main {
       max-width: 1020px;
       margin: 32px auto 64px;
@@ -255,12 +258,16 @@
       border-top: 1px solid var(--border);
       font-size: 13px;
       color: #64748b;
+      line-height: 1.5;
     }
+    footer p { font-size: 13px; color: #64748b; margin: 6px 0; }
     footer a { color: var(--accent); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
     @media (max-width: 640px) {
+      header { position: static; }
       .hero, .section { padding: 24px 20px; }
       h1 { font-size: 27px; }
+      .cta-row .btn { width: 100%; }
     }
   </style>
 </head>

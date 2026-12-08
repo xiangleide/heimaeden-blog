@@ -9,13 +9,14 @@
     :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #059669; --border: #e2e8f0; --soft: #ecfdf5; --soft-border: #a7f3d0; }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
-    header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
-    .nav { max-width: 1020px; margin: 0 auto; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; line-height: 1.5; }
+    .nav { max-width: 1020px; margin: 0 auto; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; line-height: 1.5; }
     .brand { font-weight: 700; font-size: 16px; color: var(--text); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
     .brand-dot { width: 10px; height: 10px; border-radius: 999px; background: var(--accent); display: inline-block; }
     .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; font-size: 14px; }
     .nav-links a { color: var(--muted); text-decoration: none; font-weight: 500; }
     .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .brand:hover, .nav-links a:hover { text-decoration: none; }
     article { max-width: 820px; margin: 32px auto 64px; padding: 36px 40px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; }
     h1 { margin: 0 0 10px; font-size: 29px; line-height: 1.25; letter-spacing: -0.02em; }
     h2 { margin-top: 28px; font-size: 20px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
@@ -29,9 +30,9 @@
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
     .related { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 14px; color: #64748b; }
-    footer { max-width: 1020px; margin: 0 auto 48px; padding: 20px 24px 0; border-top: 1px solid var(--border); font-size: 13px; color: #64748b; }
+    footer { max-width: 1020px; margin: 0 auto 48px; padding: 20px 24px 0; border-top: 1px solid var(--border); font-size: 13px; color: #64748b; line-height: 1.5; }
     footer p { font-size: 13px; color: #64748b; margin: 6px 0; }
-    @media (max-width: 640px) { article { margin: 16px; padding: 24px 20px; } h1 { font-size: 24px; } }
+    @media (max-width: 640px) { header { position: static; } article { margin: 16px; padding: 24px 20px; } h1 { font-size: 24px; } }
   </style>
 </head>
 <body>
@@ -73,12 +74,13 @@ Shopify Payout #9900001001,2026-12-03,Gross Sales,Shopify Gross Sales,Tax Exempt
 Shopify Payout #9900001001,2026-12-03,Discounts,Shopify Discounts,Tax Exempt,20.00
 Shopify Payout #9900001001,2026-12-03,Shipping Income,Shopify Shipping Income,Tax Exempt,-25.00
 Shopify Payout #9900001001,2026-12-03,Sales Tax Collected,Sales Tax Payable,Tax Exempt,-26.40
+Shopify Payout #9900001001,2026-12-03,Refunds,Shopify Refunds,Tax Exempt,64.80
 Shopify Payout #9900001001,2026-12-03,Processing Fees,Shopify Processing Fees,Tax Exempt,10.21
 Shopify Payout #9900001001,2026-12-03,Net Payout Clearing,Shopify Clearing Account,Tax Exempt,256.39</code></pre>
     <p><em>Tip:</em> In Xero Manual Journal CSVs, credits are negative numbers and debits are positive numbers, and every journal's <code>*Amount</code> column must sum to <code>0.00</code>.</p>
 
     <h2>Step 3: QuickBooks Online Journal Entry CSV Format</h2>
-    <p>QuickBooks Online natively imports multi-line journal entries via <em>Settings &#9881; &rarr; Import Data &rarr; Journal Entries</em>. Group all lines of a payout under the same <code>JournalNo</code> and <code>JournalDate</code>, with separate <code>Debits</code> and <code>Credits</code> columns that sum to the exact same total.</p>
+    <p>QuickBooks Online natively imports multi-line journal entries via <em>Settings &#9881; &rarr; Import Data &rarr; Journal Entries</em>. Group all lines of a payout under the same <code>Journal No.</code> and <code>Journal Date</code>, with separate <code>Debits</code> and <code>Credits</code> columns that sum to the exact same total.</p>
 
     <div class="box">
       <strong>Download Ready-to-Test Sample Files (Zero Login):</strong><br />
