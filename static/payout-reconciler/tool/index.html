@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free Shopify Payout CSV Summarizer (100% Client-Side) — HeimaEden</title>
+  <title>Payout CSV Summarizer for Shopify (100% Client-Side) — HeimaEden</title>
   <meta name="description" content="Verify your Shopify Payments Payout Transactions CSV directly in your browser with zero server uploads. Exact-cent Layer 1 totals across charges, refunds, reserves, Capital, and fees." />
   <style>
     :root {
@@ -197,6 +197,48 @@
       font-size: 12px;
       font-weight: 600;
     }
+    .manual-verify-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+    .manual-verify-box.highlight {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+    .manual-verify-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .manual-verify-input {
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      width: 210px;
+      background: #ffffff;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .manual-verify-input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      border-color: var(--accent);
+    }
+    .manual-verify-status {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 14px;
+      border-radius: 8px;
+    }
     .upgrade-box {
       background: var(--warn-bg);
       border: 1px solid var(--warn-border);
@@ -260,7 +302,7 @@
   <main>
     <section class="card">
       <span class="privacy-badge">&#128274; 100% Client-Side &bull; Zero Server Upload &bull; Exact Integer-Cent Math</span>
-      <h1>Free Shopify Payout CSV Summarizer</h1>
+      <h1>Payout CSV Summarizer for Shopify</h1>
       <p>
         Drop a raw Shopify Payments <strong>Payout Transactions CSV</strong> exported from <em>Shopify Admin &rarr; Finances &rarr; Payouts &rarr; Export</em>. Everything runs locally in your browser to summarize Layer 1 ledger buckets (Charges, Refunds, Adjustments, Reserves, Capital, Fees) and automatically exclude <code>transfer</code> bank payout rows.
       </p>
@@ -285,6 +327,26 @@
       </div>
 
       <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="manual-verify-box" id="manualVerifyBox">
+        <strong style="font-size: 14px; color: var(--text);">Optional: Compare Against Bank Deposit Amount</strong>
+        <p id="manualVerifyHint" style="margin: 4px 0 0; font-size: 13px;">
+          Enter the net deposit from your bank statement to verify exact-cent reconciliation against Calculated Ledger Net.
+        </p>
+        <div class="manual-verify-row">
+          <input
+            type="text"
+            inputmode="decimal"
+            id="bankDepositInput"
+            class="manual-verify-input"
+            placeholder="e.g. 1245.67"
+            aria-label="Expected bank deposit amount"
+          />
+          <button type="button" class="btn btn-primary btn-sm" id="verifyDepositBtn">Verify Deposit</button>
+          <button type="button" class="btn btn-secondary btn-sm hidden" id="clearDepositBtn">Clear</button>
+          <span id="manualVerifyStatus" class="manual-verify-status"></span>
+        </div>
+      </div>
 
       <h3 style="margin: 18px 0 6px;">Layer 1 — Ledger Buckets (Non-Transfer Rows)</h3>
       <p class="table-scroll-hint">Swipe table horizontally to see all columns &rarr;</p>
@@ -351,11 +413,18 @@
       const resultsSection = document.getElementById("resultsSection");
       const resultsTitle = document.getElementById("resultsTitle");
       const kpiGrid = document.getElementById("kpiGrid");
+      const manualVerifyBox = document.getElementById("manualVerifyBox");
+      const manualVerifyHint = document.getElementById("manualVerifyHint");
+      const bankDepositInput = document.getElementById("bankDepositInput");
+      const verifyDepositBtn = document.getElementById("verifyDepositBtn");
+      const clearDepositBtn = document.getElementById("clearDepositBtn");
+      const manualVerifyStatus = document.getElementById("manualVerifyStatus");
       const bucketsBody = document.getElementById("bucketsBody");
       const payoutsBody = document.getElementById("payoutsBody");
       const downloadCsvBtn = document.getElementById("downloadCsvBtn");
 
       let lastResult = null;
+      let lastManualCheck = null;
 
       function showError(msg) {
         errorBox.textContent = msg;
@@ -376,24 +445,77 @@
           .replace(/"/g, "&quot;");
       }
 
-      function renderResult(result, label) {
-        lastResult = result;
-        clearError();
-        resultsTitle.textContent = "Layer 1 Summary — " + label + " (" + result.currency + ")";
+      function renderKpis(result, manualCheck) {
+        let checkLabel = "Bank Anchor Check";
+        let statusBadge = '<span class="badge-ok">Summarized (No Transfer Row)</span>';
 
-        const statusBadge =
-          result.isReconciled === true
+        if (manualCheck) {
+          checkLabel = "Manual Bank Deposit Check";
+          statusBadge = manualCheck.isReconciled
             ? '<span class="badge-ok">Exact Match (Diff 0.00)</span>'
-            : result.isReconciled === false
-              ? '<span class="badge-warn">Diff: ' + escapeHtml(result.diff) + "</span>"
-              : '<span class="badge-ok">Summarized (No Transfer Row)</span>';
+            : '<span class="badge-warn">Diff: ' + escapeHtml(result.currency + " " + manualCheck.diff) + "</span>";
+        } else if (result.isReconciled === true) {
+          checkLabel = "Transfer Anchor Check";
+          statusBadge = '<span class="badge-ok">Exact Match (Diff 0.00)</span>';
+        } else if (result.isReconciled === false) {
+          checkLabel = "Transfer Anchor Check";
+          statusBadge = '<span class="badge-warn">Diff: ' + escapeHtml(result.currency + " " + result.diff) + "</span>";
+        }
 
         kpiGrid.innerHTML = [
           '<div class="kpi"><div class="kpi-label">Calculated Ledger Net</div><div class="kpi-value">' + escapeHtml(result.currency + " " + result.totalNet) + "</div></div>",
           '<div class="kpi"><div class="kpi-label">Processing Fees</div><div class="kpi-value">' + escapeHtml(result.currency + " " + result.totalFee) + "</div></div>",
           '<div class="kpi"><div class="kpi-label">Transactions / Payouts</div><div class="kpi-value">' + result.nonTransferCount + " / " + result.payouts.length + "</div></div>",
-          '<div class="kpi"><div class="kpi-label">Transfer Anchor Check</div><div style="margin-top: 8px;">' + statusBadge + "</div></div>",
+          '<div class="kpi"><div class="kpi-label">' + checkLabel + '</div><div style="margin-top: 8px;">' + statusBadge + "</div></div>",
         ].join("");
+      }
+
+      function applyManualDepositCheck() {
+        if (!lastResult) return;
+        const raw = bankDepositInput.value.trim();
+        if (!raw) {
+          lastManualCheck = null;
+          manualVerifyStatus.innerHTML = "";
+          clearDepositBtn.classList.add("hidden");
+          renderKpis(lastResult, null);
+          return;
+        }
+        const check = window.PayoutCsvEngine.compareBankDeposit(lastResult.totalNet, raw, lastResult.exponent);
+        if (!check) {
+          lastManualCheck = null;
+          manualVerifyStatus.innerHTML = '<span class="badge-warn">Enter a valid numeric amount (e.g. 1245.67)</span>';
+          clearDepositBtn.classList.remove("hidden");
+          renderKpis(lastResult, null);
+          return;
+        }
+        lastManualCheck = check;
+        clearDepositBtn.classList.remove("hidden");
+        manualVerifyStatus.innerHTML = check.isReconciled
+          ? '<span class="badge-ok">Exact Match — Bank Deposit ' + escapeHtml(lastResult.currency + " " + check.expectedDeposit) + "</span>"
+          : '<span class="badge-warn">Difference: ' + escapeHtml(lastResult.currency + " " + check.diff) + " (Ledger " + escapeHtml(lastResult.totalNet) + " vs Bank " + escapeHtml(check.expectedDeposit) + ")</span>";
+        renderKpis(lastResult, check);
+      }
+
+      function renderResult(result, label) {
+        lastResult = result;
+        lastManualCheck = null;
+        bankDepositInput.value = "";
+        manualVerifyStatus.innerHTML = "";
+        clearDepositBtn.classList.add("hidden");
+        clearError();
+        resultsTitle.textContent = "Layer 1 Summary — " + label + " (" + result.currency + ")";
+
+        if (result.transferRowCount === 0) {
+          manualVerifyBox.classList.add("highlight");
+          manualVerifyHint.innerHTML =
+            "This CSV does not include <code>transfer</code> rows (normal for standard Shopify Payout Transaction exports). Enter your bank statement deposit amount below to verify exact-cent reconciliation.";
+        } else {
+          manualVerifyBox.classList.remove("highlight");
+          manualVerifyHint.textContent =
+            "Transfer rows were detected automatically. You can also enter a bank statement deposit below to double-check against Calculated Ledger Net.";
+        }
+
+        renderKpis(result, null);
 
         bucketsBody.innerHTML = result.buckets
           .map(function (b) {
@@ -501,6 +623,18 @@
           .catch(function (err) {
             showError(err instanceof Error ? err.message : "Failed to load sample CSV.");
           });
+      });
+
+      verifyDepositBtn.addEventListener("click", applyManualDepositCheck);
+      bankDepositInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          applyManualDepositCheck();
+        }
+      });
+      clearDepositBtn.addEventListener("click", function () {
+        bankDepositInput.value = "";
+        applyManualDepositCheck();
       });
 
       downloadCsvBtn.addEventListener("click", function () {

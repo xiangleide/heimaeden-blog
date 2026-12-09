@@ -22,16 +22,26 @@
 
   /**
    * Parse decimal currency string to BigInt minor units without float math.
+   * Supports optional currency symbols, commas, leading +/-, and accounting parentheses e.g. ($10.50).
    */
   function parseMoneyToMinor(raw, exponent) {
     if (raw === null || raw === undefined) return 0n;
-    const cleaned = String(raw).trim().replace(/,/g, "").replace(/^[^0-9+-]+/, "");
+    let str = String(raw).trim();
+    if (!str) return 0n;
+
+    let parenNeg = false;
+    if (str.startsWith("(") && str.endsWith(")")) {
+      parenNeg = true;
+      str = str.slice(1, -1).trim();
+    }
+
+    const cleaned = str.replace(/,/g, "").replace(/^[^0-9+-]+/, "");
     if (!cleaned) return 0n;
 
     const match = cleaned.match(/^([+-]?)[^0-9.+-]*(\d+)(?:\.(\d+))?$/);
     if (!match) return 0n;
 
-    const sign = match[1] === "-" ? -1n : 1n;
+    const sign = parenNeg || match[1] === "-" ? -1n : 1n;
     const whole = match[2];
     const frac = match[3] || "";
     const paddedFrac =
@@ -43,6 +53,30 @@
 
     const combined = whole + paddedFrac;
     return sign * BigInt(combined || "0");
+  }
+
+  function isValidMoneyInput(raw) {
+    if (raw === null || raw === undefined) return false;
+    let str = String(raw).trim();
+    if (!str) return false;
+    if (str.startsWith("(") && str.endsWith(")")) {
+      str = str.slice(1, -1).trim();
+    }
+    const cleaned = str.replace(/,/g, "").replace(/^[^0-9+-]+/, "");
+    return /^([+-]?)[^0-9.+-]*(\d+)(?:\.(\d+))?$/.test(cleaned);
+  }
+
+  function compareBankDeposit(ledgerNetStr, expectedDepositStr, exponent) {
+    if (!isValidMoneyInput(expectedDepositStr)) return null;
+    const exp = typeof exponent === "number" ? exponent : 2;
+    const ledgerMinor = parseMoneyToMinor(ledgerNetStr, exp);
+    const expectedMinor = parseMoneyToMinor(expectedDepositStr, exp);
+    const diffMinor = ledgerMinor - expectedMinor;
+    return {
+      expectedDeposit: formatMinor(expectedMinor, exp),
+      diff: formatMinor(diffMinor, exp),
+      isReconciled: diffMinor === 0n,
+    };
   }
 
   function formatMinor(minor, exponent) {
@@ -112,7 +146,11 @@
   }
 
   function normalizeHeader(h) {
-    return String(h || "").trim().toLowerCase().replace(/\s+/g, " ");
+    return String(h || "")
+      .trim()
+      .toLowerCase()
+      .replace(/[_-]+/g, " ")
+      .replace(/\s+/g, " ");
   }
 
   function classifyBucket(rawType) {
@@ -151,7 +189,8 @@
     return out;
   }
 
-  function summarizePayoutCsv(csvText) {
+  function summarizePayoutCsv(csvText, options) {
+    const opts = options || {};
     const rows = parseCsvText(csvText);
     if (rows.length < 2) {
       throw new Error("CSV file appears empty or missing data rows.");
@@ -166,13 +205,13 @@
       return -1;
     };
 
-    const idxType = colIndex(["type", "transaction type"]);
-    const idxAmount = colIndex(["amount", "gross", "gross amount"]);
-    const idxFee = colIndex(["fee", "fees", "processing fee"]);
-    const idxNet = colIndex(["net", "net amount"]);
-    const idxCurrency = colIndex(["currency", "presentment currency"]);
-    const idxPayoutId = colIndex(["payout id", "payout_id", "payout"]);
-    const idxPayoutDate = colIndex(["payout date", "payout_date", "available on", "transaction date"]);
+    const idxType = colIndex(["type", "transaction type", "balance transaction type"]);
+    const idxAmount = colIndex(["amount", "gross", "gross amount", "total"]);
+    const idxFee = colIndex(["fee", "fees", "processing fee", "processing fees"]);
+    const idxNet = colIndex(["net", "net amount", "net payout"]);
+    const idxCurrency = colIndex(["currency", "presentment currency", "payout currency"]);
+    const idxPayoutId = colIndex(["payout id", "payout", "payout number", "payout reference"]);
+    const idxPayoutDate = colIndex(["payout date", "available on", "transaction date", "date"]);
 
     if (idxType === -1 || idxNet === -1) {
       throw new Error(
@@ -270,20 +309,41 @@
       };
     });
 
-    const overallBankDeposit = transferRowCount > 0 ? -totalTransferNet : null;
-    const overallDiff = overallBankDeposit !== null ? totalNet - overallBankDeposit : null;
+    const totalNetFormatted = formatMinor(totalNet, exponent);
+    let anchorSource = "none";
+    let bankDepositFormatted = null;
+    let diffFormatted = null;
+    let isReconciled = null;
+
+    if (transferRowCount > 0) {
+      const overallBankDeposit = -totalTransferNet;
+      const overallDiff = totalNet - overallBankDeposit;
+      anchorSource = "transfer_row";
+      bankDepositFormatted = formatMinor(overallBankDeposit, exponent);
+      diffFormatted = formatMinor(overallDiff, exponent);
+      isReconciled = overallDiff === 0n;
+    } else if (opts.expectedBankDeposit !== undefined && isValidMoneyInput(opts.expectedBankDeposit)) {
+      const manual = compareBankDeposit(totalNetFormatted, opts.expectedBankDeposit, exponent);
+      if (manual) {
+        anchorSource = "manual_input";
+        bankDepositFormatted = manual.expectedDeposit;
+        diffFormatted = manual.diff;
+        isReconciled = manual.isReconciled;
+      }
+    }
 
     return {
       currency: firstDataCurrency,
       exponent,
       nonTransferCount,
       transferRowCount,
+      anchorSource,
       totalGross: formatMinor(totalGross, exponent),
       totalFee: formatMinor(totalFee, exponent),
-      totalNet: formatMinor(totalNet, exponent),
-      bankDeposit: overallBankDeposit !== null ? formatMinor(overallBankDeposit, exponent) : null,
-      diff: overallDiff !== null ? formatMinor(overallDiff, exponent) : null,
-      isReconciled: overallDiff !== null ? overallDiff === 0n : null,
+      totalNet: totalNetFormatted,
+      bankDeposit: bankDepositFormatted,
+      diff: diffFormatted,
+      isReconciled,
       buckets: Object.values(overallBuckets).map((b) => ({
         key: b.key,
         label: b.label,
@@ -358,6 +418,8 @@
   return {
     getMinorExponent,
     parseMoneyToMinor,
+    isValidMoneyInput,
+    compareBankDeposit,
     formatMinor,
     parseCsvText,
     classifyBucket,
