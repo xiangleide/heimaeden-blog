@@ -3,3 +3,9 @@
 
 # D5 Contact → About 合并
 /contact/   /about/   301
+
+# Payout Reconciler 合规页短路径兜底
+/payout-reconciler/privacy   /privacy/   301
+/payout-reconciler/privacy/  /privacy/   301
+/payout-reconciler/support   /support/   301
+/payout-reconciler/support/  /support/   301

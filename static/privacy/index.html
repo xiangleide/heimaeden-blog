@@ -51,7 +51,7 @@
   <main>
     <span class="badge">Protected Customer Data Level 1 · Zero Buyer PII</span>
     <h1>Privacy Policy — Payout Reconciler</h1>
-    <p class="meta">Effective Date: December 6, 2026 &nbsp;|&nbsp; Operated by HeimaEden</p>
+    <p class="meta">Effective Date: December 10, 2026 &nbsp;|&nbsp; Operated by HeimaEden (Independent Developer, China)</p>
 
     <p>Payout Reconciler ("the App") provides Shopify Payments payout reconciliation and accounting export services (Excel, Xero Manual Journal CSV, QuickBooks Online Journal CSV, and Generic CSV) to merchants who use Shopify to power their stores. This Privacy Policy describes what store and merchant operational data we access, how it is used and protected, and how it is deleted when you uninstall the App.</p>
 
@@ -78,11 +78,13 @@
     <p>We never sell, rent, or share your store financial data or merchant session data with third parties or advertising networks, and we never request OAuth write access to your Xero or QuickBooks Online accounts.</p>
 
     <h2>4. Sub-processors &amp; Infrastructure</h2>
-    <p>To host and operate Payout Reconciler reliably, we use the following infrastructure sub-processors:</p>
+    <p>To host and operate Payout Reconciler reliably, we use the following infrastructure and operational sub-processors:</p>
     <ul>
       <li><strong>Railway</strong> (United States — US East): Application runtime and server hosting for the embedded Shopify app.</li>
       <li><strong>Neon</strong> (United States — US East): Managed PostgreSQL database hosting for encrypted OAuth sessions, cached payout snapshots, store settings, and export logs.</li>
-      <li><strong>Cloudflare</strong> (Global edge network): DNS management and static site hosting for our public Privacy Policy and Support pages.</li>
+      <li><strong>Cloudflare</strong> (Global edge network): DNS management and static site hosting for our public product, Support, and Privacy Policy pages.</li>
+      <li><strong>cron-job.org</strong> (Germany / EU): Scheduled HTTPS cron trigger that invokes our authenticated daily payout sync endpoint. It never receives or processes store financial data, payout snapshots, or OAuth tokens.</li>
+      <li><strong>Proton AG</strong> (Switzerland): Encrypted email hosting for merchant support and privacy inquiries sent to <a href="mailto:heimaeden@proton.me">heimaeden@proton.me</a>.</li>
     </ul>
     <p><strong>International Data Transfers:</strong> Because our application servers and managed database are hosted in the United States (US East), store operational and OAuth session data from merchants located outside the United States (including the EEA, UK, and Switzerland) is transferred to and processed in the United States. All transfers are protected via HTTPS/TLS encryption in transit, encryption at rest, and strict minimum-scope access controls.</p>
 
@@ -96,8 +98,9 @@
     <h2>6. Merchant Privacy Rights (GDPR / CCPA / CPRA)</h2>
     <p>Depending on your jurisdiction (including the EEA, UK, and California under CCPA/CPRA), merchants and store staff have the right to request access to, correction of, export of, or deletion of any merchant/store operational or OAuth session data associated with their store. We do not "sell" or "share" personal or store data for cross-context behavioral advertising as defined under CCPA/CPRA. To exercise any privacy right, email us at <a href="mailto:heimaeden@proton.me">heimaeden@proton.me</a>; we will respond within 30 days (or sooner where required by law).</p>
 
-    <h2>7. No Third-Party Advertising Cookies or Trackers</h2>
-    <p>Payout Reconciler operates as an embedded Shopify Admin application using only strictly necessary Shopify App Bridge session authentication mechanisms. We do <strong>not</strong> place third-party advertising cookies, behavioral analytics trackers, or cross-site tracking pixels on your Shopify Admin or storefront.</p>
+    <h2>7. Cookies, Trackers &amp; Public Website Analytics</h2>
+    <p><strong>Inside the Embedded Shopify Admin App:</strong> Payout Reconciler operates using only strictly necessary Shopify App Bridge session authentication mechanisms. We do <strong>not</strong> place any third-party advertising cookies, behavioral analytics trackers, or cross-site tracking pixels on your Shopify Admin or storefront.</p>
+    <p><strong>On Our Public Website (<code>heimaeden.com</code>):</strong> Our public marketing, free CSV tool, Support, and Privacy Policy pages use privacy-first, cookie-less <strong>Cloudflare Web Analytics</strong> to measure aggregate page views and performance without setting cookies, fingerprinting browsers, or tracking individuals across sites.</p>
 
     <h2>8. Security</h2>
     <p>All communication between Shopify, your browser, and our servers is encrypted via HTTPS/TLS. Webhook payloads are cryptographically verified using HMAC-SHA256 signatures, database credentials and tokens are never logged, and all exported CSV files include built-in spreadsheet formula-injection protection.</p>
@@ -106,7 +109,7 @@
     <p>We may update this Privacy Policy from time to time to reflect operational, legal, or regulatory changes. Any updates will be posted on this page with a revised Effective Date. Continued use of the App after changes take effect constitutes acceptance of the updated policy.</p>
 
     <h2>10. Contact Us</h2>
-    <p>If you have questions about this Privacy Policy or wish to request data access or deletion, please contact us at <a href="mailto:heimaeden@proton.me">heimaeden@proton.me</a> or visit our <a href="/support/">Support Page</a>.</p>
+    <p>HeimaEden Payout Reconciler is operated by HeimaEden (Independent Developer, Sichuan, China). If you have questions about this Privacy Policy or wish to request data access or deletion, please contact us at <a href="mailto:heimaeden@proton.me">heimaeden@proton.me</a> or visit our <a href="/support/">Support Page</a>.</p>
 
   </main>
 
