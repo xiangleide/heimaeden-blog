@@ -9,6 +9,13 @@
       content="Save entire Chrome windows with native Tab Group colors &amp; collapsed states intact. 100% local, zero account, unlimited free tabs, and 1-click migration from Toby or Session Buddy."
     />
     <link rel="canonical" href="https://heimaeden.com/tabdock/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="TabDock — 100% Local Chrome Side Panel &amp; Tab Groups Manager" />
+    <meta
+      property="og:description"
+      content="Save entire Chrome windows with native Tab Group colors &amp; collapsed states intact. 100% local, zero account, unlimited free tabs."
+    />
+    <meta property="og:url" content="https://heimaeden.com/tabdock/" />
     <style>
       :root {
         --bg: #fafafa;
@@ -100,6 +107,22 @@
       }
       .nav-links a:hover {
         color: var(--text);
+      }
+      @media (max-width: 560px) {
+        .container {
+          padding: 0 16px;
+        }
+        .nav {
+          gap: 10px;
+        }
+        .brand {
+          gap: 7px;
+          font-size: 15px;
+        }
+        .nav-links {
+          gap: 12px;
+          font-size: 12.5px;
+        }
       }
       .btn {
         display: inline-flex;
@@ -589,6 +612,7 @@
         <div>© 2026 HeimaEden · TabDock for Chrome</div>
         <div class="footer-links">
           <a href="/tabdock/privacy/">Privacy Policy</a>
+          <a href="/tabdock/terms/">Terms of Service</a>
           <a href="mailto:heimaeden@proton.me">heimaeden@proton.me</a>
           <a href="/products/">All Products</a>
           <a href="/">HeimaEden Home</a>

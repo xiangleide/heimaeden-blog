@@ -6,7 +6,7 @@ draft = false
 layout = "single"
 hidemeta = true
 showToc = false
-description = "Focused, privacy-first tools built by HeimaEden: TabDock for Chrome and Payout Reconciler for Shopify."
+description = "Tools built and maintained by HeimaEden."
 +++
 
 Focused, privacy-first software tools built and maintained by HeimaEden — designed to be fast, reliable, and transparently priced.
