@@ -81,6 +81,12 @@ minify = false
 #     weight = 40
 
 [[menu.main]]
+    identifier = "products-menu"
+    name = "Products"
+    url = "/products/"
+    weight = 40
+
+[[menu.main]]
     identifier = "archives-menu"
     name = "Archives"
     url = "/archives/"              # 补齐首尾斜杠，避免 CF Pages 308 跳转

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products — HeimaEden</title>
+    <meta
+      name="description"
+      content="Independent software tools built by HeimaEden: TabDock Chrome Side Panel &amp; Tab Groups Manager, and Shopify Payout Reconciler."
+    />
+    <link rel="canonical" href="https://heimaeden.com/products/" />
+    <style>
+      :root {
+        --bg: #fafafa;
+        --surface: #ffffff;
+        --surface-2: #f4f4f5;
+        --border: #e4e4e7;
+        --border-strong: #d4d4d8;
+        --text: #18181b;
+        --muted: #52525b;
+        --subtle: #71717a;
+        --primary: #18181b;
+        --primary-fg: #ffffff;
+        --blue: #1a73e8;
+        --green: #188038;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f0f11;
+          --surface: #18181b;
+          --surface-2: #222226;
+          --border: #27272a;
+          --border-strong: #3f3f46;
+          --text: #f4f4f5;
+          --muted: #a1a1aa;
+          --subtle: #71717a;
+          --primary: #f4f4f5;
+          --primary-fg: #18181b;
+          --blue: #60a5fa;
+          --green: #34d399;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .container {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      header {
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+      }
+      .brand {
+        font-weight: 700;
+        font-size: 16px;
+        letter-spacing: -0.02em;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .nav-links a:hover {
+        color: var(--text);
+      }
+      .hero {
+        padding: 56px 0 32px;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: clamp(28px, 4vw, 40px);
+        letter-spacing: -0.03em;
+      }
+      .lead {
+        margin: 0;
+        color: var(--muted);
+        font-size: 16px;
+        max-width: 600px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        padding: 16px 0 56px;
+      }
+      @media (max-width: 720px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        transition: border-color 0.15s ease;
+      }
+      .card:hover {
+        border-color: var(--border-strong);
+      }
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .card-title-wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .card h2 {
+        margin: 0;
+        font-size: 19px;
+        letter-spacing: -0.02em;
+      }
+      .badge {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 4px 9px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .badge-blue {
+        color: var(--blue);
+        background: color-mix(in srgb, var(--blue) 12%, transparent);
+      }
+      .badge-green {
+        color: var(--green);
+        background: color-mix(in srgb, var(--green) 12%, transparent);
+      }
+      .desc {
+        margin: 0;
+        font-size: 14px;
+        color: var(--muted);
+        flex: 1;
+      }
+      .meta {
+        font-size: 12.5px;
+        color: var(--subtle);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-top: 6px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 38px;
+        padding: 0 16px;
+        border-radius: 9px;
+        font-size: 13.5px;
+        font-weight: 600;
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: var(--primary-fg);
+      }
+      .btn-primary:hover {
+        opacity: 0.9;
+      }
+      .btn-secondary {
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--border-strong);
+      }
+      .btn-secondary:hover {
+        background: var(--surface-2);
+      }
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 28px 0 40px;
+        color: var(--subtle);
+        font-size: 13px;
+      }
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .footer-links {
+        display: flex;
+        gap: 20px;
+      }
+      .footer-links a:hover {
+        color: var(--text);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <a href="/" class="brand">HeimaEden</a>
+        <nav class="nav-links" aria-label="Navigation">
+          <a href="/">Blog</a>
+          <a href="/products/" style="color: var(--text); font-weight: 600">Products</a>
+          <a href="/about/">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <h1>Products by HeimaEden</h1>
+        <p class="lead">
+          Focused, privacy-first software tools built for browser power users and Shopify merchants
+          — designed to be fast, reliable, and transparently priced.
+        </p>
+      </section>
+
+      <section class="grid" aria-label="Product catalog">
+        <!-- Product 1: TabDock -->
+        <article class="card">
+          <div class="card-top">
+            <div class="card-title-wrap">
+              <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 128 128" aria-hidden="true">
+                <defs>
+                  <linearGradient id="tdProdBg" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FFFFFF" />
+                    <stop offset="100%" stop-color="#F1F5F9" />
+                  </linearGradient>
+                </defs>
+                <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#tdProdBg)" />
+                <rect x="5.5" y="5.5" width="117" height="117" rx="26.5" fill="none" stroke="#CBD5E1" stroke-width="3" />
+                <rect x="96" y="22" width="10" height="84" rx="5" fill="#18181B" />
+                <rect x="22" y="26" width="66" height="20" rx="10" fill="#1A73E8" />
+                <circle cx="34" cy="36" r="4" fill="#FFFFFF" />
+                <rect x="30" y="54" width="58" height="20" rx="10" fill="#16A34A" />
+                <circle cx="42" cy="64" r="4" fill="#FFFFFF" />
+                <rect x="22" y="82" width="66" height="20" rx="10" fill="#18181B" />
+                <circle cx="34" cy="92" r="4" fill="#A1A1AA" />
+              </svg>
+              <h2>TabDock</h2>
+            </div>
+            <span class="badge badge-blue">Chrome Extension</span>
+          </div>
+          <p class="desc">
+            100% local Chrome Side Panel workspace &amp; native Tab Groups manager. Save and restore
+            entire windows with Tab Group colors and collapsed states intact — unlimited free tabs,
+            zero account, and 1-click Toby / Session Buddy migration.
+          </p>
+          <div class="meta">Free Forever · Pro $14 Early Bird one-time (3 devices)</div>
+          <div class="actions">
+            <a href="/tabdock/" class="btn btn-primary">Explore TabDock →</a>
+            <a href="/tabdock/privacy/" class="btn btn-secondary">Privacy Policy</a>
+          </div>
+        </article>
+
+        <!-- Product 2: Payout Reconciler -->
+        <article class="card">
+          <div class="card-top">
+            <div class="card-title-wrap">
+              <div
+                style="
+                  width: 36px;
+                  height: 36px;
+                  border-radius: 10px;
+                  background: #188038;
+                  color: #ffffff;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  font-weight: 800;
+                  font-size: 14px;
+                "
+              >
+                PR
+              </div>
+              <h2>Payout Reconciler</h2>
+            </div>
+            <span class="badge badge-green">Shopify App</span>
+          </div>
+          <p class="desc">
+            Reconcile Shopify Payments payouts to the exact cent against your bank deposits. Export
+            balanced Xero Manual Journals, QuickBooks Online Journal Entries, and Excel reports in
+            one click.
+          </p>
+          <div class="meta">Embedded Shopify App + Free Browser-Only CSV Reconciler Tool</div>
+          <div class="actions">
+            <a href="/payout-reconciler/" class="btn btn-primary">Explore App →</a>
+            <a href="/payout-reconciler/tool/" class="btn btn-secondary">Free CSV Tool</a>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <div>© 2026 HeimaEden</div>
+        <div class="footer-links">
+          <a href="/">HeimaEden Blog</a>
+          <a href="mailto:heimaeden@proton.me">heimaeden@proton.me</a>
+          <a href="/legal/privacy-policy/">Site Privacy</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

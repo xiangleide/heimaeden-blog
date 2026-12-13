@@ -46,6 +46,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>{{ "products/" | absURL }}</loc>
+    <lastmod>2026-12-13T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>{{ "tabdock/" | absURL }}</loc>
     <lastmod>2026-12-13T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
