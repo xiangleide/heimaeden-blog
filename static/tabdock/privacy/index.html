@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TabDock Privacy Policy — HeimaEden</title>
+    <meta
+      name="description"
+      content="TabDock Chrome extension privacy policy: 100% local tab storage, exact MV3 permissions justification, zero host_permissions, and Chrome Web Store Limited Use compliance."
+    />
+    <link rel="canonical" href="https://heimaeden.com/tabdock/privacy/" />
+    <style>
+      :root {
+        --bg: #fafafa;
+        --surface: #ffffff;
+        --border: #e4e4e7;
+        --text: #18181b;
+        --muted: #52525b;
+        --blue: #1a73e8;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f0f11;
+          --surface: #18181b;
+          --border: #27272a;
+          --text: #f4f4f5;
+          --muted: #a1a1aa;
+          --blue: #60a5fa;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+        line-height: 1.65;
+      }
+      .wrap {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 40px 24px 64px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 32px;
+      }
+      h1 {
+        margin-top: 0;
+        font-size: 28px;
+        letter-spacing: -0.025em;
+      }
+      h2 {
+        margin-top: 28px;
+        font-size: 18px;
+      }
+      p,
+      li {
+        color: var(--muted);
+        font-size: 14.5px;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 13px;
+        padding: 1px 5px;
+        border-radius: 5px;
+        background: color-mix(in srgb, var(--text) 7%, transparent);
+        color: var(--text);
+      }
+      a {
+        color: var(--blue);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <p style="margin-bottom: 16px">
+        <a href="/tabdock/">← Back to TabDock</a>
+      </p>
+      <article class="card">
+        <h1>TabDock Privacy Policy</h1>
+        <p><strong>Effective Date:</strong> December 13, 2026</p>
+        <p>
+          TabDock is a local-first Chrome Side Panel workspace and Tab Groups manager published by
+          HeimaEden. We designed TabDock so your browsing data never leaves your device.
+        </p>
+
+        <h2>1. Chrome Extension Permissions &amp; Zero Page-Content Access</h2>
+        <p>
+          TabDock requests only the five minimum Manifest V3 permissions required for its core
+          features:
+        </p>
+        <ul>
+          <li>
+            <code>tabs</code>: Read open tab titles and URLs when you save a workspace or capture
+            an auto-snapshot, open tabs on restore, and discard idle tabs when you trigger Tab
+            Sleep.
+          </li>
+          <li>
+            <code>tabGroups</code>: Preserve and restore native Chrome Tab Group names, colors, and
+            collapsed states.
+          </li>
+          <li>
+            <code>storage</code>: Store your workspaces, local auto-snapshots, preferences, and
+            optional Pro license token inside <code>chrome.storage.local</code> on your device.
+          </li>
+          <li>
+            <code>sidePanel</code>: Display TabDock in Chrome's built-in Side Panel without
+            overriding your New Tab page.
+          </li>
+          <li>
+            <code>alarms</code>: Schedule local crash-recovery auto-snapshots (Pro) and 48-hour
+            license token renewals (Pro).
+          </li>
+        </ul>
+        <p>
+          TabDock requests <strong>zero <code>host_permissions</code></strong>, injects
+          <strong>zero content scripts</strong>, and never reads webpage DOM content, cookies,
+          form inputs, or browsing history.
+        </p>
+
+        <h2>2. Local Data vs. Transmitted Data Boundary</h2>
+        <ul>
+          <li>
+            <strong>100% Local Data (Never Transmitted):</strong> All saved workspaces, tab titles,
+            tab URLs, Tab Group metadata, imported Toby / Session Buddy files, and crash-recovery
+            auto-snapshots remain strictly on your device in <code>chrome.storage.local</code>.
+          </li>
+          <li>
+            <strong>Optional Pro License Verification Only:</strong> If you choose to activate a
+            paid TabDock Pro license, the extension communicates solely with
+            <code>https://api.heimaeden.com/tabdock/v1/*</code> and transmits only: (a) a randomly
+            generated browser-local UUID (<code>deviceId</code>), and (b) your license key (during
+            activation or device reset) or signed offline token (during 48-hour verification or
+            deactivation). No tab URLs, workspace names, emails, or personal identifiers are ever
+            sent by the extension.
+          </li>
+        </ul>
+
+        <h2>3. Third-Party Service Providers</h2>
+        <ul>
+          <li>
+            <strong>Creem.io (Merchant of Record):</strong> Processes optional Pro one-time
+            purchases, invoices, tax compliance, and license key issuance. Payment details are
+            handled exclusively by Creem.io under their privacy policy and are never stored by
+            TabDock.
+          </li>
+          <li>
+            <strong>Cloudflare Workers &amp; Workers KV:</strong> Hosts the lightweight license
+            verification API (<code>api.heimaeden.com/tabdock</code>). We store only a keyed
+            HMAC-SHA256 hash of your license key, order reference ID, status (active/revoked), and
+            up to 3 random <code>deviceId</code> UUIDs.
+          </li>
+        </ul>
+
+        <h2>4. Chrome Web Store User Data Policy (Limited Use)</h2>
+        <p>
+          The use of information received from Google Chrome APIs adheres to the
+          <a
+            href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq"
+            target="_blank"
+            rel="noreferrer"
+            >Chrome Web Store User Data Policy</a
+          >, including the <strong>Limited Use</strong> requirements. TabDock does not sell, rent,
+          or transfer user data to third parties, does not use data for advertising or profiling,
+          and does not use data for creditworthiness or lending purposes.
+        </p>
+
+        <h2>5. Data Retention &amp; Deletion Rights</h2>
+        <ul>
+          <li>
+            <strong>Local Data:</strong> Uninstalling TabDock immediately removes all local
+            workspaces, snapshots, settings, and tokens stored in Chrome.
+          </li>
+          <li>
+            <strong>License Activation Records:</strong> You may deactivate a device anytime inside
+            TabDock Settings. To permanently delete your hashed license activation record from
+            Cloudflare KV, email <a href="mailto:support@heimaeden.com">support@heimaeden.com</a>
+            with your order ID.
+          </li>
+        </ul>
+
+        <h2>6. Contact</h2>
+        <p>
+          Questions or deletion requests:
+          <a href="mailto:support@heimaeden.com">support@heimaeden.com</a>.
+        </p>
+      </article>
+    </div>
+  </body>
+</html>

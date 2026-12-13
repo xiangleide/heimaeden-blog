@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TabDock — 100% Local Chrome Side Panel &amp; Tab Groups Manager</title>
+    <meta
+      name="description"
+      content="Save entire Chrome windows with native Tab Group colors &amp; collapsed states intact. 100% local, zero account, unlimited free tabs, and 1-click migration from Toby or Session Buddy."
+    />
+    <link rel="canonical" href="https://heimaeden.com/tabdock/" />
+    <style>
+      :root {
+        --bg: #fafafa;
+        --surface: #ffffff;
+        --surface-2: #f4f4f5;
+        --border: #e4e4e7;
+        --border-strong: #d4d4d8;
+        --text: #18181b;
+        --muted: #52525b;
+        --subtle: #71717a;
+        --primary: #18181b;
+        --primary-fg: #ffffff;
+        --blue: #1a73e8;
+        --green: #188038;
+        --purple: #9334e6;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f0f11;
+          --surface: #18181b;
+          --surface-2: #222226;
+          --border: #27272a;
+          --border-strong: #3f3f46;
+          --text: #f4f4f5;
+          --muted: #a1a1aa;
+          --subtle: #71717a;
+          --primary: #f4f4f5;
+          --primary-fg: #18181b;
+          --blue: #60a5fa;
+          --green: #34d399;
+          --purple: #c084fc;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .container {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      header {
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 16px;
+        letter-spacing: -0.02em;
+      }
+      .brand-mark {
+        width: 26px;
+        height: 26px;
+        border-radius: 7px;
+        background: var(--primary);
+        color: var(--primary-fg);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .nav-links a:hover {
+        color: var(--text);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 44px;
+        padding: 0 20px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: opacity 0.15s ease, background 0.15s ease;
+        cursor: pointer;
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: var(--primary-fg);
+        border: 1px solid transparent;
+      }
+      .btn-primary:hover {
+        opacity: 0.9;
+      }
+      .btn-secondary {
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--border-strong);
+      }
+      .btn-secondary:hover {
+        background: var(--surface-2);
+      }
+      .hero {
+        padding: 64px 0 48px;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 40px;
+        align-items: center;
+      }
+      @media (max-width: 840px) {
+        .hero {
+          grid-template-columns: 1fr;
+          padding: 40px 0 32px;
+        }
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--blue);
+        background: color-mix(in srgb, var(--blue) 10%, transparent);
+        border: 1px solid color-mix(in srgb, var(--blue) 22%, transparent);
+        margin-bottom: 18px;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(32px, 4.4vw, 48px);
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+      }
+      .lead {
+        margin: 18px 0 26px;
+        font-size: 16.5px;
+        color: var(--muted);
+        max-width: 540px;
+      }
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .preview-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+      }
+      .preview-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 12px;
+      }
+      .group-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 4px 10px;
+        border-radius: 8px;
+        font-size: 12.5px;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        display: inline-block;
+      }
+      .tab-list {
+        margin: 0 0 14px 10px;
+        padding: 0 0 0 12px;
+        list-style: none;
+        border-left: 2px solid var(--border-strong);
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .tab-list li {
+        padding: 3px 0;
+      }
+      section {
+        padding: 44px 0;
+      }
+      h2 {
+        margin: 0 0 20px;
+        font-size: 26px;
+        letter-spacing: -0.025em;
+      }
+      .table-wrap {
+        overflow-x: auto;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      th,
+      td {
+        padding: 14px 18px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      th {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--subtle);
+        background: var(--surface-2);
+      }
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+      @media (max-width: 720px) {
+        .pricing-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .price-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 26px;
+        display: flex;
+        flex-direction: column;
+      }
+      .price-card.featured {
+        border: 2px solid var(--text);
+      }
+      .price-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .price-tag {
+        font-size: 38px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        margin: 10px 0 14px;
+      }
+      .strike {
+        font-size: 18px;
+        font-weight: 500;
+        color: var(--subtle);
+        text-decoration: line-through;
+        margin-left: 8px;
+      }
+      .badge {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 6px;
+        color: var(--blue);
+        background: color-mix(in srgb, var(--blue) 12%, transparent);
+      }
+      .features {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 24px;
+        flex: 1;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .features li {
+        padding: 5px 0;
+      }
+      .faq-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      @media (max-width: 720px) {
+        .faq-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .faq-item {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px 20px;
+      }
+      .faq-item h3 {
+        margin: 0 0 8px;
+        font-size: 15px;
+      }
+      .faq-item p {
+        margin: 0;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 28px 0 40px;
+        margin-top: 24px;
+        color: var(--subtle);
+        font-size: 13px;
+      }
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .footer-links {
+        display: flex;
+        gap: 20px;
+      }
+      .footer-links a:hover {
+        color: var(--text);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <a href="/tabdock/" class="brand">
+          <span class="brand-mark">TD</span>
+          <span>TabDock</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#compare">Compare</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+          <a href="/tabdock/privacy/">Privacy</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">100% Local · Zero Account · Native Chrome Tab Groups</div>
+          <h1>Your Chrome tabs, docked locally. Pay once, own forever.</h1>
+          <p class="lead">
+            Save entire browser windows in Chrome's native Side Panel with Tab Group colors and
+            collapsed states intact. No 60-tab paywall, no forced cloud login, and 1-click migration
+            from Toby or Session Buddy.
+          </p>
+          <div class="cta-row">
+            <a
+              href="#pricing"
+              class="btn btn-primary"
+              aria-label="Add TabDock to Chrome for free"
+            >
+              Add to Chrome — Free
+            </a>
+            <a href="#pricing" class="btn btn-secondary">Get Pro — $14 Early Bird</a>
+          </div>
+        </div>
+
+        <div class="preview-card" aria-label="Workspace preview">
+          <div class="preview-head">
+            <strong>Client A Store Ops</strong>
+            <span style="font-size: 12.5px; color: var(--subtle)">2 groups · 6 tabs</span>
+          </div>
+
+          <div
+            class="group-pill"
+            style="
+              color: var(--blue);
+              background: color-mix(in srgb, var(--blue) 12%, transparent);
+            "
+          >
+            <span class="dot" style="background: #1a73e8"></span>
+            Shopify Admin · 3
+          </div>
+          <ul class="tab-list" style="border-left-color: #1a73e8">
+            <li>Orders · HeimaEden Store</li>
+            <li>Shopify Payments Payouts</li>
+            <li>Theme Editor · Dawn</li>
+          </ul>
+
+          <div
+            class="group-pill"
+            style="
+              color: var(--green);
+              background: color-mix(in srgb, var(--green) 12%, transparent);
+            "
+          >
+            <span class="dot" style="background: #188038"></span>
+            Ads &amp; Analytics · 3
+          </div>
+          <ul class="tab-list" style="border-left-color: #188038; margin-bottom: 0">
+            <li>Meta Ads Manager</li>
+            <li>Google Search Console</li>
+            <li>Weekly ROAS Tracker</li>
+          </ul>
+        </div>
+      </div>
+
+      <section id="compare">
+        <h2>Why switch from Toby or Session Buddy</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>TabDock</th>
+                <th>Toby (3.5★)</th>
+                <th>Session Buddy</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Free tab &amp; workspace limit</td>
+                <td><strong>Unlimited</strong></td>
+                <td>Capped at 50–60 tabs</td>
+                <td>Unlimited</td>
+              </tr>
+              <tr>
+                <td>Account required</td>
+                <td><strong>None (100% Local)</strong></td>
+                <td>Mandatory cloud account</td>
+                <td>None</td>
+              </tr>
+              <tr>
+                <td>Native Chrome Tab Groups restore</td>
+                <td><strong>Colors + Collapsed state</strong></td>
+                <td>Partial</td>
+                <td>Not supported</td>
+              </tr>
+              <tr>
+                <td>New Tab override</td>
+                <td><strong>Never (Side Panel only)</strong></td>
+                <td>Replaces New Tab</td>
+                <td>Popup / tab page</td>
+              </tr>
+              <tr>
+                <td>Pricing</td>
+                <td><strong>Free / $19 one-time ($14 Early Bird)</strong></td>
+                <td>$4.50–$6/month subscription</td>
+                <td>Free</td>
+              </tr>
+              <tr>
+                <td>1-Click Toby &amp; Session Buddy import</td>
+                <td><strong>Yes (instant JSON preview)</strong></td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <h2>Simple pricing. Zero subscriptions.</h2>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div class="price-top">
+              <strong>Free Forever</strong>
+            </div>
+            <div class="price-tag">$0</div>
+            <ul class="features">
+              <li>• Unlimited local workspaces &amp; tabs</li>
+              <li>• Native Chrome Tab Groups colors &amp; collapsed states</li>
+              <li>• Save &amp; Close window in one click</li>
+              <li>• Instant search &amp; drag-to-reorder workspaces</li>
+              <li>• Manual JSON backup export &amp; import</li>
+            </ul>
+            <a href="https://chromewebstore.google.com/" class="btn btn-secondary">
+              Install Free Extension
+            </a>
+          </div>
+
+          <div class="price-card featured">
+            <div class="price-top">
+              <strong style="color: var(--blue)">Pro One-Time (Early Bird)</strong>
+              <span class="badge">3 DEVICES</span>
+            </div>
+            <div class="price-tag">$14 <span class="strike">$19</span></div>
+            <ul class="features">
+              <li>• Everything in Free</li>
+              <li>• 1-Click Toby &amp; Session Buddy (v3 &amp; v4) JSON import</li>
+              <li>• Automatic crash-recovery snapshots (last 20 unique)</li>
+              <li>• 1-Click idle tab sleep to free Chrome RAM</li>
+              <li>• 14-day offline grace · Secure Creem checkout</li>
+            </ul>
+            <a
+              href="https://www.creem.io/"
+              class="btn btn-primary"
+              data-creem-checkout="tabdock-pro-early-bird"
+            >
+              Buy Pro License — $14 Once
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2>Frequently asked questions</h2>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>Does TabDock ever upload my tabs or browsing history?</h3>
+            <p>
+              Never. All workspaces, tab URLs, titles, Tab Groups, and crash-recovery snapshots stay
+              100% inside your browser's local storage. TabDock requests zero
+              <code>host_permissions</code> and injects zero content scripts.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>How does the 3-device Pro license work?</h3>
+            <p>
+              One license key activates Pro on up to 3 Chrome profiles or machines. If you reinstall
+              Chrome or switch laptops, you can deactivate a device or reset old devices directly in
+              TabDock Settings (up to 2 resets per 24 hours).
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>Does Pro work offline?</h3>
+            <p>
+              Yes. Activation issues a cryptographically signed (ECDSA P-256) token valid offline
+              for 14 days. While online, TabDock silently refreshes the token every 48 hours in the
+              background.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>What is your refund policy?</h3>
+            <p>
+              Payments are processed by Creem.io (Merchant of Record). If TabDock Pro doesn't fit
+              your workflow, email <a href="mailto:support@heimaeden.com">support@heimaeden.com</a>
+              within 14 days of purchase for a full refund.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <div>© 2026 HeimaEden · TabDock for Chrome</div>
+        <div class="footer-links">
+          <a href="/tabdock/privacy/">Privacy Policy</a>
+          <a href="mailto:support@heimaeden.com">support@heimaeden.com</a>
+          <a href="/">HeimaEden Home</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
