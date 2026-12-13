@@ -357,7 +357,21 @@
     <header>
       <div class="container nav">
         <a href="/tabdock/" class="brand">
-          <span class="brand-mark">TD</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 128 128" aria-hidden="true">
+            <defs>
+              <linearGradient id="tdWebBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#27272A" />
+                <stop offset="100%" stop-color="#111113" />
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#tdWebBg)" />
+            <rect x="5" y="5" width="118" height="118" rx="27" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="2" />
+            <rect x="20" y="24" width="44" height="80" rx="12" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.14)" stroke-width="2" />
+            <rect x="70" y="22" width="38" height="84" rx="12" fill="#FFFFFF" />
+            <rect x="77" y="33" width="24" height="12" rx="6" fill="#2563EB" />
+            <rect x="77" y="52" width="24" height="12" rx="6" fill="#10B981" />
+            <rect x="77" y="71" width="24" height="12" rx="6" fill="#8B5CF6" />
+          </svg>
           <span>TabDock</span>
         </a>
         <nav class="nav-links" aria-label="Main navigation">
