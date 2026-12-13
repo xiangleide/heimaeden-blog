@@ -39,4 +39,4 @@ Built for Shopify merchants and bookkeepers who need clean, balanced accounting 
 
 ## Support
 
-Questions, refund requests, or feature feedback: [heimaeden@proton.me](mailto:heimaeden@proton.me).
+Questions, refund requests, or feature feedback: [support@heimaeden.com](mailto:support@heimaeden.com).
