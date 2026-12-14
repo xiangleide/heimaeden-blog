@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClassSnip — 100% Local CSS, Tailwind v4 &amp; SVG Inspector for Chrome</title>
+  <meta name="description" content="Inspect clean CSS with :hover, map oklch() to Tailwind v3/v4, extract page SVGs, and copy AI-ready JSX prompts locally. Zero host permissions, zero subscription." />
+  <meta property="og:title" content="ClassSnip — CSS, Tailwind v4 &amp; SVG Inspector" />
+  <meta property="og:description" content="100% local Chrome MV3 CSS &amp; Tailwind v3/v4 inspector + SVG extractor. Zero host permissions, zero subscription." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://heimaeden.com/classsnip/" />
+  <meta property="og:image" content="https://heimaeden.com/classsnip/icon.png" />
+  <link rel="icon" type="image/png" href="/classsnip/icon.png" />
+  <style>
+    :root {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-2: #162033;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --green: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 50% -10%, rgba(14, 165, 233, 0.16), transparent 45%), var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(2, 6, 23, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--text);
+    }
+    .brand img { width: 30px; height: 30px; border-radius: 7px; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+      flex-wrap: wrap;
+    }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .hero {
+      padding: 72px 0 48px;
+      text-align: center;
+    }
+    .pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 auto 16px;
+      max-width: 780px;
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+    .sub {
+      margin: 0 auto 28px;
+      max-width: 640px;
+      font-size: 17px;
+      color: var(--muted);
+    }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: opacity 140ms ease, transform 140ms ease;
+    }
+    .btn:hover { text-decoration: none; opacity: 0.92; }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      border: 1px solid rgba(56, 189, 248, 0.65);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin: 40px 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 16px; color: var(--text); }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+    .section-title {
+      text-align: center;
+      font-size: 28px;
+      margin: 56px 0 12px;
+      letter-spacing: -0.02em;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      margin: 0 0 28px;
+      font-size: 15px;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 56px;
+    }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .price-card.featured {
+      border-color: rgba(56, 189, 248, 0.5);
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.08), var(--surface) 55%);
+    }
+    .price { font-size: 36px; font-weight: 800; margin: 10px 0 4px; }
+    .price span { font-size: 14px; font-weight: 500; color: var(--muted); }
+    ul { padding-left: 18px; margin: 16px 0 24px; color: #cbd5e1; font-size: 14px; }
+    li { margin-bottom: 8px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 44px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/classsnip/" class="brand">
+        <img src="/classsnip/icon.png" alt="ClassSnip" />
+        <span>ClassSnip</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="/classsnip/privacy/">Privacy</a>
+        <a href="/classsnip/terms/">Terms</a>
+        <a href="/products/">HeimaEden Products</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill">100% Local · Zero &lt;all_urls&gt; · Alt+S</div>
+      <h1>Inspect Clean CSS, Tailwind v4 &amp; SVGs in One Click</h1>
+      <p class="sub">
+        Stop copying 200 lines of noisy computed CSS or paying monthly subscriptions. ClassSnip runs 100% locally in a Shadow DOM overlay only when you invoke it.
+      </p>
+      <div class="cta-row">
+        <a href="#pricing" class="btn btn-primary">Install Free on Chrome Web Store</a>
+        <a href="#pricing" class="btn btn-secondary">Get Pro — $19 Once</a>
+      </div>
+    </section>
+
+    <section id="features" class="grid">
+      <div class="card">
+        <h3>Clean CSS with :hover &amp; :focus-visible</h3>
+        <p>Preserves authored layout intent (<code>width: 100%</code>, <code>margin: 0 auto</code>, shorthands) while stripping browser defaults and irrelevant properties.</p>
+      </div>
+      <div class="card">
+        <h3>Native Tailwind v3 &amp; v4 Mapping</h3>
+        <p>Pure-TS <code>oklch()</code>, <code>oklab()</code>, and <code>color(srgb)</code> palette matching with <code>/opacity</code>, normalized shadows, and <code>hover:</code> variants.</p>
+      </div>
+      <div class="card">
+        <h3>Page SVG Scanner &amp; Inliner</h3>
+        <p>Automatically inlines same-origin <code>&lt;use&gt;</code> symbols, backfills <code>viewBox</code>, deduplicates icons, and previews on light/dark checkerboards.</p>
+      </div>
+      <div class="card">
+        <h3>Copy for AI (Cursor / Claude)</h3>
+        <p>Export multi-node component blocks as clean HTML + Tailwind, React JSX, or structured AI prompts with extracted design tokens and hover states.</p>
+      </div>
+      <div class="card">
+        <h3>Zero Host Permissions</h3>
+        <p>Uses <code>activeTab</code> + on-demand injection only. Zero background content scripts, zero page uploads, zero tracking scripts.</p>
+      </div>
+      <div class="card">
+        <h3>Pay Once, Use on 3 Devices</h3>
+        <p>No $9/month subscription fatigue. Offline-capable ES256 license verification with a 14-day grace period and self-service device reset.</p>
+      </div>
+    </section>
+
+    <h2 id="pricing" class="section-title">Simple, Honest Pricing</h2>
+    <p class="section-sub">Core CSS &amp; SVG inspection is free forever. Upgrade once when you want Tailwind, JSX &amp; AI export.</p>
+
+    <section class="pricing-grid">
+      <div class="price-card">
+        <div>
+          <h3>Free Forever</h3>
+          <div class="price">$0 <span>no account required</span></div>
+          <ul>
+            <li>Unlimited 1-click Inspect (<code>Alt+S</code>) &amp; box-model HUD</li>
+            <li>Copy Clean CSS with <code>:hover</code> &amp; <code>:focus-visible</code></li>
+            <li>Page SVG scanner, <code>&lt;use&gt;</code> inlining &amp; <code>.svg</code> download</li>
+            <li>Live Tailwind v3 / v4 preview in the inspector panel</li>
+          </ul>
+        </div>
+        <a href="https://chromewebstore.google.com/" class="btn btn-secondary">Install Free Extension</a>
+      </div>
+
+      <div class="price-card featured">
+        <div>
+          <h3>ClassSnip Pro</h3>
+          <div class="price">$19 <span>one-time Early Bird (reg. $29)</span></div>
+          <ul>
+            <li>1-Click Copy Tailwind v3 / v4 utilities (with <code>oklch()</code> &amp; <code>hover:</code>)</li>
+            <li>Copy Component Block (HTML + Tailwind &amp; React JSX)</li>
+            <li>Copy SVG as clean React JSX (preserves <code>currentColor</code> &amp; <code>aria-*</code>)</li>
+            <li>Copy for AI (Cursor / Claude) structured component prompt</li>
+            <li>Valid on up to 3 Chrome devices · 14-day refund guarantee</li>
+          </ul>
+        </div>
+        <a href="mailto:support@heimaeden.com?subject=ClassSnip%20Pro%20Early%20Bird" class="btn btn-primary">Buy Pro License — $19 Once</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="/classsnip/privacy/">Privacy Policy</a>
+        <a href="/classsnip/terms/">Terms of Service</a>
+        <a href="/products/">All Products</a>
+        <a href="mailto:support@heimaeden.com">support@heimaeden.com</a>
+      </div>
+      <div>© 2026 HeimaEden. Built for developers who care about craft and privacy.</div>
+    </div>
+  </footer>
+</body>
+</html>

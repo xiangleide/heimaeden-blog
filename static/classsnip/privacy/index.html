@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — ClassSnip</title>
+  <link rel="icon" type="image/png" href="/classsnip/icon.png" />
+  <style>
+    body { margin: 0; background: #020617; color: #e2e8f0; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; line-height: 1.7; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+    a { color: #38bdf8; }
+    h1 { color: #f8fafc; margin-top: 0; }
+    h2 { color: #f8fafc; margin-top: 32px; font-size: 19px; }
+    code { background: #0f172a; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p><a href="/classsnip/">← Back to ClassSnip</a></p>
+    <h1>Privacy Policy</h1>
+    <p><strong>Effective Date:</strong> December 14, 2026 · <strong>Publisher:</strong> HeimaEden</p>
+
+    <h2>1. 100% Local Processing</h2>
+    <p>ClassSnip inspects CSS styles, converts utilities to Tailwind CSS v3/v4, extracts SVGs, and generates JSX/AI snippets <strong>entirely locally inside your browser</strong>. We never upload, log, or transmit your browsing history, DOM trees, CSS rules, SVGs, or page contents to any server.</p>
+
+    <h2>2. Minimal Chrome Permissions</h2>
+    <ul>
+      <li><code>activeTab</code>: Grants temporary access to the active tab only after you explicitly click the ClassSnip icon or press <code>Alt+S</code>.</li>
+      <li><code>scripting</code>: Injects the isolated Shadow DOM inspector overlay on demand into that active tab.</li>
+      <li><code>storage</code>: Saves your Tailwind v3/v4 preference and optional local Pro license token in <code>chrome.storage.local</code>.</li>
+      <li><code>alarms</code>: Runs a periodic 48-hour background verification check if you have activated a Pro license.</li>
+    </ul>
+    <p>ClassSnip requests <strong>zero</strong> <code>host_permissions</code>, zero <code>&lt;all_urls&gt;</code> access, and injects zero persistent content scripts.</p>
+
+    <h2>3. Optional Pro License Verification</h2>
+    <p>If you choose to purchase and activate ClassSnip Pro, the extension communicates solely with <code>https://classsnip-api.heimaeden.com</code> to verify your license key and enforce the 3-device limit. Only a random locally generated device UUID and your license key (stored hashed on our server) are transmitted. Payment processing is handled by our Merchant of Record, Creem.io.</p>
+
+    <h2>4. Zero Tracking &amp; No Third-Party Analytics</h2>
+    <p>ClassSnip contains no third-party analytics, advertising SDKs, telemetry beacons, or remote hosted scripts.</p>
+
+    <h2>5. Chrome Web Store Limited Use Disclosure</h2>
+    <p>ClassSnip's use and transfer of information received from Chrome APIs strictly adheres to the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use" target="_blank" rel="noopener">Chrome Web Store User Data Policy</a>, including the Limited Use requirements.</p>
+
+    <h2>6. Contact &amp; Data Deletion</h2>
+    <p>You can remove all local data at any time by uninstalling the extension or deactivating your license in Settings. For privacy inquiries or server-side license record deletion, email <a href="mailto:support@heimaeden.com">support@heimaeden.com</a>.</p>
+  </main>
+</body>
+</html>
