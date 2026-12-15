@@ -33,7 +33,7 @@ Inspect clean CSS with `:hover` & `:focus-visible`, map `oklch()` colors to Tail
 
 - **Free Forever**: Unlimited 1-click Inspect (`Alt+S`), box-model HUD, Copy Clean CSS (`:hover`), Page SVG scanner with `<use>` inlining & `.svg` download, plus live Tailwind preview.
 - **Pro One-Time ($19 Early Bird / $29 regular · 3 devices)**: 1-click Copy Tailwind v3/v4, Component Block (HTML + Tailwind / React JSX), SVG React JSX, and Copy for AI (Cursor / Claude).
-- **Links**: [Product Page](/classsnip/) · [Privacy Policy](/classsnip/privacy/)
+- **Links**: [Product Page](/classsnip/) · [Chrome Web Store](https://chromewebstore.google.com/detail/gdnlmkojaimgcchedacfgoakkpllghig) · [Privacy Policy](/classsnip/privacy/)
 
 ---
 
