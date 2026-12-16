@@ -214,6 +214,85 @@ a:hover {
     color: var(--secondary);
 }
 
+.hm-section-pills {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    margin-top: 1.15rem;
+}
+
+.hm-section-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--primary) !important;
+    background: var(--entry);
+    border: 1px solid var(--border, var(--tertiary));
+    text-decoration: none !important;
+    transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.hm-section-pill span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: var(--tertiary);
+    color: var(--secondary);
+}
+
+.hm-section-pill:hover {
+    border-color: var(--primary-color, #10b981);
+    color: var(--primary-color, #10b981) !important;
+    background: rgba(16, 185, 129, 0.06);
+}
+
+.hm-product-group {
+    scroll-margin-top: 24px;
+}
+
+.hm-product-group + .hm-product-group {
+    margin-top: 2.75rem;
+    padding-top: 2.25rem;
+    border-top: 1px solid var(--border, var(--tertiary));
+}
+
+.hm-group-header {
+    margin-bottom: 1.25rem;
+}
+
+.hm-group-header h2 {
+    margin: 0 0 0.3rem;
+    font-size: 1.38rem;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    color: var(--primary);
+}
+
+.hm-group-header p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--secondary);
+}
+
+.hm-group-header code {
+    font-size: 0.85em;
+    padding: 0.1rem 0.35rem;
+    border-radius: 5px;
+    background: var(--tertiary);
+    color: var(--primary);
+}
+
 .hm-product-list {
     display: flex;
     flex-direction: column;

@@ -6,9 +6,20 @@
     <p class="hm-hero-sub">
       Focused, privacy-first Chrome extensions and Shopify accounting tools — engineered to be fast, local-first, and transparently priced with zero bloat.
     </p>
+    <nav class="hm-section-pills" aria-label="Product categories">
+      <a class="hm-section-pill" href="#chrome-extensions">Chrome Extensions <span>2</span></a>
+      <a class="hm-section-pill" href="#shopify-apps">Shopify Apps <span>1</span></a>
+    </nav>
   </header>
 
-  <div class="hm-product-list">
+  <!-- Section 1: Chrome Extensions -->
+  <section id="chrome-extensions" class="hm-product-group" aria-labelledby="heading-chrome-extensions">
+    <div class="hm-group-header">
+      <h2 id="heading-chrome-extensions">Chrome Extensions</h2>
+      <p>100% local MV3 extensions with zero <code>&lt;all_urls&gt;</code> permissions and one-time Pro pricing.</p>
+    </div>
+
+    <div class="hm-product-list">
 
     <!-- 1. ClassSnip (Flagship Chrome Extension) -->
     <article class="hm-product-card">
@@ -27,7 +38,7 @@
           <div class="hm-identity">
             <img class="hm-app-icon" src="/classsnip/icon.png" alt="ClassSnip icon" width="42" height="42" />
             <div>
-              <h2 class="hm-app-name"><a href="/classsnip/">ClassSnip</a></h2>
+              <h3 class="hm-app-name"><a href="/classsnip/">ClassSnip</a></h3>
               <div class="hm-badges">
                 <span class="hm-badge hm-badge-cat">Chrome Extension</span>
                 <span class="hm-badge hm-badge-live">Live on CWS</span>
@@ -71,63 +82,7 @@
       </div>
     </article>
 
-    <!-- 2. HeimaEden Payout Reconciler (Shopify App + Free CSV Tool) -->
-    <article class="hm-product-card">
-      <a class="hm-card-media" href="/payout-reconciler/" aria-label="Open Payout Reconciler product page">
-        <img
-          src="/images/products/payout-reconciler-preview.png"
-          alt="HeimaEden Payout Reconciler — Shopify Payments payout reconciliation dashboard"
-          width="1600"
-          height="900"
-          loading="lazy"
-        />
-        <span class="hm-media-overlay">View Product &amp; Samples →</span>
-      </a>
-      <div class="hm-card-body">
-        <div class="hm-card-top">
-          <div class="hm-identity">
-            <img class="hm-app-icon" src="/images/products/payout-reconciler-icon.png" alt="Payout Reconciler icon" width="42" height="42" />
-            <div>
-              <h2 class="hm-app-name"><a href="/payout-reconciler/">Payout Reconciler</a></h2>
-              <div class="hm-badges">
-                <span class="hm-badge hm-badge-cat">Shopify App</span>
-                <span class="hm-badge hm-badge-live">Free Tool Live</span>
-              </div>
-            </div>
-          </div>
-          <div class="hm-price-pill">$15/mo Flat</div>
-        </div>
-
-        <p class="hm-app-tagline">
-          Reconcile Shopify Payments lump-sum payouts to the exact cent against bank deposits — built for merchants and bookkeepers who want clean journals without order-tier price hikes.
-        </p>
-
-        <ul class="hm-highlights">
-          <li><strong>Two-Layer Penny-Exact Engine:</strong> Verifies bank deposits across charges, refunds, disputes, reserves &amp; Shopify Capital with explicit Unallocated fallback.</li>
-          <li><strong>4 Accountant-Ready Exports:</strong> 2-sheet Excel (<code>.xlsx</code>), Xero Manual Journal CSV, QuickBooks Online Journal CSV &amp; Generic CSV — zero accounting OAuth write risk.</li>
-          <li><strong>Zero-Upload Free Tool:</strong> Summarize raw Shopify Payout CSVs right in your browser with no signup or file upload.</li>
-        </ul>
-
-        <div class="hm-cta-group">
-          <a class="hm-btn hm-btn-primary" href="/payout-reconciler/tool/">
-            Try Free Browser CSV Tool →
-          </a>
-          <a class="hm-btn hm-btn-secondary" href="/payout-reconciler/">
-            Product &amp; Sample Pack →
-          </a>
-        </div>
-
-        <div class="hm-meta-links">
-          <a href="/payout-reconciler/guides/import-shopify-payouts-xero-quickbooks-csv/">Xero &amp; QBO CSV Guide</a>
-          <span aria-hidden="true">·</span>
-          <a href="/payout-reconciler/guides/why-shopify-payout-does-not-match-bank-deposit/">Why Payouts Don't Match</a>
-          <span aria-hidden="true">·</span>
-          <a href="/privacy/">Privacy</a>
-        </div>
-      </div>
-    </article>
-
-    <!-- 3. TabDock (Chrome Side Panel & Tab Groups Extension) -->
+    <!-- 2. TabDock (Chrome Side Panel & Tab Groups Extension) -->
     <article class="hm-product-card">
       <a class="hm-card-media" href="/tabdock/" aria-label="Open TabDock product page">
         <img
@@ -144,7 +99,7 @@
           <div class="hm-identity">
             <img class="hm-app-icon" src="/images/products/tabdock-icon.png" alt="TabDock icon" width="42" height="42" />
             <div>
-              <h2 class="hm-app-name"><a href="/tabdock/">TabDock</a></h2>
+              <h3 class="hm-app-name"><a href="/tabdock/">TabDock</a></h3>
               <div class="hm-badges">
                 <span class="hm-badge hm-badge-cat">Chrome Extension</span>
                 <span class="hm-badge hm-badge-live">Live on CWS</span>
@@ -188,7 +143,76 @@
       </div>
     </article>
 
-  </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Shopify Apps -->
+  <section id="shopify-apps" class="hm-product-group" aria-labelledby="heading-shopify-apps">
+    <div class="hm-group-header">
+      <h2 id="heading-shopify-apps">Shopify Apps</h2>
+      <p>Flat-rate accounting &amp; payout reconciliation tools built for Shopify merchants and bookkeepers.</p>
+    </div>
+
+    <div class="hm-product-list">
+
+    <!-- 3. HeimaEden Payout Reconciler (Shopify App + Free CSV Tool) -->
+    <article class="hm-product-card">
+      <a class="hm-card-media" href="/payout-reconciler/" aria-label="Open Payout Reconciler product page">
+        <img
+          src="/images/products/payout-reconciler-preview.png"
+          alt="HeimaEden Payout Reconciler — Shopify Payments payout reconciliation dashboard"
+          width="1600"
+          height="900"
+          loading="lazy"
+        />
+        <span class="hm-media-overlay">View Product &amp; Samples →</span>
+      </a>
+      <div class="hm-card-body">
+        <div class="hm-card-top">
+          <div class="hm-identity">
+            <img class="hm-app-icon" src="/images/products/payout-reconciler-icon.png" alt="Payout Reconciler icon" width="42" height="42" />
+            <div>
+              <h3 class="hm-app-name"><a href="/payout-reconciler/">Payout Reconciler</a></h3>
+              <div class="hm-badges">
+                <span class="hm-badge hm-badge-cat">Shopify App</span>
+                <span class="hm-badge hm-badge-live">Free Tool Live</span>
+              </div>
+            </div>
+          </div>
+          <div class="hm-price-pill">$15/mo Flat</div>
+        </div>
+
+        <p class="hm-app-tagline">
+          Reconcile Shopify Payments lump-sum payouts to the exact cent against bank deposits — built for merchants and bookkeepers who want clean journals without order-tier price hikes.
+        </p>
+
+        <ul class="hm-highlights">
+          <li><strong>Two-Layer Penny-Exact Engine:</strong> Verifies bank deposits across charges, refunds, disputes, reserves &amp; Shopify Capital with explicit Unallocated fallback.</li>
+          <li><strong>4 Accountant-Ready Exports:</strong> 2-sheet Excel (<code>.xlsx</code>), Xero Manual Journal CSV, QuickBooks Online Journal CSV &amp; Generic CSV — zero accounting OAuth write risk.</li>
+          <li><strong>Zero-Upload Free Tool:</strong> Summarize raw Shopify Payout CSVs right in your browser with no signup or file upload.</li>
+        </ul>
+
+        <div class="hm-cta-group">
+          <a class="hm-btn hm-btn-primary" href="/payout-reconciler/tool/">
+            Try Free Browser CSV Tool →
+          </a>
+          <a class="hm-btn hm-btn-secondary" href="/payout-reconciler/">
+            Product &amp; Sample Pack →
+          </a>
+        </div>
+
+        <div class="hm-meta-links">
+          <a href="/payout-reconciler/guides/import-shopify-payouts-xero-quickbooks-csv/">Xero &amp; QBO CSV Guide</a>
+          <span aria-hidden="true">·</span>
+          <a href="/payout-reconciler/guides/why-shopify-payout-does-not-match-bank-deposit/">Why Payouts Don't Match</a>
+          <span aria-hidden="true">·</span>
+          <a href="/privacy/">Privacy</a>
+        </div>
+      </div>
+    </article>
+
+    </div>
+  </section>
 
   <aside class="hm-support-bar">
     <div>
