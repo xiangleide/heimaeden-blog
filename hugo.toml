@@ -43,7 +43,7 @@ minify = false
     disableThemeToggle = false      # PaperMod 真实键名：以"取反"控制（默认 true=关闭）。配成 false 才亮出右上角按钮
 
     # 🟢 全站 SEO 兜底描述：所有缺 description 的页面自动 fallback 到此（含 OG 分享预览）
-    description = "HeimaEden — Hardcore tech blog for indie hackers: Jamstack, Hugo, Cloudflare, cross-border payments, and affiliate playbooks targeting Western audiences."
+    description = "HeimaEden — Independent software & games studio building privacy-first Chrome extensions (ClassSnip, TabDock), Shopify accounting tools (Payout Reconciler), and focused indie apps."
 
     showReadingTime = true          # 友好展示真实阅读时间
     showShareButtons = true         # 开启文章末尾精美的社交分享图标
@@ -51,58 +51,32 @@ minify = false
     showBreadCrumbs = false         # 强行关闭显示物理路径面包屑，防止暴露本地隐私
 
 # ==========================================================================
-# 顶部主导航菜单配置 (Main Navbar Menus) — D5 重排：4 大内容集群
+# 顶部主导航菜单配置 (Main Navbar Menus) — Studio Product-First 精简顶栏
+# 原有文章分类 URL (/categories/static-site/, /remote-payment/, /ai-agent/) 全部保留并收拢于 Articles (/archives/)
 # ==========================================================================
-[[menu.main]]
-    identifier = "static-site-menu"
-    name = "Static Site"
-    url = "/categories/static-site/"
-    weight = 10
-
-[[menu.main]]
-    identifier = "remote-payment-menu"
-    name = "Remote Payment"
-    url = "/categories/remote-payment/"
-    weight = 20
-
-[[menu.main]]
-    identifier = "ai-agent-menu"
-    name = "AI Agent"
-    url = "/categories/ai-agent/"
-    weight = 30
-
-# ⏸ side-project-menu 临时移除 (D6 2026-08-20)：content/posts/side-project/ 无文章，
-# 点击会触发 CF Pages 404。等 X1（虚拟卡选型）首篇上线后加回。
-# 还原时解开下方注释即可：
-# [[menu.main]]
-#     identifier = "side-project-menu"
-#     name = "Side Project"
-#     url = "/categories/side-project/"
-#     weight = 40
-
 [[menu.main]]
     identifier = "products-menu"
     name = "Products"
     url = "/products/"
-    weight = 40
+    weight = 10
 
 [[menu.main]]
     identifier = "archives-menu"
-    name = "Archives"
-    url = "/archives/"              # 补齐首尾斜杠，避免 CF Pages 308 跳转
-    weight = 50
+    name = "Articles"
+    url = "/archives/"
+    weight = 20
 
 [[menu.main]]
     identifier = "about-menu"
     name = "About"
     url = "/about/"
-    weight = 70
+    weight = 30
 
 [[menu.main]]
     identifier = "search-menu"
     name = "Search"
-    url = "/search/"                # 补齐首尾斜杠，避免 CF Pages 308 跳转
-    weight = 80
+    url = "/search/"
+    weight = 40
 
 # ==========================================================================
 # 页脚合规法务菜单配置 (Footer Menus)

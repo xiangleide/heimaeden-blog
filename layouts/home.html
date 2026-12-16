@@ -1,0 +1,50 @@
+{{- define "main" }}
+<section class="hm-products hm-home">
+  <header class="hm-products-hero">
+    <span class="hm-eyebrow">HeimaEden Software &amp; Games Studio</span>
+    <h1>Focused Software, Extensions &amp; Indie Tools</h1>
+    <p class="hm-hero-sub">
+      We build fast, privacy-first Chrome extensions, Shopify accounting tools, and upcoming indie apps — designed to solve real workflow problems with transparent, honest pricing.
+    </p>
+    <nav class="hm-section-pills" aria-label="Studio navigation">
+      <a class="hm-section-pill" href="#chrome-extensions">Chrome Extensions <span>2</span></a>
+      <a class="hm-section-pill" href="#shopify-apps">Shopify Apps <span>1</span></a>
+      <a class="hm-section-pill hm-section-pill-muted" href="/archives/">Archived Articles →</a>
+    </nav>
+  </header>
+
+  {{- partial "products-catalog.html" . }}
+
+  {{- $recentPosts := first 3 (where site.RegularPages "Type" "in" site.Params.mainSections) }}
+  {{- if $recentPosts }}
+  <section class="hm-latest-articles" aria-labelledby="heading-latest-articles">
+    <div class="hm-latest-header">
+      <div>
+        <h2 id="heading-latest-articles">Latest Articles &amp; Notes</h2>
+        <p>Product guides, technical deep dives, and archived engineering notes.</p>
+      </div>
+      <a class="hm-btn hm-btn-secondary" href="/archives/">Browse All Articles →</a>
+    </div>
+    <div class="hm-article-grid">
+      {{- range $recentPosts }}
+      <a class="hm-article-card" href="{{ .RelPermalink }}">
+        <div class="hm-article-meta">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+          {{- with .Params.categories }}
+          <span aria-hidden="true">·</span>
+          <span>{{ index . 0 }}</span>
+          {{- end }}
+        </div>
+        <h3>{{ .Title }}</h3>
+        {{- with .Description }}
+        <p>{{ . | plainify | truncate 115 }}</p>
+        {{- else }}
+        <p>{{ .Summary | plainify | truncate 115 }}</p>
+        {{- end }}
+      </a>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+</section>
+{{- end }}
