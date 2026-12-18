@@ -57,11 +57,12 @@
     <p>Payout Reconciler ("the App") provides Shopify Payments payout reconciliation and accounting export services (Excel, Xero Manual Journal CSV, QuickBooks Online Journal CSV, and Generic CSV) to merchants who use Shopify to power their stores. This Privacy Policy describes what store and merchant operational data we access, how it is used and protected, and how it is deleted when you uninstall the App.</p>
 
     <h2>1. Information the App Accesses</h2>
-    <p>When you install Payout Reconciler, we access only the minimum Shopify Admin API scopes necessary to reconcile up to the last 12 months (365 days) of your Shopify Payments deposits:</p>
+    <p>Payout Reconciler requests three read-only Shopify Admin API permissions. Payouts and their underlying orders have different time limits.</p>
     <ul>
-      <li><code>read_shopify_payments_accounts</code> &amp; <code>read_shopify_payments_payouts</code>: Payout dates, payout statuses, net deposit amounts, currency codes, and payout balance transaction summaries.</li>
-      <li><code>read_orders</code> &amp; <code>read_all_orders</code> (active): Aggregate financial order totals (order number such as <code>#1001</code>, subtotal, discounts, shipping, sales tax, and refund subtotals) strictly for breaking down payout transactions across up to the last 12 months (365 days) of Shopify Payments payouts, including cross-period refunds and adjustments.</li>
+      <li><strong>Payouts.</strong> We use <code>read_shopify_payments_accounts</code> and <code>read_shopify_payments_payouts</code> to check whether Shopify Payments is active and sync up to 365 days of payouts. We read payout dates, statuses, currencies, net amounts and the balance transactions behind each payout.</li>
+      <li><strong>Order details.</strong> We use <code>read_orders</code> to look up linked orders created in the last 60 days. We read order identifiers and financial details such as subtotals, discounts, shipping charges, taxes and refunds.</li>
     </ul>
+    <p>For example, a recent payout may include a refund for an older order. If order details are unavailable, we still compare the transaction totals with the payout amount. The breakdown shows any amount we cannot allocate under <strong>Unallocated / Other</strong>.</p>
 
     <h2>2. Zero Buyer PII vs. Merchant &amp; Store Operational Data</h2>
     <p>We strictly separate buyer personal data from minimal merchant authentication and store operational records:</p>
