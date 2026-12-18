@@ -277,9 +277,12 @@
       header { position: static; }
       .card { padding: 20px 16px; }
       .table-scroll-hint { display: block; }
+      #resultsTitle { overflow-wrap: anywhere; }
       table { display: block; overflow-x: auto; }
     }
   </style>
+  <link rel="canonical" href="https://heimaeden.com/payout-reconciler/tool/" />
+  <script defer src="/studio-count.js"></script>
 </head>
 <body>
   <header>
@@ -317,16 +320,21 @@
       </div>
       <input type="file" id="csvFileInput" accept=".csv,text/csv" class="hidden" />
 
-      <div id="errorBox" class="error-box"></div>
+      <div role="alert" id="errorBox" class="error-box"></div>
     </section>
 
     <section class="card hidden" id="resultsSection">
       <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;">
-        <h2 style="margin: 0;" id="resultsTitle">Layer 1 Summary</h2>
+        <h2 style="margin: 0;" id="resultsTitle" tabindex="-1">Layer 1 Summary</h2>
         <button type="button" class="btn btn-secondary" id="downloadCsvBtn">Download Clean Summary CSV</button>
       </div>
 
       <div class="kpi-grid" id="kpiGrid"></div>
+      <p id="sample-note" hidden>
+        Sample only · Two deposits, $256.39 and $172.74, total $429.13.
+        <a href="/payout-reconciler/#samples">See Excel, Xero and QuickBooks exports</a>
+        or <a href="#chooseFileBtn">check your own file</a>.
+      </p>
 
       <div class="manual-verify-box" id="manualVerifyBox">
         <strong style="font-size: 14px; color: var(--text);">Optional: Compare Against Bank Deposit Amount</strong>
@@ -396,7 +404,7 @@
       <a href="/payout-reconciler/#samples">Sample Pack</a> &nbsp;|&nbsp;
       <a href="/support/">Support</a> &nbsp;|&nbsp;
       <a href="/privacy/">Privacy Policy</a> &nbsp;|&nbsp;
-      <a href="mailto:heimaeden@proton.me">heimaeden@proton.me</a> &nbsp;|&nbsp;
+      <a href="mailto:support@heimaeden.com">support@heimaeden.com</a> &nbsp;|&nbsp;
       &copy; 2026 HeimaEden
     </p>
     <p>Shopify, Shopify Payments, Xero, and QuickBooks Online are trademarks of their respective owners. HeimaEden Payout Reconciler is an independent app by HeimaEden and is not affiliated with or endorsed by Shopify Inc., Xero Limited, or Intuit Inc.</p>
@@ -553,13 +561,17 @@
           .join("");
 
         resultsSection.classList.remove("hidden");
-        resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        resultsTitle.focus({ preventScroll: true });
+        resultsSection.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
       }
 
-      function processCsvText(text, label) {
+      let selection = 0;
+      function processCsvText(text, label, sample = false) {
         try {
           const result = window.PayoutCsvEngine.summarizePayoutCsv(text);
+          document.getElementById("sample-note").hidden = !sample;
           renderResult(result, label);
+          window.studioCount?.(sample ? "sample" : "csv");
         } catch (err) {
           showError(err instanceof Error ? err.message : "Failed to parse CSV file.");
         }
@@ -567,11 +579,14 @@
 
       function handleFile(file) {
         if (!file) return;
+        const current = ++selection;
         const reader = new FileReader();
         reader.onload = function (e) {
+          if (current !== selection) return;
           processCsvText(String(e.target.result || ""), file.name);
         };
         reader.onerror = function () {
+          if (current !== selection) return;
           showError("Could not read the selected file.");
         };
         reader.readAsText(file);
@@ -612,18 +627,25 @@
 
       loadSampleBtn.addEventListener("click", function (e) {
         e.stopPropagation();
+        const current = ++selection;
         fetch("/payout-reconciler/samples/sample-raw-payout-transactions.csv")
           .then(function (res) {
             if (!res.ok) throw new Error("Could not load sample CSV.");
             return res.text();
           })
           .then(function (text) {
-            processCsvText(text, "Sample Shopify Payout CSV");
+            if (current === selection) processCsvText(text, "Sample Shopify Payout CSV", true);
           })
           .catch(function (err) {
-            showError(err instanceof Error ? err.message : "Failed to load sample CSV.");
+            if (current === selection) showError(err instanceof Error ? err.message : "Failed to load sample CSV.");
           });
       });
+
+      if (new URLSearchParams(location.search).get("demo") === "1") {
+        document.addEventListener("DOMContentLoaded", () => {
+          if (selection === 0) loadSampleBtn.click();
+        }, { once: true });
+      }
 
       verifyDepositBtn.addEventListener("click", applyManualDepositCheck);
       bankDepositInput.addEventListener("keydown", function (e) {

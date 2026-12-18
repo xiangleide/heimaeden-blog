@@ -61,6 +61,12 @@ minify = false
     weight = 10
 
 [[menu.main]]
+    identifier = "tools-menu"
+    name = "Free Tools"
+    url = "/tools/"
+    weight = 12
+
+[[menu.main]]
     identifier = "games-menu"
     name = "Games"
     url = "/games/"

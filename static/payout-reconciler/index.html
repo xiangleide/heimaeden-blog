@@ -176,7 +176,7 @@
     }
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
       gap: 18px;
       margin-top: 18px;
     }
@@ -270,6 +270,10 @@
       .cta-row .btn { width: 100%; }
     }
   </style>
+  <link rel="canonical" href="https://heimaeden.com/payout-reconciler/" />
+  <meta property="og:image" content="https://heimaeden.com/images/products/payout-reconciler-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script defer src="/studio-count.js"></script>
 </head>
 <body>
   <header>
@@ -297,8 +301,8 @@
         Sync up to 12 months of Shopify Payments payouts automatically, verify every bank deposit with a transparent two-layer ledger engine, and export balanced reports for <strong>Excel</strong>, <strong>Xero</strong>, and <strong>QuickBooks Online</strong> — without risky accounting OAuth write access or BFCM order-tier price jumps.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" id="primary-install-cta" href="mailto:heimaeden@proton.me?subject=Early%20Access%20%E2%80%94%20HeimaEden%20Payout%20Reconciler">Request Early Access (In Shopify Review)</a>
-        <a class="btn btn-secondary" href="/payout-reconciler/tool/">Try Free Browser CSV Tool</a>
+        <a class="btn btn-primary" id="demo-cta" href="/payout-reconciler/tool/?demo=1">Try a free demo · No signup</a>
+        <a class="btn btn-secondary" id="primary-install-cta" href="mailto:support@heimaeden.com?subject=Early%20Access%20%E2%80%94%20HeimaEden%20Payout%20Reconciler">Request Early Access (In Shopify Review)</a>
         <a class="btn btn-secondary" href="#samples">Download Sample Export Pack</a>
       </div>
       <div class="trust-strip">
@@ -425,7 +429,7 @@
       <a href="/payout-reconciler/#samples">Sample Pack</a> &nbsp;|&nbsp;
       <a href="/support/">Support</a> &nbsp;|&nbsp;
       <a href="/privacy/">Privacy Policy</a> &nbsp;|&nbsp;
-      <a href="mailto:heimaeden@proton.me">heimaeden@proton.me</a> &nbsp;|&nbsp;
+      <a href="mailto:support@heimaeden.com">support@heimaeden.com</a> &nbsp;|&nbsp;
       &copy; 2026 HeimaEden
     </p>
     <p>Shopify, Shopify Payments, Xero, and QuickBooks Online are trademarks of their respective owners. HeimaEden Payout Reconciler is an independent app by HeimaEden and is not affiliated with or endorsed by Shopify Inc., Xero Limited, or Intuit Inc.</p>
@@ -437,6 +441,10 @@
     if (APP_STORE_URL) {
       const cta = document.getElementById("primary-install-cta");
       if (cta) {
+        const demo = document.getElementById("demo-cta");
+        demo.className = "btn btn-secondary";
+        cta.className = "btn btn-primary";
+        demo.before(cta);
         cta.href = APP_STORE_URL;
         cta.textContent = "Install on Shopify App Store (14-Day Free Trial)";
       }

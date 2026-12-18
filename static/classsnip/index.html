@@ -9,7 +9,7 @@
   <meta property="og:description" content="100% local Chrome MV3 CSS &amp; Tailwind v3/v4 inspector + SVG extractor. Zero host permissions, zero subscription." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://heimaeden.com/classsnip/" />
-  <meta property="og:image" content="https://heimaeden.com/classsnip/icon.png" />
+  <meta property="og:image" content="https://heimaeden.com/images/products/classsnip-preview.png" />
   <link rel="icon" type="image/png" href="/classsnip/icon.png" />
   <style>
     :root {
@@ -48,7 +48,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 14px 0;
+      padding: 14px 20px;
       flex-wrap: wrap;
     }
     .brand {
@@ -70,7 +70,7 @@
     .nav-links a { color: var(--muted); font-weight: 500; }
     .nav-links a:hover { color: var(--text); text-decoration: none; }
     .hero {
-      padding: 72px 0 48px;
+      padding: 40px 0 28px;
       text-align: center;
     }
     .pill {
@@ -152,7 +152,7 @@
     }
     .pricing-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
       gap: 20px;
       margin-bottom: 56px;
     }
@@ -187,7 +187,44 @@
       flex-wrap: wrap;
       margin-bottom: 10px;
     }
+    .inspect-demo {
+      padding: clamp(14px, 3vw, 26px);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      margin-bottom: 28px;
+    }
+    .inspect-demo h2 { font-size: 1.15rem; margin: 0 0 12px; }
+    .inspect-grid { display: grid; grid-template-columns: 2fr 3fr; gap: 16px; }
+    .inspect-grid > div { min-width: 0; }
+    .inspect-stage {
+      background: radial-gradient(#334155 1px, transparent 1px) 0 0/14px 14px, #020617;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      padding: 22px;
+      align-items: center;
+      border-radius: 12px;
+    }
+    .inspect-demo button { cursor: pointer; border: 0; font: inherit; }
+    .inspect-stage button { background: transparent; padding: 0; display: flex; color: white; }
+    .inspect-stage [aria-pressed="true"] { outline: 2px dashed #38bdf8; outline-offset: 5px; }
+    #sample-button { background: #047857; color: #fff; padding: 10px 18px; border-radius: 12px; }
+    .formats { display: flex; gap: 6px; flex-wrap: wrap; }
+    .formats button { background: #24324a; color: white; border-radius: 8px; padding: 9px 12px; font-size: .88rem; }
+    .formats [aria-pressed="true"] { background: #7dd3fc; color: #082f49; }
+    .inspect-demo pre { white-space: pre-wrap; overflow-wrap: anywhere; color: #a7f3d0; font: .9rem/1.55 monospace; min-height: 7em; margin-bottom: 0; }
+    .inspect-demo small { color: var(--muted); }
+    @media (max-width: 640px) {
+      .inspect-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 24px; }
+      .nav-links { gap: 10px; font-size: .8rem; line-height: 2; }
+    }
   </style>
+  <link rel="canonical" href="https://heimaeden.com/classsnip/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script defer src="/studio-count.js"></script>
 </head>
 <body>
   <header>
@@ -201,7 +238,7 @@
         <a href="#pricing">Pricing</a>
         <a href="/classsnip/privacy/">Privacy</a>
         <a href="/classsnip/terms/">Terms</a>
-        <a href="/products/">HeimaEden Products</a>
+        <a href="/products/">Products</a>
       </nav>
     </div>
   </header>
@@ -218,6 +255,28 @@
         <a href="#pricing" class="btn btn-secondary">Get Pro — $19 Once</a>
       </div>
     </section>
+
+    <section id="demo" class="inspect-demo" hidden>
+      <h2>Interactive sample · Select the button or the star</h2>
+      <div class="inspect-grid">
+        <div class="inspect-stage">
+          <button type="button" aria-pressed="true" id="pick-button"><span id="sample-button">Get started</span></button>
+          <button type="button" aria-label="Inspect star" aria-pressed="false" id="pick-star">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="#fbbf24" stroke="#fde68a" stroke-width="1.5"><path d="M12 2 15 8.5 22 9.5 17 14.5 18 22 12 18.5 6 22 7 14.5 2 9.5 9 8.5Z"/></svg>
+          </button>
+        </div>
+        <div>
+          <div class="formats">
+            <button id="raw-code" aria-pressed="true">CSS</button>
+            <button id="mapped-code" aria-pressed="false">Tailwind</button>
+            <button id="copy-code">Copy</button>
+          </div>
+          <pre aria-live="polite" id="snippet"></pre>
+          <small id="copy-feedback" role="status">Sample outputs only. No extension needed.</small>
+        </div>
+      </div>
+    </section>
+    <script src="/classsnip/demo.js" defer></script>
 
     <section id="features" class="grid">
       <div class="card">

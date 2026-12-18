@@ -8,22 +8,22 @@ showToc = true
 layout = "single"
 +++
 
-*Last Updated: August 12, 2026*
+*Last Updated: December 18, 2026*
 
 At **HeimaEden** (`https://heimaeden.com`), the privacy of our visitors is one of our main priorities. This Privacy Policy document contains types of information that is collected and recorded by HeimaEden and how we use it.
 
 ## 1. Information We Collect
-We only collect personal information that you voluntarily provide to us, such as your name and email address when you subscribe to our newsletter or leave a comment on our technical tutorials.
+If you email us, we receive your email address and whatever you include in the message. Do not send transaction files or credentials to support.
 
-## 2. Log Files
-HeimaEden follows a standard procedure of using log files. These files log visitors when they visit websites. The information collected by log files includes internet protocol (IP) addresses, browser type, Internet Service Provider (ISP), date and time stamp, referring/exit pages, and possibly the number of clicks. These are not linked to any information that is personally identifiable.
+## 2. Hosting and request logs
 
-## 3. Google DoubleClick DART Cookie & Third-Party Ads
-Google is one of the third-party vendors on our site. It uses cookies, known as DART cookies, to serve ads to our site visitors based upon their visit to HeimaEden and other sites on the internet.
+Our hosting provider processes network data such as IP address, browser and request time to deliver and protect the site.
 
-Our third-party ad networks (such as Google AdSense) use technologies like cookies, JavaScript, or Web Beacons that are used in their respective advertisements and links that appear on HeimaEden. They automatically receive your IP address when this occurs. These technologies are used to measure the effectiveness of their advertising campaigns and/or to personalize the advertising content that you see on websites that you visit.
+## 3. Aggregate website measurement
 
-Note that HeimaEden has no access to or control over these cookies that are used by third-party advertisers.
+We use request counts to see which pages and product actions are useful. A store or checkout click, game link, sample download, demo interaction or successful CSV summary can request a fixed path on heimaeden.com. The event script sends no referrer, cookies, visitor ID, filenames, amounts or CSV content. The CSV tool processes your data locally. These counts measure actions, not purchases or individual people.
+
+The event script skips browsers with Do Not Track or Global Privacy Control enabled. External stores and checkout providers have their own privacy policies.
 
 ## 4. GDPR & CCPA Privacy Rights (Do Not Sell My Personal Information)
 If you are a resident of the European Economic Area (EEA) or California, you have certain data protection rights:
@@ -33,4 +33,4 @@ If you are a resident of the European Economic Area (EEA) or California, you hav
 * **The right to request** that we do not sell your personal information to third parties.
 
 ## 5. Contact Us
-If you have additional questions or require more information about our Privacy Policy, do not hesitate to contact us at: **heimaeden@proton.me**.
+If you have additional questions or require more information about our Privacy Policy, do not hesitate to contact us at: **support@heimaeden.com**.
