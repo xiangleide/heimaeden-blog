@@ -1,12 +1,52 @@
-# 🗺️ HeimaEden 独立站全球变现项目全景路线图与资产白皮书
+# HeimaEden 软件与游戏工作室
 
-> **项目定位**：面向欧美技术出海市场的硬核程序员技术博客与联盟营销（Affiliate Marketing）网赚独立站。
-> **核心站点**：[HeimaEden.com](https://heimaeden.com)
-> **大后方控制中心**：本文件作为项目的动态路线图，后续所有新增的工作模块、技术细节及搞钱计划请在此处持续追加同步。
+[HeimaEden](https://heimaeden.com/) 是面向海外用户的独立软件与游戏工作室。这个仓库维护英文官网，包括产品介绍、浏览器演示、免费工具、游戏预告、使用指南和技术文章。站点使用 Hugo 和 PaperMod 构建，通过 Cloudflare Pages 发布。
 
----
+## 产品与入口
 
-## 📅 一、 项目当前所处里程碑（Project Milestones）
+| 入口 | 用户可以做什么 | 本仓库维护的内容 |
+| --- | --- | --- |
+| [ClassSnip](https://heimaeden.com/classsnip/) | 试用 CSS、Tailwind 和 SVG 示例，前往 Chrome 商店或购买 Pro | [落地页与示例](static/classsnip/) |
+| [TabDock](https://heimaeden.com/tabdock/) | 体验保存和恢复标签组，前往 Chrome 商店或购买 Pro | [落地页与示例](static/tabdock/) |
+| [Payout Reconciler](https://heimaeden.com/payout-reconciler/) | 了解 Shopify Payments 对账，查看样表和导入指南 | [产品页、指南和样表](static/payout-reconciler/)、[隐私政策](static/privacy/index.html)、[支持页](static/support/index.html) |
+| [Free Tools](https://heimaeden.com/tools/) | 在浏览器中汇总打款 CSV，可先试用示例文件 | [工具目录](layouts/tools.html)、[本地 CSV 工具](static/payout-reconciler/tool/) |
+| [Games](https://heimaeden.com/games/) | 查看 Quackfall 玩法与截图 | [游戏资料](content/games.md)、[展示模板](layouts/games.html)、[截图](assets/images/games/) |
+| [Articles](https://heimaeden.com/archives/) | 阅读静态建站、AI 工作流和跨境支付文章 | [文章与草稿](content/posts/)、[归档模板](layouts/archives.html) |
+
+扩展本体与授权服务分别在 `stylesnip`（ClassSnip）和 `tabdock` 项目中维护。Shopify 后台应用在 `ShopifyProjects/payout-reconciler`，官网的 CSV 工具有独立实现。Quackfall 在此仓库中只有预告资料。
+
+## 维护指南
+
+- **首页与导航**　调整[首页](layouts/home.html)、[产品目录](layouts/_partials/products-catalog.html)或[主菜单](hugo.toml)时，核对各产品页的价格、状态和链接。官网样例展示的是预设数据。
+- **Shopify 上架**　截至 2026-12-18，首页仍标注审核中，[产品页](static/payout-reconciler/index.html)使用申请试用的邮件入口。拿到正式商店地址后，同步更新首页、静态按钮和 `APP_STORE_URL`。权限有变动时，核对应用的 `shopify.app.toml`、官网隐私页及 Shopify 项目中的提审资料。
+- **搜索与隐私**　新增独立静态页面时，检查[站点地图](layouts/sitemap.xml)。[官网隐私说明](content/legal/privacy-policy.md)与各产品的隐私页分别维护。
+- **使用统计**　[事件列表](data/signals.json)和[计数脚本](assets/studio-count.js)定义汇总请求。用 `python3 scripts/studio-report.py 2026-12-18 --dry-run` 检查查询。商店与结账点击只能反映访问意向，实际安装量和订单量需另行核对。
+- **文章**　从[文章工作流](Content-Agent-TCM.md)进入，按[协作流程](docs/article-writing-workflow.md)核实事实、处理截图、定稿和翻译。优先回答用户在使用工具或开发过程中遇到的具体问题。
+
+## 本地预览与检查
+
+在仓库根目录运行以下命令。预览时打开 [localhost:1313](http://localhost:1313/)，需要查看草稿时给预览命令加上 `--buildDrafts`。
+
+```sh
+hugo server --baseURL http://localhost:1313/
+```
+
+生产构建不包含草稿。以下命令使用临时输出目录，便于检查独立静态页面和 Hugo 生成的页面。
+
+```sh
+hugo --environment production --destination "$(mktemp -d)"
+```
+
+按[项目说明](CLAUDE.md)检查本次修改涉及的文章、图片、链接和渲染结果。推送主分支会触发部署。
+
+## 历史记录
+
+<details>
+<summary>展开 2026 年 8 月博客建站记录、旧待办及联盟营销规划</summary>
+
+以下保留早期决策和工作日志。其中的进度、联系方式与排期均为当时记录，当前工作室信息见上文。
+
+## 一、博客阶段的里程碑
 
 | 里程碑阶段 | 核心任务目标 | 当前状态 | 达成时间 / 预期时间 |
 | :--- | :--- | :--- | :--- |
@@ -39,7 +79,7 @@
 
 ---
 
-## 📝 三、 当前即时执行待办事项（Immediate Todo List）
+## 三、博客阶段的待办记录
 
 > 💡 **操作指南**：今晚电脑端的基建已经以无可挑剔的品质全部封顶，当前处于移动端/碎片时间状态，请按照以下顺序在明天推进商务收金通道的落地。
 
@@ -80,7 +120,7 @@
 
 ---
 
-## 📝 六、 下一阶段工作计划与备忘录（Project Notes & Appendices）
+## 六、博客阶段的工作计划与备忘录
 
 *( 💡 **小提示**：后续你在实际操盘中，无论是遇到新的报错、构思出了新的高转化搞钱选题、还是成功拿下了哪家大 SaaS 厂的联盟推广资格，直接用编辑器打开本文件，在下方依次追加：`### 2026-XX-XX 工作同步：xxxx` 即可，这里将成为你出海赚美金的终极备忘档案库！)*
 
@@ -128,7 +168,7 @@
 
 *   **2026-08-15 状态校准 / D4 第二次（USD 账户申请成功）**：WorldFirst USD Global Account 已申请成功，业务类型选「数字内容创作」无误。**4 字段（Account Number / Routing Number / SWIFT / Bank Name）尚未截图复制**。
     * M3 进度：95% → **98%**（仅 4 字段截图 + AdSense 绑定两步即 100%）
-    * 📋 **下一步**（按 [`docs/worldfirst-usd-checklist.md`](../docs/worldfirst-usd-checklist.md)）：
+    * 📋 **下一步**（按 [`docs/worldfirst-usd-checklist.md`](docs/worldfirst-usd-checklist.md)）：
         1. **Phase 2**：进控制台复制 4 字段，截图保存至 `~/Documents/heimaeden-payout/worldfirst-usd-2026-08-XX/`
         2. **Phase 3**：写入 `hugo.toml [params.payout]` 段（本地版，不进 git）
         3. **Phase 4**：AdSense 后台绑定 USD 账户，等测试款到账（7-14 天）
@@ -138,8 +178,8 @@
     * M3 = 100% 收官门槛**降低**：Phase 5（联盟账户绑定）从「收官必备」调整为「M5 阶段按需触发」，M3 闭环只需 Phase 1-4（即 AdSense 单账户完整链路）
     * 备份通道方案简化：WorldFirst 多账户即可覆盖主需求，Payoneer / Wise 仅在 WorldFirst 整体异常时启用
     * 📂 **更新文档**：
-        * [`docs/archive/think-payment-2026-08-27.md`](../docs/archive/think-payment-2026-08-27.md) §一-5 新增账户结构说明
-        * [`docs/worldfirst-usd-checklist.md`](../docs/worldfirst-usd-checklist.md) Phase 5 改为 M5 延后 + 备份章节简化
+        * [`docs/archive/think-payment-2026-08-27.md`](docs/archive/think-payment-2026-08-27.md) §一-5 新增账户结构说明
+        * [`docs/worldfirst-usd-checklist.md`](docs/worldfirst-usd-checklist.md) Phase 5 改为 M5 延后 + 备份章节简化
         * §7.3 D2 同步加注
 *   **2026-08-15 状态校准 / D4 第四次（Phase 2 完成 + 安全事件复盘）**：WorldFirst USD 账户 4 字段（Account Number / Routing Number / SWIFT / Bank Name）截图已保存至 `~/Documents/heimaeden-payout/worldfirst-adsense-2026-08-15/account-overview.png`。M3 进度：98% → **99%**。
     * 🚨 **安全事件复盘（必读，下次同类操作 SOP）**：用户首次将截图放在 `docs/`（git tracked 目录）→ Claude 立即识别安全风险并询问 → 用户选 A → 移到 git 外安全位置。**教训**：(1) docs/ 虽不是 Hugo 内容树，但仍是 git 工作树的一部分，敏感资产永远不进 repo。(2) checklist §3.1 明确建议路径 `~/Documents/heimaeden-payout/`，执行 SOP 必须先看 checklist，不能图方便就近放。
@@ -434,7 +474,7 @@
 
 ## 🧭 七、 项目启动复盘与下阶段作战图（Retrospective & Forward Battle Map）
 
-> **模块定位**：本节是 **M3-M5 全部后续动作的唯一战略参考源**，与第六节「动态备忘」剥离——前者记流水，后者管路线。每次决定下一步动作前，先在本节找锚点；本节没有的，才回第六节补临时记录。
+> 本节记录 2026 年 8 月的内容与变现计划。工作室当前维护范围见本文开头。
 
 ### 🔧 7.1 关键事实校准（Fact Calibration）
 
@@ -520,7 +560,7 @@
 - [ ] **P3** 联盟植入：选型对比文章 → Payoneer / Wise / PingPong 联盟链接；排错文章 → 仅广告
 - [ ] **P4** 双向内链：AdSense / 联盟变现文章 ↔ `remote-payment/` 收款文章（互推权重）
 - [ ] **P5** 每 8-12 个月批量复核全部收款文章（KYC 规则、费率、平台名称变更）
-- [ ] ⏸ **冷却自检**：每篇收款文上线前，对照 [`docs/archive/think-payment-2026-08-27.md §六`](../docs/archive/think-payment-2026-08-27.md) 风险规避5条硬约束逐条打勾
+- [ ] ⏸ **冷却自检**：每篇收款文上线前，对照 [`docs/archive/think-payment-2026-08-27.md §六`](docs/archive/think-payment-2026-08-27.md) 风险规避5条硬约束逐条打勾
 
 #### 📍 阶段 ε — M5 长跑（D30 → D90）
 
@@ -537,3 +577,5 @@
 - [ ] 无未关闭的 `auto`/`toml`/`favicon` 漂移
 - [ ] 截图、Routing/Account 等敏感数据入库不入 git
 - [ ] GSC / 分析后台已就绪（指标可观察，不可观察的改进不算完成）
+
+</details>

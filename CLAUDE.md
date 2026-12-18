@@ -1,59 +1,28 @@
 # CLAUDE.md — HeimaEden Project Auto-Loaded Instructions
 
-> **Auto-loaded by Claude Code on every session start.** This file is the
-> **single source of truth for hard constraints**. Soft strategy lives in
-> `README.md` §7. Workflow SOP lives in `Content-Agent-TCM.md`.
->
-> **Project clock**:
-> - Start date = **2026-08-11** (D0, domain registration)
-> - This file's authoring = **D3** (2026-08-14)
-> - Last revision = **D24** (2026-09-01) — §3.8 rule 7 末段事实修正 + 新增 series taxonomy 同步声明铁律（trigger: D23 #34）
-
----
+Updated 2026-12-18. See [README.md](README.md) for the studio overview and maintenance guide. The collapsed blog-era roadmap is historical. [Content-Agent-TCM.md](Content-Agent-TCM.md) covers the article workflow.
 
 ## 1. Project Identity
 
-- **Site**: https://heimaeden.com — Hugo static blog, PaperMod theme
-- **Owner intent**: English-language overseas tech blog + affiliate marketing
+- **Site** — [HeimaEden](https://heimaeden.com/), an independent software and games studio. Hugo and PaperMod generate the English site for Cloudflare Pages. Keep `locale = "en-us"` and `hasCJKLanguage = false`.
+- **Products** — ClassSnip and TabDock are Chrome extensions. Payout Reconciler is a Shopify app. This repo hosts their public pages, demos, support material and a browser-only CSV tool. Extension code, licensing services and the Shopify backend live in separate projects.
+- **Games and articles** — Quackfall has a preview gallery. Engineering articles and product guides help readers solve specific problems. Article rules below apply to editorial work.
 - **AI combo (TCM)**: MiniMax-M3 (default tier) ➔ Claude Opus 4.6 (translation / SEO tier)
-- **Hard-coded locale**: `locale = "en-us"`, `hasCJKLanguage = false`
 
----
+## 2. Directory Map
 
-## 2. Directory Map (do not reorganize without consulting README §7.3)
+| Area | Files |
+| --- | --- |
+| Homepage, product catalog and navigation | `layouts/home.html`, `layouts/products.html`, `layouts/_partials/products-catalog.html`, `layouts/_partials/header.html`, `hugo.toml` |
+| Product pages and demos | `static/classsnip/`, `static/tabdock/`, `static/payout-reconciler/` |
+| Free tools and games | `layouts/tools.html`, `static/payout-reconciler/tool/`, `content/games.md`, `layouts/games.html`, `assets/images/games/` |
+| Product support and policies | Shopify app in `static/support/` and `static/privacy/`, extension policies under each extension folder, site policies in `content/legal/` |
+| Articles and imagery | `content/posts/{static-site,remote-payment,ai-agent}/`, `assets/images/`, `layouts/_markup/render-image.html`, `static/images/og-default.png` |
+| Site styling and theme | `assets/css/extended/`, `layouts/partials/extend_head.html`, `themes/PaperMod/` |
+| Discovery and measurement | `layouts/sitemap.xml`, `static/_redirects`, `data/signals.json`, `assets/studio-count.js`, `scripts/studio-report.py` |
+| Editorial checks | `scripts/lint-post.sh`, `scripts/optimize-image.sh`, `scripts/redact-image.sh`, `scripts/check-image-size.sh` |
 
-```
-/                       # repo root
-├── README.md           # strategic roadmap (do not move sections around)
-├── CLAUDE.md           # this file (hard constraints)
-├── Content-Agent-TCM.md  # TCM 6-stage SOP
-├── hugo.toml           # site config (TOML only)
-├── archetypes/default.md
-├── assets/
-│   ├── css/extended/extended.css   # theme override (geek-green)
-│   └── images/                     # CONTENT screenshots (Hugo-processed → WebP)
-│       └── <category>/             # e.g. static-site/, remote-payment/
-│           ├── <shared>.png        # cross-article in same category
-│           └── <article-slug>/     # e.g. static-blog-setup-guide/
-│               └── <purpose>.png   # article-specific screenshots
-├── content/
-│   ├── about.md, archives.md, search.md
-│   ├── legal/                       # privacy/cookie/terms/affiliate
-│   └── posts/
-│       ├── remote-payment/         # M4 money hook target
-│       └── static-site/            # existing 2 long-form posts
-├── layouts/
-│   ├── _markup/render-image.html   # image render hook (WebP + lazy + dimensions)
-│   ├── _partials/header.html       # custom override
-│   └── partials/extend_head.html   # OG fallback tags
-├── scripts/
-│   ├── lint-post.sh                # front matter / body constraint linter
-│   ├── optimize-image.sh           # MUST run before staging screenshots (§3.3.2)
-│   └── redact-image.sh             # MUST run on screenshots with PII (§3.3.4)
-├── static/                         # GSC verify, robots.txt, _redirects
-│   └── images/og-default.png       # OG card ONLY — never content screenshots
-└── themes/PaperMod/                # TODO: migrate to Hugo Modules
-```
+Check the homepage, catalog and relevant static pages together for changes to pricing, store links or launch status. For Shopify permissions, compare the privacy page with the app configuration and launch documents in ShopifyProjects.
 
 ---
 
@@ -247,9 +216,9 @@ hugo --gc                          # rebuild from scratch — no stale carry-ove
 Hard rules when writing English long-form posts (≥800 words). Violation = content-farming anti-pattern (Google HCU risk).
 
 1. **AI does not write first-person experience in 初稿**. First-draft tone must be step-by-step 操作清单 ("步骤 1：打开 X..."), NOT "I went through this debugging marathon...". First-person ONLY appears in 第二版, AND only when user has hands-on fact basis to back it up.
-2. **Topic recommendation is context-driven**. AI 不凭空选题. Before recommending, must scan: (a) existing `content/posts/*` distribution by category; (b) `docs/archive/think-templates-2026-08-27.md` / `docs/archive/think-payment-2026-08-27.md` topic coverage; (c) recent 3 posts (avoid consecutive same-topic); (d) Money Hook density vs README §7.3 E1 (≥15 篇长文 → AdSense). 题目库协作产生于 `docs/archive/topic-pool-2026-08-27-archive.md` (TBD by separate session).
+2. **Topic recommendation**. When asked for ideas, review the product guides, existing articles and three most recent posts. Identify a concrete reader problem and what evidence or working example can answer it. Use archived topic lists for background.
 3. **Real content screenshots only**. AI does NOT use Unsplash/Pexels as content screenshots (those are for cover images only, per §3.3). Content screenshots MUST come from user's hands-on operation. 初稿必须标注截图位（位置 + 脱敏 + 文件命名规范）。
-4. **Affiliate placeholders in 初稿, not translation**. 初稿阶段就标 `[联盟-占位 platform]` + 推荐用语模板（按 README §五-3 双向互惠）。不延迟到翻译阶段。
+4. **Affiliate placeholders**. Where relevant, mark `[联盟-占位 platform]` in the Chinese draft and explain the benefit and disclosure. Verify any offer before publication (§3.4).
 5. **Translation is 字面对应, not 改写**. 第三阶段翻译：AI 不增删任何事实, 不改写用户原话, 仅做字面对应 + 地道英语表达 + SEO 结构。
 6. **Cross-reference facts must have explicit anchors** (added 2026-08-16, D5). AI 起草时, 凡涉及**跨文章 / 跨工具 / 跨阶段**的事实性 cross-reference (e.g. "AdSense 收款可直接复用 PayPal 通道"), 必须能在以下任一锚点直接验证: (a) 用户本会话口述; (b) `CLAUDE.md` / `README.md` / `docs/*.md` 已有记录. **无锚点 → 必须用占位语**（如 "详见 XXX 文章" / "[待确认：YYY]"）, **绝不写结论句**. Violation = 凭空添加 cross-reference 关系, 与 rule 5 同等严重 (内容农场反模式).
 7. **Cluster integration before [zh-final]** (added 2026-08-30, D21). Before [zh-final] commit, scan existing articles in same `categories` + last 30 days for cluster opportunity. If ≥2 articles share topic (keyword / persona / workflow 连续性):
@@ -308,17 +277,17 @@ Full 8-step SOP + 联盟预留格式 + 截图标注格式 + commit 边界：see 
 
 | Question | Go to |
 |---|---|
-| "What stage are we in?" | `README.md §7.3 Forward Battle Map` |
-| "What just happened?" | `README.md §6 Dynamic Notes` |
+| "What does the studio offer?" | `README.md` → 产品与入口 |
+| "What changed recently?" | Local Git history and the affected product’s launch tracker |
 | "How do I run TCM stage X?" | `Content-Agent-TCM.md` |
 | "How do I write a new long-form post?" | `docs/article-writing-workflow.md` (8-step collaboration SOP) |
 | "Is this hard rule?" | this file (§3) |
-| "Is this preference?" | `README.md §5 Operational Precautions` |
+| "Where do I update product information?" | `README.md` → 维护指南 |
 | "Local `hugo server` shows 404 for newly-added images?" | `docs/dev-server-baseurl.md` — `--baseURL http://localhost:1313/` override required |
 
 ### Pre-action checklist (every time you produce or modify a `.md`)
 
-1. Confirm the task belongs to current `README.md §7.3` phase; if missing, propose new bullet there first.
+1. Check the affected product or article against the maintenance guide in `README.md`.
 2. Apply §3 constraints while writing.
 3. Run `/scripts/lint-post.sh <path>` if it exists, or rebuild with `hugo --gc` and verify zero errors.
 4. **Image audit** (added D20): if the diff includes any `assets/images/...` file, run `./scripts/check-image-size.sh` **before staging**. If a body image exceeds 500 KB or a cover exceeds 200 KB, compress in place with the PIL palette-quantize snippet in §3.3.5 and re-run until clean. This complements `optimize-image.sh` (width ceiling, §3.3.2) — the two scripts are not redundant.
@@ -346,7 +315,7 @@ Format:
 - [YYYY-MM-DD] symptom → root cause → fix (path:line)
 ```
 
-Current known issues live in §6 of `README.md`. When triaged, mirror them here with one-line summary for quick scanning.
+Use the relevant project tracker for current issues. README section 六 records the earlier blog phase.
 
 ---
 

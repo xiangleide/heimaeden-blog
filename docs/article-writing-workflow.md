@@ -27,21 +27,10 @@
 
 ### AI 推荐前必须扫描
 
-1. **现有文章分布**：
-   ```bash
-   find content/posts -name '*.md' | xargs -I{} dirname {} | sort | uniq -c
-   ```
-   - `static-site`：N 篇
-   - `remote-payment`：M 篇
-   - `side-project`：K 篇
-   - ratio = N / (N+M+K)
-2. **话题覆盖度**：对照 `docs/archive/think-templates-2026-08-27.md`（30 条）+ `docs/archive/think-payment-2026-08-27.md`（35 条）
-   - 已写过的话题列表
-   - 高 SEO 价值空白话题
-3. **最近 3 篇 topics**：避免连续同话题
-4. **Money Hook 密度**：对照 `README §7.3 E1`（≥15 篇长文 → AdSense）
-   - 当前已有多少篇 affiliate-ready 文章？
-   - 距 AdSense 申请还差几篇？
+1. **读者问题**　从[工作室产品与入口](../README.md#产品与入口)、用户提供的反馈或可复现的开发问题出发，明确读者希望完成的任务。
+2. **现有内容**　检查 `content/posts/` 下的 `static-site`、`remote-payment`、`ai-agent` 三个分类和 `static/payout-reconciler/guides/` 下的产品指南。区分草稿和已发布内容，核对最近三篇文章是否已覆盖同一问题。
+3. **证据与形式**　确认能否提供真实步骤、日志、截图或可复用示例。已有指南能解决同一问题时，优先考虑补充原文。涉及产品能力或价格时，对照产品页和当前实现。
+4. **关联入口**　仅在有助于读者完成任务时链接产品演示、免费工具或相关指南。联盟链接按 §1.3 处理。
 
 ### AI 推荐输出
 
@@ -113,7 +102,7 @@
 
 ```markdown
 > 📎 **【联盟-占位 platform】** 待第二版确定
-> 推荐用语模板（按 README §五-3 双向互惠）：
+> 推荐用语模板（核实读者权益并披露推广关系，见 CLAUDE.md §3.4）：
 > "I use {platform} for my own {use case}. If you sign up via my link,
 > you get {benefit}, and I earn a small commission at no extra cost to you."
 > 链接变量：`{{ ref "data/affiliates.toml#platform" }}`（Phase 5 启用时填真值）
@@ -378,7 +367,7 @@ hugo --gc
 
 ```markdown
 > 📎 **【联盟-占位 platform】** 待第二版确定
-> 推荐用语模板（按 README §五-3 双向互惠）：
+> 推荐用语模板（核实读者权益并披露推广关系，见 CLAUDE.md §3.4）：
 > "I use {platform} for my own {use case}. If you sign up via my link,
 > you get {benefit}, and I earn a small commission at no extra cost to you."
 > 链接变量：`{{ ref "data/affiliates.toml#platform" }}`
