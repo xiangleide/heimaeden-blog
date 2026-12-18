@@ -2,13 +2,16 @@
 <section class="hm-products hm-home">
   <header class="hm-products-hero">
     <span class="hm-eyebrow">HeimaEden Software &amp; Games Studio</span>
-    <h1>Focused Software, Extensions &amp; Indie Tools</h1>
+    <h1>Software, Extensions &amp; Indie Games</h1>
     <p class="hm-hero-sub">
-      We build fast, privacy-first Chrome extensions, Shopify accounting tools, and upcoming indie apps — designed to solve real workflow problems with transparent, honest pricing.
+      We build privacy-first Chrome extensions and Shopify accounting tools. For your next break, we’re making a puzzle game about rubber ducks.
     </p>
     <nav class="hm-section-pills" aria-label="Studio navigation">
       <a class="hm-section-pill" href="#chrome-extensions">Chrome Extensions <span>2</span></a>
       <a class="hm-section-pill" href="#shopify-apps">Shopify Apps <span>1</span></a>
+      {{- with site.GetPage "/games" }}
+      <a class="hm-section-pill" href="{{ .RelPermalink }}">Games <span>{{ len .Params.games }}</span></a>
+      {{- end }}
       <a class="hm-section-pill hm-section-pill-muted" href="/archives/">Archived Articles →</a>
     </nav>
   </header>
