@@ -3,7 +3,7 @@
         <div class="logo">
             {{- $label_text := (site.Params.label.text | default site.Title) }}
             {{- if site.Title }}
-            <a href="{{ "" | absLangURL }}" accesskey="h" title="{{ $label_text }} (Alt + H)">
+            <a href="{{ "" | relLangURL }}" accesskey="h" title="{{ $label_text }} (Alt + H)">
                 {{- if site.Params.label.icon }}
                 {{- $img := resources.Get site.Params.label.icon }}
                 {{- if $img }}
@@ -90,7 +90,7 @@
             {{- $page_url:= $currentPage.Permalink | absLangURL }}
             <li {{- if eq .Identifier "search-menu" }} class="menu-item-icon" {{- end }}>
                 {{- if eq .Identifier "search-menu" }}
-                <a href="{{ .URL | absLangURL }}" title="{{ .Title | default .Name }} (Alt + /)" accesskey="/" aria-label="Search">
+                <a href="{{ .URL | relLangURL }}" title="{{ .Title | default .Name }} (Alt + /)" accesskey="/" aria-label="Search">
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
@@ -99,7 +99,7 @@
                     </svg>
                 </a>
                 {{- else }}
-                <a href="{{ .URL | absLangURL }}" title="{{ .Title | default .Name }}">
+                <a href="{{ .URL | relLangURL }}" title="{{ .Title | default .Name }}">
                     <span {{- if eq $menu_item_url $page_url }} class="active" {{- end }}>
                         {{- .Pre }}
                         {{- .Name -}}
