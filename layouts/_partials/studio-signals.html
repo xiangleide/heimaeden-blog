@@ -1,8 +1,9 @@
 {{/* Publish small, cache-independent paths for aggregate edge request counts. */}}
-{{ range hugo.Data.signals }}
+{{ $signals := site.Data.signals }}
+{{ range $signals }}
   {{ $path := printf "signals/%s.txt" . }}
   {{ $asset := resources.FromString $path "ok" }}
-  {{ $asset.Publish }}
+  {{ $published := $asset.RelPermalink }}
 {{ end }}
-{{ $script := resources.Get "studio-count.js" | resources.ExecuteAsTemplate "studio-count.js" hugo.Data.signals }}
+{{ $script := resources.Get "studio-count.js" | resources.ExecuteAsTemplate "studio-count.js" $signals }}
 <script defer src="{{ $script.RelPermalink }}"></script>
