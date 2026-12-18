@@ -1,0 +1,26 @@
+{{ define "main" }}
+<section class="hm-products studio">
+  <h1>{{ .Title }}</h1>
+  <article class="studio-tool">
+    <div>
+      <strong class="studio-kicker">Shopify Payments</strong>
+      <h2>Payout CSV Summarizer</h2>
+      <p>Check what reached your bank after fees, refunds and adjustments. Your CSV stays in this browser.</p>
+      <div class="studio-actions">
+        <a href="/payout-reconciler/tool/">Open CSV tool →</a>
+        <a href="/payout-reconciler/tool/?demo=1">Try sample data</a>
+      </div>
+    </div>
+    <div class="studio-receipt">
+      <strong>Sample payout · USD</strong>
+      <dl>
+        <dt>Charges</dt><dd>331.40</dd>
+        <dt>Processing fees</dt><dd>−10.21</dd>
+        <dt>Refund</dt><dd>−64.80</dd>
+        <dt>Bank deposit</dt><dd>256.39</dd>
+      </dl>
+    </div>
+  </article>
+  {{ partial "studio-guides.html" . }}
+</section>
+{{ end }}

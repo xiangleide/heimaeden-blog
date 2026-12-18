@@ -150,6 +150,7 @@ a:hover {
 }
 
 .menu-item-icon > a svg {
+    color: var(--primary);
     display: block;
 }
 
@@ -713,4 +714,19 @@ body.dark .hm-badge-review {
     .hm-card-body {
         padding: 1.25rem;
     }
+}
+
+/* Keep the full menu usable on narrow phones. */
+@media (max-width: 640px) {
+    .header-nav .menu {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        column-gap: .35rem;
+        font-size: clamp(.75rem, 3.5vw, 1rem);
+        line-height: 44px;
+        align-items: center;
+    }
+    .header-nav .menu-item-icon { margin-left: 0; }
+    .header-nav .menu-item-icon > a { display: grid; place-items: center; width: 32px; }
 }

@@ -1,50 +1,52 @@
-{{- define "main" }}
-<section class="hm-products hm-home">
-  <header class="hm-products-hero">
-    <span class="hm-eyebrow">HeimaEden Software &amp; Games Studio</span>
-    <h1>Focused Software, Extensions &amp; Indie Tools</h1>
-    <p class="hm-hero-sub">
-      We build fast, privacy-first Chrome extensions, Shopify accounting tools, and upcoming indie apps — designed to solve real workflow problems with transparent, honest pricing.
-    </p>
-    <nav class="hm-section-pills" aria-label="Studio navigation">
-      <a class="hm-section-pill" href="#chrome-extensions">Chrome Extensions <span>2</span></a>
-      <a class="hm-section-pill" href="#shopify-apps">Shopify Apps <span>1</span></a>
-      <a class="hm-section-pill hm-section-pill-muted" href="/archives/">Archived Articles →</a>
-    </nav>
+{{ define "main" }}
+<section class="hm-products studio">
+  <header class="studio-intro">
+    <strong class="studio-kicker">Independent software &amp; games studio</strong>
+    <h1>Small tools. <span>Big time savings.</span></h1>
+    <p>Inspect styles, organize tabs or check a Shopify payout. Start for free, right in your browser.</p>
   </header>
-
-  {{- partial "products-catalog.html" . }}
-
-  {{- $recentPosts := first 3 (where site.RegularPages "Type" "in" site.Params.mainSections) }}
-  {{- if $recentPosts }}
-  <section class="hm-latest-articles" aria-labelledby="heading-latest-articles">
-    <div class="hm-latest-header">
+  <div class="studio-row">
+    <h2>Featured products</h2>
+    <a href="/products/">All products →</a>
+  </div>
+  <div class="studio-grid">
+    {{ $items := slice
+      (dict "id" "classsnip" "name" "ClassSnip" "note" "Chrome · Free / $19 once" "copy" "Pick an element to see its CSS, Tailwind classes and SVG code." "link" "Try the inspector")
+      (dict "id" "tabdock" "name" "TabDock" "note" "Chrome · Free / $14 once" "copy" "Save a window full of tabs and restore it with every group in place." "link" "Try a workspace")
+      (dict "id" "payout-reconciler" "name" "Payout Reconciler" "note" "Shopify · App in review" "copy" "Match payouts to deposits and preview exports for Excel, Xero and QuickBooks." "link" "Explore the app") }}
+    {{ range $items }}
+    <a class="studio-card" href="/{{ .id }}/">
+      <img src="/images/products/{{ .id }}-preview.png" alt="" decoding="async">
       <div>
-        <h2 id="heading-latest-articles">Latest Articles &amp; Notes</h2>
-        <p>Product guides, technical deep dives, and archived engineering notes.</p>
+        <small>{{ .note }}</small>
+        <h3>{{ .name }}</h3>
+        <p>{{ .copy }}</p>
+        <strong>{{ .link }} →</strong>
       </div>
-      <a class="hm-btn hm-btn-secondary" href="/archives/">Browse All Articles →</a>
-    </div>
-    <div class="hm-article-grid">
-      {{- range $recentPosts }}
-      <a class="hm-article-card" href="{{ .RelPermalink }}">
-        <div class="hm-article-meta">
-          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
-          {{- with .Params.categories }}
-          <span aria-hidden="true">·</span>
-          <span>{{ index . 0 }}</span>
-          {{- end }}
-        </div>
-        <h3>{{ .Title }}</h3>
-        {{- with .Description }}
-        <p>{{ . | plainify | truncate 115 }}</p>
-        {{- else }}
-        <p>{{ .Summary | plainify | truncate 115 }}</p>
-        {{- end }}
-      </a>
-      {{- end }}
-    </div>
-  </section>
-  {{- end }}
+    </a>
+    {{ end }}
+  </div>
+  <div class="studio-pair">
+    <section>
+      <strong class="studio-kicker">Free tools</strong>
+      <h2>Does your deposit add up?</h2>
+      <p>Check a Shopify CSV locally. No account or upload.</p>
+      <a href="/payout-reconciler/tool/?demo=1">Try a sample payout →</a>
+    </section>
+    {{ with site.GetPage "/games" }}
+    {{ with index .Params.games 0 }}
+    {{ $img := (resources.Get (printf "images/games/%s/%s" (.name | urlize) (index .shots 0).image)).Resize "360x webp" }}
+    <section class="studio-game">
+      <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="" loading="lazy">
+      <strong class="studio-kicker">Games · {{ .status }}</strong>
+      <h2>{{ .name }}</h2>
+      <p>{{ .hook }}</p>
+      <a href="/games/">See the puzzles →</a>
+    </section>
+    {{ end }}
+    {{ end }}
+  </div>
+  {{ partial "studio-guides.html" . }}
+  <p class="studio-support">Built by one developer. <a href="mailto:support@heimaeden.com">Get help directly →</a></p>
 </section>
-{{- end }}
+{{ end }}

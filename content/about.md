@@ -17,11 +17,11 @@ With years of backend engineering experience, I build small, reliable software t
 
 - **Chrome Extensions** — [ClassSnip](/classsnip/) (100% local CSS, Tailwind v4 & SVG inspector) and [TabDock](/tabdock/) (local Side Panel workspace & native Tab Groups manager).
 - **Shopify Apps** — [Payout Reconciler](/payout-reconciler/) (penny-exact Shopify Payments reconciliation & Xero/QBO/Excel exports, plus a free browser-only [CSV tool](/payout-reconciler/tool/)).
-- **Upcoming Indie Apps & Games** — explore everything on the [Products](/products/) page.
+- **[Indie games](/games/)** — meet Quackfall, a puzzle game about rubber ducks and chain reactions.
 
 ## Core Principles
 
-- **Local-first & minimal permissions** — no unnecessary `<all_urls>` access, no page uploads, and no tracking scripts.
+- **Local-first & minimal permissions** — no unnecessary `<all_urls>` access, no page uploads, and no cross-site tracking in our tools. [Website measurement](/legal/privacy-policy/) uses aggregate counts.
 - **Transparent pricing** — useful free cores, with straightforward one-time or flat-rate Pro upgrades.
 - **Direct maker support** — fast bug fixes, honest answers, and no-hassle 14-day refunds straight from the developer.
 

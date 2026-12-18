@@ -367,15 +367,29 @@
         justify-content: space-between;
         gap: 16px;
       }
+      @media (max-width: 600px) {
+        .nav { flex-wrap: wrap; height: auto; gap: 8px; padding-block: 12px; }
+        .nav-links { flex-wrap: wrap; gap: 8px 12px; }
+        .nav-links a { line-height: 2; }
+      }
       .footer-links {
+        flex-wrap: wrap;
         display: flex;
         gap: 20px;
       }
       .footer-links a:hover {
         color: var(--text);
       }
+      #workspace-state { font-size: .92rem; color: var(--muted); }
+      #save-workspace { cursor: pointer; font: inherit; }
+      #save-workspace[hidden] { display: none; }
+      .preview-head { margin-top: 10px; gap: 8px; flex-wrap: wrap; }
+      .preview-card { min-width: 0; }
     </style>
-  </head>
+    <meta property="og:image" content="https://heimaeden.com/images/products/tabdock-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script defer src="/studio-count.js"></script>
+</head>
   <body>
     <header>
       <div class="container nav">
@@ -400,6 +414,7 @@
           <span>TabDock</span>
         </a>
         <nav class="nav-links" aria-label="Main navigation">
+          <a href="/products/">Products</a>
           <a href="#compare">Compare</a>
           <a href="#pricing">Pricing</a>
           <a href="#faq">FAQ</a>
@@ -433,6 +448,8 @@
         </div>
 
         <div class="preview-card" aria-label="Workspace preview">
+          <small>Interactive demo · Sample tabs only</small>
+          <div id="workspace">
           <div class="preview-head">
             <strong>Client A Store Ops</strong>
             <span style="font-size: 12.5px; color: var(--subtle)">2 groups · 6 tabs</span>
@@ -469,6 +486,10 @@
             <li>Google Search Console</li>
             <li>Weekly ROAS Tracker</li>
           </ul>
+          </div>
+          <p id="workspace-state" role="status">Save this window and bring both groups back in one click.</p>
+          <button id="save-workspace" class="btn btn-primary" hidden>Save &amp; close 6 tabs</button>
+          <script src="/tabdock/demo.js" defer></script>
         </div>
       </div>
 

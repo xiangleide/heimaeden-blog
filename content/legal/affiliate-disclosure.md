@@ -57,4 +57,4 @@ If you need professional advice on cross-border taxation, business registration,
 
 ## 📬 Contact Information
 
-If you have any questions, regulatory concerns, or inquiries regarding this disclosure, please feel free to reach out via email at: **heimaeden@proton.me**.
+If you have any questions, regulatory concerns, or inquiries regarding this disclosure, please feel free to reach out via email at: **support@heimaeden.com**.

@@ -21,6 +21,9 @@
   </url>
     {{- end -}}
   {{ end }}
+  {{ range slice "classsnip/" "classsnip/privacy/" "classsnip/terms/" }}
+  <url><loc>{{ . | absURL }}</loc></url>
+  {{ end }}
   <url>
     <loc>{{ "payout-reconciler/" | absURL }}</loc>
     <lastmod>2026-12-09T00:00:00+00:00</lastmod>
