@@ -385,8 +385,16 @@
       #save-workspace[hidden] { display: none; }
       .preview-head { margin-top: 10px; gap: 8px; flex-wrap: wrap; }
       .preview-card { min-width: 0; }
+      .walkthrough { max-width: 900px; margin: 36px auto; text-align: center; scroll-margin-top: 20px; }
+      .walkthrough video { display: block; width: 100%; height: auto; border-radius: 16px; background: #0b152c; }
+      .walkthrough figcaption { margin-top: 12px; color: var(--muted); font-size: .95rem; }
+      .watch-link { display: inline-block; margin-top: 16px; color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
     </style>
-    <meta property="og:image" content="https://heimaeden.com/images/products/tabdock-preview.png" />
+    <meta property="og:image" content="https://heimaeden.com/tabdock/cover.jpg" />
+    <meta property="og:image:width" content="1920" />
+    <meta property="og:image:height" content="1080" />
+    <meta property="og:image:alt" content="TabDock workspace with 12 Chrome tabs in three colored groups and one pinned tab." />
+    <meta name="twitter:image" content="https://heimaeden.com/tabdock/cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <script defer src="/studio-count.js"></script>
 </head>
@@ -445,6 +453,7 @@
             </a>
             <a href="#pricing" class="btn btn-secondary">Get Pro — $14 Early Bird</a>
           </div>
+          <a class="watch-link" href="#video">Watch the 15-second demo</a>
         </div>
 
         <div class="preview-card" aria-label="Workspace preview">
@@ -492,6 +501,16 @@
           <script src="/tabdock/demo.js" defer></script>
         </div>
       </div>
+
+      <figure id="video" class="walkthrough">
+        <video controls playsinline preload="none" width="1920" height="1080"
+               poster="/tabdock/cover.jpg" aria-label="TabDock workspace demo in 15 seconds"
+               aria-describedby="video-summary">
+          <source src="/tabdock/tabdock-demo.mp4" type="video/mp4" />
+          <a href="/tabdock/tabdock-demo.mp4">Watch the TabDock demo</a>
+        </video>
+        <figcaption id="video-summary">Save and close 12 tabs, then restore them in a new window with group colors, collapsed groups and a pinned tab intact. Free, no account required.</figcaption>
+      </figure>
 
       <section id="compare">
         <h2>Why switch from Toby or Session Buddy</h2>
