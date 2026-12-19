@@ -2,6 +2,8 @@
   "products": {"classsnip": "inspect", "tabdock": "workspace"},
   "events": ["view", "demo", "pricing", "store", "pro"],
   "channels": {
+    "x-demo": ["x", "social", "demo"],
+    "reddit-sideproject": ["reddit", "community", "sideproject"],
     "reddit-tailwind": ["reddit", "community", "tailwindcss"],
     "reddit-arc": ["reddit", "community", "arcbrowser"],
     "reddit-chrome": ["reddit", "community", "chrome"],

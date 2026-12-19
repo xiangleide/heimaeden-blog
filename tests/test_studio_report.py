@@ -22,7 +22,7 @@ def run(*args):
 class PromotionTest(unittest.TestCase):
     def test_links(self):
         rows = list(csv.DictReader(io.StringIO(run("--links"))))
-        self.assertEqual(len({r["url"] for r in rows}), 18)
+        self.assertEqual(len({r["url"] for r in rows}), 22)
         for row in rows:
             url = urlparse(row["url"])
             self.assertEqual(url.path, f'/{row["product"]}/')

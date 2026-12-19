@@ -9,7 +9,11 @@
   <meta property="og:description" content="100% local Chrome MV3 CSS &amp; Tailwind v3/v4 inspector + SVG extractor. Zero host permissions, zero subscription." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://heimaeden.com/classsnip/" />
-  <meta property="og:image" content="https://heimaeden.com/images/products/classsnip-preview.png" />
+  <meta property="og:image" content="https://heimaeden.com/classsnip/cover.jpg" />
+  <meta property="og:image:width" content="1440" />
+  <meta property="og:image:height" content="810" />
+  <meta property="og:image:alt" content="ClassSnip Pro demo showing a booking button converted from CSS to Tailwind v4." />
+  <meta name="twitter:image" content="https://heimaeden.com/classsnip/cover.jpg" />
   <link rel="icon" type="image/png" href="/classsnip/icon.png" />
   <style>
     :root {
@@ -187,6 +191,9 @@
       flex-wrap: wrap;
       margin-bottom: 10px;
     }
+    .walkthrough { max-width: 880px; margin: 0 auto 36px; text-align: center; }
+    .walkthrough video { display: block; width: 100%; height: auto; border-radius: 16px; background: #080f20; }
+    .walkthrough figcaption { margin-top: 12px; color: var(--muted); font-size: 15px; }
     .inspect-demo {
       padding: clamp(14px, 3vw, 26px);
       background: var(--surface);
@@ -255,6 +262,16 @@
         <a href="#pricing" class="btn btn-secondary">Get Pro — $19 Once</a>
       </div>
     </section>
+
+    <figure id="video" class="walkthrough">
+      <video controls playsinline preload="none" width="1920" height="1080"
+             poster="/classsnip/cover.jpg" aria-label="ClassSnip Pro demo in 15 seconds"
+             aria-describedby="video-summary">
+        <source src="/classsnip/classsnip-demo.mp4" type="video/mp4" />
+        <a href="/classsnip/classsnip-demo.mp4">Watch the 15-second demo</a>
+      </video>
+      <figcaption id="video-summary">Inspect a button for free. With Pro, copy its Tailwind v4 classes and paste them into a React component.</figcaption>
+    </figure>
 
     <section id="demo" class="inspect-demo" hidden>
       <h2>Interactive sample · Select the button or the star</h2>
