@@ -8,7 +8,7 @@ showToc = true
 layout = "single"
 +++
 
-*Last Updated: December 18, 2026*
+*Last Updated: December 19, 2026*
 
 At **HeimaEden** (`https://heimaeden.com`), the privacy of our visitors is one of our main priorities. This Privacy Policy document contains types of information that is collected and recorded by HeimaEden and how we use it.
 
@@ -22,6 +22,8 @@ Our hosting provider processes network data such as IP address, browser and requ
 ## 3. Aggregate website measurement
 
 We use request counts to see which pages and product actions are useful. A store or checkout click, game link, sample download, demo interaction or successful CSV summary can request a fixed path on heimaeden.com. The event script sends no referrer, cookies, visitor ID, filenames, amounts or CSV content. The CSV tool processes your data locally. These counts measure actions, not purchases or individual people.
+
+On the ClassSnip and TabDock product pages, we count page loads, demo use, pricing section views, and store and checkout clicks by campaign. We recognize a fixed list of public campaign tags, including links from extension settings. These tags can follow links to product pages and the Chrome Web Store. We do not store a campaign history in your browser or link these events to your license. This measurement runs on the website only.
 
 The event script skips browsers with Do Not Track or Global Privacy Control enabled. External stores and checkout providers have their own privacy policies.
 

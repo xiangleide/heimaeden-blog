@@ -1,0 +1,18 @@
+{
+  "products": {"classsnip": "inspect", "tabdock": "workspace"},
+  "events": ["view", "demo", "pricing", "store", "pro"],
+  "channels": {
+    "reddit-tailwind": ["reddit", "community", "tailwindcss"],
+    "reddit-arc": ["reddit", "community", "arcbrowser"],
+    "reddit-chrome": ["reddit", "community", "chrome"],
+    "reddit-productivity": ["reddit", "community", "productivity"],
+    "devto": ["devto", "article", "tutorial"],
+    "hn": ["hackernews", "community", "show_hn"],
+    "alternativeto": ["alternativeto", "directory", "listing"],
+    "saashub": ["saashub", "directory", "listing"],
+    "producthunt": ["producthunt", "directory", "launch"],
+    "extension": ["extension", "product", "upgrade"],
+    "untagged": [],
+    "other": []
+  }
+}

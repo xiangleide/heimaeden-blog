@@ -20,7 +20,7 @@
 - **首页与导航**　调整[首页](layouts/home.html)、[产品目录](layouts/_partials/products-catalog.html)或[主菜单](hugo.toml)时，核对各产品页的价格、状态和链接。官网样例展示的是预设数据。
 - **Shopify 上架**　截至 2026-12-18，首页仍标注审核中，[产品页](static/payout-reconciler/index.html)使用申请试用的邮件入口。拿到正式商店地址后，同步更新首页、静态按钮和 `APP_STORE_URL`。权限有变动时，核对应用的 `shopify.app.toml`、官网隐私页及 Shopify 项目中的提审资料。
 - **搜索与隐私**　新增独立静态页面时，检查[站点地图](layouts/sitemap.xml)。[官网隐私说明](content/legal/privacy-policy.md)与各产品的隐私页分别维护。
-- **使用统计**　[事件列表](data/signals.json)和[计数脚本](assets/studio-count.js)定义汇总请求。用 `python3 scripts/studio-report.py 2026-12-18 --dry-run` 检查查询。商店与结账点击只能反映访问意向，实际安装量和订单量需另行核对。
+- **使用统计**　查看[推广链接与转化报表](docs/promotion.md)。[渠道配置](data/promotion.json)、[原始事件列表](data/signals.json)和[计数脚本](assets/studio-count.js)共同定义汇总请求。商店访问和实际付款需分别与 Chrome 和 Creem 核对。
 - **文章**　从[文章工作流](Content-Agent-TCM.md)进入，按[协作流程](docs/article-writing-workflow.md)核实事实、处理截图、定稿和翻译。优先回答用户在使用工具或开发过程中遇到的具体问题。
 
 ## 本地预览与检查

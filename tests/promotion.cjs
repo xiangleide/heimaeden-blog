@@ -1,0 +1,114 @@
+// All page traffic is intercepted and served from the supplied Hugo build.
+const { chromium } = require("playwright-core");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { channels, products, events } = require("../data/promotion.json");
+const root = path.resolve(process.argv[2]);
+const origin = "https://heimaeden.com";
+const store = 'a[href^="https://chromewebstore.google.com/"]';
+const pro = 'a[href^="https://www.creem.io/"]';
+const utm = tags => new URLSearchParams({
+  utm_source: tags[0], utm_medium: tags[1], utm_campaign: tags[2]
+}).toString();
+
+async function verify(browser) {
+  const context = await browser.newContext({serviceWorkers: "block"});
+  const errors = [];
+  await context.route("**/*", async route => {
+    const url = new URL(route.request().url());
+    if (![origin, "http://localhost"].includes(url.origin)) return route.abort();
+    const file = path.join(root, url.pathname, url.pathname.endsWith("/") ? "index.html" : "");
+    if (!fs.existsSync(file)) {
+      errors.push(url.pathname);
+      return route.abort();
+    }
+    return route.fulfill({path: file});
+  });
+  const page = await context.newPage();
+  page.setDefaultTimeout(4000);
+  page.on("pageerror", e => errors.push(e.message));
+  await page.addInitScript(() => {
+    const opt = new URLSearchParams(location.search).get("opt");
+    if (opt) Object.defineProperty(navigator, opt, {value: opt === "doNotTrack" ? "1" : true});
+    const original = window.fetch;
+    window.calls = [];
+    window.fetch = (url, opts) => {
+      window.calls.push({url, opts});
+      return original(url, opts);
+    };
+    // Cancel navigation after the app's delegated click handler.
+    window.addEventListener("click", e => {
+      if (e.target.closest('a[target="_blank"], #primary-install-cta, a[download]')) e.preventDefault();
+    });
+  });
+  const calls = () => page.evaluate(() => window.calls.map(c => c.url));
+  for (const [product, demo] of Object.entries(products)) {
+    const base = origin + "/" + product + "/";
+    for (const [channel, tags] of Object.entries(channels)) {
+      for (const event of events) {
+        assert.equal(fs.readFileSync(path.join(root, "signals", product, channel, event + ".txt"), "utf8"), "ok");
+      }
+      const query = tags.length ? "?" + utm(tags) + "&extra=hidden"
+        : channel === "other" ? "?utm_source=hidden" : "";
+      await page.goto(base + query + (channel === "extension" ? "#pricing" : ""));
+      assert.ok((await calls()).includes(`/signals/${product}/${channel}/view.txt`));
+      const hrefs = await page.locator(store).evaluateAll(links => links.map(a => a.href));
+      assert.equal(hrefs.length, 2);
+      for (const href of hrefs) {
+        assert.equal(new URL(href).search.slice(1), utm(tags.length ? tags : ["heimaeden", "referral", "product_page"]));
+      }
+      assert.equal(new URL(await page.locator(pro).getAttribute("href")).search, "");
+      if (channel === "extension") {
+        await page.waitForFunction(() => window.calls.some(c => c.url.endsWith("/pricing.txt")));
+      }
+    }
+    await page.goto(base + "?" + utm(channels.devto) + "&utm_source=hidden");
+    assert.ok((await calls()).includes(`/signals/${product}/other/view.txt`));
+    assert.ok(!(await page.locator(store).first().getAttribute("href")).includes("hidden"));
+    await page.goto(base + "?" + utm(channels.devto));
+    const control = page.locator(product === "classsnip" ? "#mapped-code" : "#save-workspace");
+    await control.click();
+    await control.click();
+    await page.locator(store).first().click();
+    await page.locator(store).last().click();
+    await page.locator(pro).click();
+    await page.locator(pro).click();
+    await page.evaluate(() => window.studioCount("not-allowed"));
+    await page.waitForFunction(() => window.calls.some(c => c.url.endsWith("/pricing.txt")));
+    const sent = await calls();
+    for (const event of events) {
+      assert.equal(sent.filter(url => url === `/signals/${product}/devto/${event}.txt`).length, 1, event);
+    }
+    assert.equal(sent.filter(url => url === "/signals/" + demo + ".txt").length, 1);
+    assert.equal(sent.filter(url => url === "/signals/" + product + "-store.txt").length, 2);
+    assert.equal(sent.filter(url => url === "/signals/" + product + "-pro.txt").length, 2);
+    assert.equal(sent.length, events.length + 5);
+    assert.ok(await page.evaluate(() => window.calls.every(({opts}) =>
+      opts.referrerPolicy === "no-referrer" && opts.credentials === "omit" && opts.mode === "same-origin")));
+    for (const opt of ["globalPrivacyControl", "doNotTrack", ""]) {
+      await page.goto((opt ? base : base.replace(origin, "http://localhost")) + "?" + utm(channels.devto) + "&opt=" + opt);
+      await control.click();
+      await page.locator(store).first().click();
+      assert.deepEqual(await calls(), []);
+      assert.equal(new URL(await page.locator(store).first().getAttribute("href")).search, "");
+    }
+  }
+  await page.goto(origin + "/?" + utm(channels.hn));
+  await page.locator('a.studio-card[href*="/classsnip/"]').click();
+  assert.ok((await calls()).includes("/signals/classsnip/hn/view.txt"));
+  await page.goto(origin + "/products/");
+  await page.locator('[data-product="tabdock"] ' + store).click();
+  assert.deepEqual(await calls(), ["/signals/tabdock-store.txt"]);
+  await page.goto(origin + "/payout-reconciler/");
+  await page.locator("#primary-install-cta").click();
+  await page.locator("a[download]").first().click();
+  assert.deepEqual(await calls(), ["/signals/early-access.txt", "/signals/export.txt"]);
+  assert.deepEqual(errors, []);
+  console.log("Both products, all channel paths, CTA links, deduplication, legacy events and privacy checks passed.");
+}
+
+(async () => {
+  const browser = await chromium.launch({headless: true, channel: "chrome"});
+  try { await verify(browser); } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });

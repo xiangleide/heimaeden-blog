@@ -23,3 +23,6 @@ docs/feedback/
 # Transient build artifacts + node_modules; never tracked. Clean up via
 # `rm -rf .claude/scratch/<build-name>/` after use.
 .claude/scratch/
+
+# Local website measurement exports, including manually verified outcomes
+/.studio-local/

@@ -1,9 +1,17 @@
-{{/* Publish small, cache-independent paths for aggregate edge request counts. */}}
+{{/* Only build paths from the fixed registry shared with the report. */}}
+{{ $promo := site.Data.promotion }}
 {{ $signals := site.Data.signals }}
+{{ range $product, $_ := $promo.products }}
+  {{ range $channel, $_ := $promo.channels }}
+    {{ range $promo.events }}
+      {{ $signals = $signals | append (printf "%s/%s/%s" $product $channel .) }}
+    {{ end }}
+  {{ end }}
+{{ end }}
 {{ range $signals }}
   {{ $path := printf "signals/%s.txt" . }}
   {{ $asset := resources.FromString $path "ok" }}
   {{ $published := $asset.RelPermalink }}
 {{ end }}
-{{ $script := resources.Get "studio-count.js" | resources.ExecuteAsTemplate "studio-count.js" $signals }}
+{{ $script := resources.Get "studio-count.js" | resources.ExecuteAsTemplate "studio-count.js" (dict "signals" site.Data.signals "promo" $promo) }}
 <script defer src="{{ $script.RelPermalink }}"></script>
