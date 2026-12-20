@@ -21,7 +21,7 @@
   </url>
     {{- end -}}
   {{ end }}
-  {{ range slice "classsnip/" "classsnip/privacy/" "classsnip/terms/" }}
+  {{ range slice "classsnip/" "classsnip/css-peeper-alternative/" "classsnip/privacy/" "classsnip/terms/" }}
   <url><loc>{{ . | absURL }}</loc></url>
   {{ end }}
   <url>
@@ -45,6 +45,12 @@
   <url>
     <loc>{{ "payout-reconciler/guides/import-shopify-payouts-xero-quickbooks-csv/" | absURL }}</loc>
     <lastmod>2026-12-09T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>{{ "payout-reconciler/a2x-alternative/" | absURL }}</loc>
+    <lastmod>2026-12-20T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClassSnip vs CSS Peeper — Local Tailwind v4 &amp; CSS Inspector Alternative</title>
+  <meta name="description" content="Looking for a CSS Peeper alternative without monthly subscriptions or broad host permissions? Compare ClassSnip vs CSS Peeper on pricing, privacy, Tailwind v3/v4 oklch(), :hover styles, and SVG-to-JSX export." />
+  <meta property="og:title" content="ClassSnip vs CSS Peeper — Local Tailwind v4 &amp; CSS Inspector Alternative" />
+  <meta property="og:description" content="Compare ClassSnip vs CSS Peeper: zero host permissions, free core CSS &amp; SVG inspection, Tailwind v3/v4 oklch() conversion, and a $19 one-time Pro upgrade." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://heimaeden.com/classsnip/css-peeper-alternative/" />
+  <meta property="og:image" content="https://heimaeden.com/classsnip/cover.jpg" />
+  <meta name="twitter:image" content="https://heimaeden.com/classsnip/cover.jpg" />
+  <link rel="canonical" href="https://heimaeden.com/classsnip/css-peeper-alternative/" />
+  <link rel="icon" type="image/png" href="/classsnip/icon.png" />
+  <script defer src="/studio-count.js"></script>
+  <style>
+    :root {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-2: #162033;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 50% -10%, rgba(14, 165, 233, 0.14), transparent 45%), var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(2, 6, 23, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--text);
+    }
+    .brand img { width: 30px; height: 30px; border-radius: 7px; }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .hero { padding: 48px 0 28px; }
+    .pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 14px; font-size: clamp(28px, 4.4vw, 44px); line-height: 1.15; letter-spacing: -0.03em; }
+    .sub { margin: 0 0 24px; max-width: 720px; font-size: 17px; color: var(--muted); }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .btn:hover { text-decoration: none; opacity: 0.92; }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      border: 1px solid rgba(56, 189, 248, 0.65);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+    h2 { margin: 44px 0 14px; font-size: 24px; letter-spacing: -0.02em; }
+    h3 { margin: 0 0 8px; font-size: 16px; color: var(--text); }
+    p, li { color: var(--muted); font-size: 15px; }
+    code {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      margin: 18px 0 28px;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 600px; font-size: 14px; }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); color: var(--text); font-weight: 700; }
+    tr:last-child td { border-bottom: 0; }
+    td:first-child { color: var(--text); font-weight: 600; width: 24%; }
+    .good { color: var(--green); font-weight: 600; }
+    .split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin: 20px 0 32px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .card ul { margin: 10px 0 0; padding-left: 18px; }
+    .card li + li { margin-top: 6px; }
+    .callout {
+      background: var(--surface);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 24px;
+      margin: 36px 0;
+    }
+    .callout h2 { margin-top: 0; font-size: 21px; }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+    .faq-item:last-child { border-bottom: 0; }
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 56px;
+      padding: 28px 0 42px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 10px; }
+    .footer-links a { color: var(--muted); }
+    .footer-links a:hover { color: var(--text); }
+    .disclaimer { font-size: 12px; color: #64748b; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/classsnip/" class="brand">
+        <img src="/classsnip/icon.png" alt="ClassSnip logo" />
+        <span>ClassSnip</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/classsnip/">Overview</a>
+        <a href="/classsnip/#video">15s Demo</a>
+        <a href="/classsnip/#pricing">Pricing</a>
+        <a href="/classsnip/privacy/">Privacy</a>
+        <a href="/products/">All Products</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill">Alternative Guide &middot; Updated December 2026</div>
+      <h1>A Local CSS Peeper Alternative Built for Tailwind v4 &amp; React</h1>
+      <p class="sub">
+        If you like inspecting live pages without digging through Chrome DevTools, but want <strong>zero host permissions</strong>,
+        <strong>Tailwind v3/v4 <code>oklch()</code> conversion</strong>, real <code>:hover</code> &amp; <code>:focus-visible</code> styles, and a <strong>one-time price</strong> instead of a monthly subscription, here is how ClassSnip compares.
+      </p>
+      <div class="cta-row">
+        <a href="https://chromewebstore.google.com/detail/gdnlmkojaimgcchedacfgoakkpllghig" target="_blank" rel="noopener" class="btn btn-primary">Install ClassSnip Free on Chrome</a>
+        <a href="/classsnip/#video" class="btn btn-secondary">Watch 15s Demo</a>
+      </div>
+    </section>
+
+    <h2>Side-by-Side Comparison</h2>
+    <p>
+      Both tools help you inspect visual styles and assets faster than raw DevTools, but they are built for slightly different workflows and privacy expectations.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>ClassSnip</th>
+            <th>CSS Peeper (Typical Workflow)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Chrome Permissions</td>
+            <td><span class="good">On-demand <code>activeTab</code> only</span> — zero <code>&lt;all_urls&gt;</code> host permissions, nothing injected until you press <code>Alt+S</code> or click the icon.</td>
+            <td>Designed as a designer-facing page inspector; check the Chrome Web Store listing for current host permission scope before installing on work profiles.</td>
+          </tr>
+          <tr>
+            <td>Core Pricing</td>
+            <td><span class="good">$0 Free Forever</span> for Clean CSS, <code>:hover</code>/<code>:focus-visible</code>, SVG extraction &amp; Tailwind preview. Optional <span class="good">$19 one-time</span> Pro upgrade (3 devices).</td>
+            <td>Subscription-based Pro tiers for full feature access (verify current pricing on CSS Peeper's official site).</td>
+          </tr>
+          <tr>
+            <td>Tailwind v3 &amp; v4</td>
+            <td><span class="good">Native Tailwind v3/v4 mapping</span> including <code>oklch()</code> color matching, spacing/radius tokens, and <code>hover:</code> variants.</td>
+            <td>Primarily focused on visual CSS properties, typography, color palettes, and image/asset browsing rather than Tailwind v4 utility output.</td>
+          </tr>
+          <tr>
+            <td>Interactive States</td>
+            <td>Extracts real authored <code>:hover</code> and <code>:focus-visible</code> rules alongside clean non-default CSS.</td>
+            <td>Best suited for static visual inspection of computed layout, colors, and typography.</td>
+          </tr>
+          <tr>
+            <td>SVG &amp; React JSX</td>
+            <td>Scans page SVGs, inlines <code>&lt;use&gt;</code> sprite symbols, downloads clean <code>.svg</code> (Free), and copies clean React JSX preserving <code>currentColor</code> &amp; <code>aria-*</code> (Pro).</td>
+            <td>Exports page images and visual assets cleanly for design handoff, without React JSX or AI prompt export.</td>
+          </tr>
+          <tr>
+            <td>AI Coding Workflow</td>
+            <td>1-click <strong>Copy for AI</strong> (Cursor / Claude) structured component prompt with HTML + Tailwind + state rules (Pro).</td>
+            <td>Not tailored for LLM coding prompts.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Honest Fit Check: Which One Should You Use?</h2>
+    <div class="split">
+      <div class="card">
+        <h3>Choose ClassSnip if you…</h3>
+        <ul>
+          <li>Write Tailwind v3/v4, React, or clean CSS daily and want paste-ready code instead of raw computed styles.</li>
+          <li>Care about browser security on work/client machines and refuse extensions that request <code>Read and change all your data on all websites</code>.</li>
+          <li>Need real <code>:hover</code> / <code>:focus-visible</code> rules, SVG <code>&lt;use&gt;</code> inlining, or structured prompts for Cursor / Claude.</li>
+          <li>Prefer a free core tool with a $19 one-time Pro license instead of another recurring subscription.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Stick with CSS Peeper if you…</h3>
+        <ul>
+          <li>Primarily work as a visual/UI designer reviewing page-wide color palettes, font scales, and raster image assets.</li>
+          <li>Already pay for and enjoy its visual asset browser and do not need Tailwind v4, React JSX, or AI prompt export.</li>
+          <li>Prefer a visual design-spec sidebar over developer-oriented code snippets.</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="callout">
+      <h2>Try the Free Core Without Creating an Account</h2>
+      <p>
+        ClassSnip's Clean CSS inspector, <code>:hover</code>/<code>:focus-visible</code> extractor, SVG scanner, and live Tailwind preview are free forever with no sign-up and 100% local execution. Upgrade once ($19) only if you want 1-click Tailwind, React JSX, and AI prompt copying across up to 3 devices.
+      </p>
+      <div class="cta-row">
+        <a href="https://chromewebstore.google.com/detail/gdnlmkojaimgcchedacfgoakkpllghig" target="_blank" rel="noopener" class="btn btn-primary">Install Free on Chrome Web Store</a>
+        <a href="https://www.creem.io/product/prod_35pTdRpRG8fe6cEXsCE0DH" target="_blank" rel="noopener" class="btn btn-secondary">Buy Pro — $19 Once</a>
+      </div>
+    </section>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>Does ClassSnip run in the background on every website I visit?</h3>
+      <p>No. ClassSnip uses Chrome Manifest V3 <code>activeTab</code> permission only. It injects zero content scripts until you explicitly click the toolbar icon or press <code>Alt+S</code> on the current tab.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Does it work on Tailwind v4 sites that use <code>oklch()</code> colors?</h3>
+      <p>Yes. ClassSnip converts computed colors—including Tailwind v4's native <code>oklch()</code> palette—back to readable Tailwind utility classes and supports both v3 and v4 output modes.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What if I only need Clean CSS and SVG downloads?</h3>
+      <p>Then you never need to pay. Clean CSS with <code>:hover</code>/<code>:focus-visible</code>, box-model overlay, and page SVG scanning with <code>.svg</code> download are all included in the free forever tier.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="/classsnip/">ClassSnip Home</a>
+        <a href="/classsnip/privacy/">Privacy Policy</a>
+        <a href="/classsnip/terms/">Terms of Service</a>
+        <a href="/products/">All Products</a>
+        <a href="mailto:support@heimaeden.com">support@heimaeden.com</a>
+      </div>
+      <div>&copy; 2026 HeimaEden. Built for developers who care about craft and privacy.</div>
+      <div class="disclaimer">
+        CSS Peeper, Chrome, Tailwind CSS, and React are trademarks of their respective owners. HeimaEden is not affiliated with or endorsed by CSS Peeper. Feature and pricing details for third-party tools may change over time—please verify on their official sites.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
