@@ -1,23 +1,22 @@
 ---
 name: new-draft-zh
-description: Generates Chinese first-draft (初稿) for HeimaEden blog posts with mandatory front matter (lint_allow), alliance placeholders, screenshot annotations, and §0 community search task. Strict step-by-step tone, no first-person. Use when user says "写一篇新文章" / "起个草稿" / "出初稿" / TCM stage 2 trigger.
+description: Generates Chinese first-draft (初稿) for HeimaEden blog posts with mandatory front matter (lint_allow), alliance placeholders, screenshot annotations, and §0 community search task. Strict step-by-step tone, no first-person. Use when user says "写一篇新文章" / "起个草稿" / "出初稿" / TCM stage 1 trigger.
 ---
 
 # new-draft-zh
 
-HeimaEden 中文初稿生成器（TCM 阶段 2）。**只生成结构 + 标注位 + 占位**，不写正文事实。事实由用户实操阶段（阶段 3）填入。
+HeimaEden 中文初稿生成器（TCM 阶段 1）。**只生成结构 + 标注位 + 占位**，不写正文事实。事实由用户实操阶段（阶段 3）填入。
 
 ## 触发场景
 
 - 用户说："写一篇新文章" / "起个草稿" / "出初稿"
-- TCM 阶段 1（topic-pick）完成后自动触发
-- topic-pool.md 状态为「推荐中」时触发
+- 选题已定且用户要求初稿时直接开始
 
 ## 不要做的事
 
 - ❌ **不写正文事实**——初稿只列骨架，事实由用户实操阶段填入
 - ❌ **不写 first-person**——CLAUDE.md §3.8 rule 1 写死「AI 不写 first-person 经验」。所有句子用 step-by-step 操作清单语气
-- ❌ **不写"[zh-final]"或英文版**——那是阶段 4 / 阶段 7
+- ❌ **不写"[zh-final]"或英文版**——那是阶段 5 / 阶段 7
 - ❌ **不跳 §0 搜索任务**——CLAUDE.md §3.8 + article-writing-workflow §1.4 强制必做
 - ❌ **不在文件路径里用中文**——CLAUDE.md §3.6 kebab-case
 
@@ -26,7 +25,7 @@ HeimaEden 中文初稿生成器（TCM 阶段 2）。**只生成结构 + 标注�
 ### 1. 确认选题 + 路径
 
 输入：
-- 选题（topic-pick skill 推荐 or 用户提供）
+- 选题（用户提供或根据文章流程 §0 推荐）
 - 目标分类（如 `static-site`、`ai-agent`、`remote-payment`）
 
 输出：
@@ -42,25 +41,24 @@ HeimaEden 中文初稿生成器（TCM 阶段 2）。**只生成结构 + 标注�
 title = "<中文标题>"
 description = "<中文 SEO 描述，≤ 160 字符>"
 date = <PAST_ISO_TIMESTAMP>      # 必须是过去时间（CLAUDE.md §3.1）
-draft = false
+draft = true
 tags = ["<tag1>", "<tag2>"]
 categories = ["<Category>"]
 
-# 文章结构类型（docs/writing-prompts.md §七）——5 选 1
-# A=纯排障 / B=方案对比 / C=踩坑叙事 / D=原理深挖 / E=方法论 retrospective
+# 文章结构类型（docs/writing-prompts.md §七）——6 选 1
+# A=纯排障 / B=方案对比 / C=踩坑叙事 / D=原理深挖 / E=方法论 retrospective / F=聚簇索引
 # 判定算法见 §3.0 / docs/writing-prompts.md §一
-prompt_type = "<A|B|C|D|E>"
+prompt_type = "<A|B|C|D|E|F>"
 
 showToc = true
 TocOpen = true
+
+lint_allow = ["cjk-body"]
 
 [cover]
     image = "<category>/<slug>/cover.jpg"   # 占位，等 cover prompt 阶段补真实文件
     alt = "<alt 文本占位>"
 
-# Draft exemption per docs/article-writing-workflow.md §附 G (D6 新增)
-# 原因：本文件是 [draft] 状态的中文初稿，TCM 阶段 7 英文版 commit 前必须移除此行
-lint_allow = ["cjk-body"]
 +++
 ```
 
@@ -70,13 +68,13 @@ lint_allow = ["cjk-body"]
 
 #### 3.0 文章类型判定（先选 prompt，再套骨架）
 
-**反 AI-farm 硬规矩**：每篇文章必须先判定类型，从 `docs/writing-prompts.md` 5 种 prompt（A 纯排障 / B 方案对比 / C 踩坑叙事 / D 原理深挖 / E 方法论 retrospective）中选 1 种。**不允许 5 篇文章同结构**（触发 Scaled Content 识别信号）。详见 `docs/writing-prompts.md` §一速查表。
+**反 AI-farm 硬规矩**：每篇文章必须先判定类型，从 `docs/writing-prompts.md` 6 种 prompt（A 纯排障 / B 方案对比 / C 踩坑叙事 / D 原理深挖 / E 方法论 retrospective / F 聚簇索引）中选 1 种。**不允许 5 篇文章同结构**（触发 Scaled Content 识别信号）。详见 `docs/writing-prompts.md` §一速查表。
 
 判定时机：在套章节骨架模板之前。判定依据 = 文章主要服务哪种读者需求。
 
 **判定算法**（3 步）：
 
-1. **看选题描述**：从 `docs/archive/topic-pool-2026-08-27-archive.md` 该条的「AI 推荐理由」+ 「关键词」2 段定位主目的
+1. **看选题描述**：结合当前选题和目标读者确定目的，历史题库按需参考
 2. **匹配主目的 → prompt 类型**：
 
 | 主目的关键词 | 选 prompt |
@@ -86,18 +84,19 @@ lint_allow = ["cjk-body"]
 | war story / 调试马拉松 / why took me / 撤销 / 多日调试 | **C 踩坑叙事型** |
 | explained / 原理 / 概念 / why / architecture / how it works | **D 原理深挖型** |
 | how I built / methodology / workflow / 11 days / retrospective | **E 方法论 retrospective** |
+| Hub / 聚簇索引 / 类别落地页 / FAQ index | **F 聚簇索引型** |
 
-3. **多样性校验**（warning，不强制）：从 `docs/archive/topic-pool-2026-08-27-archive.md` 「已完成」区取最近 5 篇 `prompt_type`，若新选题与 ≥ 3 篇同类型 → 警告「考虑换 prompt 类型或写配套内容」
+3. **多样性校验**（warning，不强制）：从 `content/posts/` 取最近 5 篇 `prompt_type`，若新选题与 ≥ 3 篇同类型 → 警告「考虑换 prompt 类型或写配套内容」
 
 **front matter 强制字段**（`docs/writing-prompts.md` §七）：
 
 ```toml
-prompt_type = "A"  # A-E 之一（docs/writing-prompts.md §一）
+prompt_type = "A"  # A-F 之一（docs/writing-prompts.md §一）
 ```
 
 `lint-post.sh` 当前对 prompt_type 是 warning 而非 error（避免旧文章 grandfather 爆雷）；但缺字段触发 §七「反 AI-farm 共性原则」违规。
 
-按 article-writing-workflow §1.1 + §5.2 推荐结构 + `docs/writing-prompts.md`（5 种 prompt 库）：
+按 article-writing-workflow §1.1 + §5.2 推荐结构 + `docs/writing-prompts.md`（6 种 prompt 库）：
 
 ```markdown
 ## 引言：<问题定义，100 词>
@@ -129,7 +128,7 @@ prompt_type = "A"  # A-E 之一（docs/writing-prompts.md §一）
 - Cloudflare Community
 - Hugo Discourse
 
-**输出**：3-5 条最常见的踩坑 + 来源链接
+**输出**：列出查到的相关问题和来源链接，不设最低条数
 
 **为什么**：
 1. 实操时对可能的坑有心理预期
@@ -146,7 +145,7 @@ prompt_type = "A"  # A-E 之一（docs/writing-prompts.md §一）
 - **位置**：<具体页面 / 设置项 / 区域>
 - **脱敏要求**：<打码邮箱 / 隐藏 4 字段 / 高亮目标区域>
 - **文件命名**：`step-1-<描述>.png`
-- **放哪**：Page Bundle 同目录（如 `content/posts/<category>/<slug>/step-1.png`）
+- **放哪**：`assets/images/<category>/<slug>/step-1.png`（仅已核对的脱敏成品）
 
 > 📎 **【联盟-占位 platform】** 待第二版确定
 > 推荐用语模板（按 README §五-3 双向互惠）：
@@ -207,13 +206,13 @@ prompt_type = "A"  # A-E 之一（docs/writing-prompts.md §一）
 - **位置**：<具体页面 / 设置项 / 区域>
 - **脱敏要求**：<打码邮箱 / 隐藏 4 字段 / 高亮目标区域>
 - **文件命名**：`step-N-<描述>.png`（kebab-case + 数字前缀）
-- **放哪**：Page Bundle 同目录
+- **放哪**：`assets/images/<category>/<slug>/`
 ```
 
 ### 7. commit 边界
 
 - commit message 前缀：**[draft] <topic>**
-- 不自动 push（CLAUDE.md §6 HOLD 规则）
+- 不自动 push（CLAUDE.md §6）
 - 推荐 commit 内容：仅 1 个 .md（Page Bundle 的 index.md）
 
 ```bash
@@ -236,7 +235,7 @@ git commit -m "[draft] <topic> — 中文初稿骨架 + lint_allow"
 | 场景 | 处理 |
 |---|---|
 | 用户直接要 first-person 风格 | 拒绝——CLAUDE.md §3.8 rule 1 写死 |
-| 没有 topic 输入 | 引导回 topic-pick skill（TCM 阶段 1） |
+| 没有 topic 输入 | 按文章协作流程 §0 推荐选题 |
 | 选题不适合联盟但要求加 | 拒绝——故障排错类不联盟（不道德） |
 | lint_allow 忘记加 | 立即报错——CLAUDE.md §3.2 lint 会卡 |
 | 用户跳过 §0 搜索直接要正文 | 拒绝——§1.4 写死 §0 必做 |

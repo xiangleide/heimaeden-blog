@@ -5,13 +5,13 @@ description: Pre-commit gate that verifies every image reference in a HeimaEden 
 
 # verify-image-paths
 
-Pre-commit gate：验证文章里所有图片引用合规（路径 + 尺寸 + alt）。**有 warning 就不算 commit 干净**。
+Pre-commit gate：验证文章里所有图片引用合规（路径 + 尺寸 + alt）。错误修复后再提交，提示性警告单列。
 
 ## 触发场景
 
-- `commit-with-prefix` skill 串行调用（Gate A）
+- `commit-with-prefix` 按变更范围调用
 - 用户说："verify images" / "check image paths" / "image audit"
-- TCM 阶段 5（英文翻译 + lint）之前自动调用
+- TCM 阶段 7（英文翻译 + lint）之前自动调用
 - 新截图加入 `assets/images/` 后立即验证
 
 ## 检查项（4 条硬约束）

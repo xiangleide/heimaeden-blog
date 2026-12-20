@@ -10,8 +10,7 @@ HeimaEden 英文翻译生成器（TCM 阶段 7）。**核心职责**：把 [zh-f
 ## 触发场景
 
 - 用户说："翻译" / "出英文版" / "translate to English"
-- TCM 阶段 6（用户 ack 推 push）前触发
-- Task #5 [zh-final] 中文定稿 + 用户确认完成后自动触发
+- 阶段 6 的中文定稿已经核实且用户要求翻译时，直接进入阶段 7。翻译授权不包含推送。
 
 ## 不要做的事
 
@@ -22,7 +21,7 @@ HeimaEden 英文翻译生成器（TCM 阶段 7）。**核心职责**：把 [zh-f
 - ❌ **添加无锚点 cross-reference**——CLAUDE.md §3.8 rule 6
 - ❌ **保留 `lint_allow`**——这是英文版，必须移除
 - ❌ **翻译技术名词、代码块、文件路径、commit message**——保持原样（CLAUDE.md §3.9 技术名词规则）
-- ❌ **删 `prompt_type`**——`docs/writing-prompts.md` §七强制字段（结构多样性追踪），必须原样保留 `prompt_type = "A-E"` 进 front matter
+- ❌ **删 `prompt_type`**——`docs/writing-prompts.md` §七强制字段（结构多样性追踪），保留原有的单个 A–F 类型值 进 front matter
 
 ## 工作流（6 步）
 
@@ -36,9 +35,9 @@ content/posts/<category>/<slug>/index.md
 **全文通读**，确认：
 - 所有事实、数字、引用、链接已就位
 - lint_allow 已声明（CLAUDE.md §3.2 中文版必加）
-- 章节结构稳定（不再重构，那是阶段 4 的事）
+- 章节结构稳定（不再重构，那是阶段 5 的事）
 
-如果事实不全 / 章节仍要重构 → 暂停，回到 zh-final-refactor。
+事实不全时标记受影响的段落，先翻译已核实部分，定稿前一次核对缺口。
 
 ### 2. 逐段字面对应（**核心约束**）
 
@@ -46,9 +45,9 @@ content/posts/<category>/<slug>/index.md
 
 | 中文版结构 | 英文版结构 | 一致性要求 |
 |---|---|---|
-| ## 引言 | ## 引言（译为 Introduction）| 1:1 |
-| ## 步骤 1 | ## 步骤 1（译为 Step 1 或保持中文 step）| 1:1 |
-| ### A.1 子章节 | ### A.1 子章节 | 1:1 |
+| ## 引言 | ## Introduction| 1:1 |
+| ## 步骤 1 | ## Step 1| 1:1 |
+| ### A.1 子章节 | ### A.1 Subsection | 1:1 |
 | 引用块 > 📎 | 引用块（按需翻译） | 1:1 |
 | 代码块 ```bash | 代码块 ```bash | **不翻译** |
 | 文件路径 `~/...` | 文件路径 `~/...` | **不翻译** |
@@ -107,6 +106,8 @@ content/posts/<category>/<slug>/index.md
 
 **body 不做 SEO 改动**——只翻译。
 
+移除中文豁免，核对全文英文、图片和引用。仅准备正式发布的英文版将 `draft` 设为 `false`，预览稿保持 `true` 并另行构建草稿。
+
 ### 5. 跑验证（**任一失败不 commit**）
 
 ```bash
@@ -118,7 +119,7 @@ content/posts/<category>/<slug>/index.md
 # 调用 verify-cross-refs skill
 
 # V3：build
-hugo --gc
+production=$(mktemp -d) && hugo --destination "$production"
 # 必须 0 errors
 ```
 
@@ -134,11 +135,7 @@ git add content/posts/<category>/<slug>/index.md
 # 如果 cover 在本 commit 落地（应已在阶段 4 / 5 落地，但可补）
 # git add assets/images/<category>/<slug>/cover.jpg
 
-git commit -m "<English title here>
-
-<可选：1-3 行简述本 commit 做了什么>
-
-Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>"
+git commit -m "<English title here>"
 ```
 
 ## 反模式（CLAUDE.md §3.8 rule 5+6 + D4 教训）
@@ -158,16 +155,16 @@ Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>"
 - **CLAUDE.md §3.8 rule 5**：翻译不增删、不改写
 - **CLAUDE.md §3.8 rule 6**：cross-reference 锚点
 - **CLAUDE.md §3.9**：技术名词 + 代码块 + 文件路径不翻译
-- **CLAUDE.md §6**：HOLD push 等 ack
+- **CLAUDE.md §6**：推送授权范围
 - **docs/article-writing-workflow.md §7**：翻译阶段硬边界
 
 ## 失败兜底
 
 | 场景 | 处理 |
 |---|---|
-| 中间发现事实不全 | 暂停，回到 zh-final-refactor 补事实 |
+| 中间发现事实不全 | 先译已核实部分，定稿前补事实 |
 | lint_allow 仍在 | 立即移除并重跑 lint |
 | 段落数对不上 | 立即修正，1:1 对应是硬约束 |
 | verify-cross-refs 失败 | 按报告修正 §X 引用 |
-| hugo --gc 失败 | 检查 shortcode / ref 路径 / TOML 语法 |
+| 生产构建失败 | 检查 shortcode / ref 路径 / TOML 语法 |
 | 用户说"翻译得不自然" | 保留中文原话语气是硬约束——解释给用户 §3.8 rule 5 |

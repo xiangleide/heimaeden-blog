@@ -1,16 +1,16 @@
 ---
 name: zh-final-refactor
-description: Integrates [draft] + 用户实操反馈 + 真实截图 into [zh-final] Chinese final draft, with optional chapter refactoring. Strict classification per article-writing-workflow.md §5.1 — first-person only when user has hands-on fact basis. Use when user says "[zh-final] 一下" / "中文定稿" / "定稿" / TCM stage 4 trigger.
+description: Integrates [draft] + 用户实操反馈 + 真实截图 into [zh-final] Chinese final draft, with optional chapter refactoring. Strict classification per article-writing-workflow.md §5.1 — first-person only when user has hands-on fact basis. Use when user says "[zh-final] 一下" / "中文定稿" / "定稿" / TCM stage 5 trigger.
 ---
 
 # zh-final-refactor
 
-HeimaEden 中文定稿生成器（TCM 阶段 4）。**核心职责**：把初稿 + 用户实操反馈 + 真实截图三件套合并成第二版中文定稿，含可选章节重构。
+HeimaEden 中文定稿生成器（TCM 阶段 5）。**核心职责**：把初稿 + 用户实操反馈 + 真实截图三件套合并成第二版中文定稿，含可选章节重构。
 
 ## 触发场景
 
 - 用户说："[zh-final] 一下" / "中文定稿" / "定稿" / "出第二版"
-- TCM 阶段 3（用户实操 + 反馈 + 截图）完成后自动触发
+- 阶段 2–4 的素材已具备且需要定稿时
 - 用户口头反馈："这步不通" / "报错是 X" / "应该这样改"
 
 ## 不要做的事
@@ -39,7 +39,7 @@ content/posts/<category>/<slug>/index.md
 assets/images/<category>/<slug>/step-*.png
 ```
 
-如果三件套缺任何一件 → 暂停，让用户补齐。
+复用对话、文件和已核实的证据。缺少材料时先处理能核实的部分，只对影响定稿的事实或截图集中提问。
 
 ### 2. 措辞分类（**关键**：按 article-writing-workflow §5.1）
 
@@ -52,7 +52,7 @@ assets/images/<category>/<slug>/step-*.png
 | AI 编造 | "I learned this the hard way..." / "After 6 weeks of debugging..." | ❌ **严禁** |
 
 **判定规则**：
-- 含"我"且能映射到用户反馈 markdown 里具体一步 → 用户 first-hand → ✅
+- 含"我"且能映射到用户实操记录里具体一步 → 用户 first-hand → ✅
 - 含"我"但用户反馈里找不到 → AI 编造 → ❌ 改客观描述
 - 含"Per X..." → 来源透明 → ✅
 - 结论性陈述（"X 工作流可无缝切换到 Y"）无锚点 → phantom conclusion → 改占位语
@@ -89,20 +89,20 @@ assets/images/<category>/<slug>/step-*.png
 title = "<优化后的标题，保留中文>"   # 可基于 SEO 调整
 description = "<优化后的 SEO 描述，≤ 160 字符>"
 date = <原 date 或更新>               # 仍在过去
-draft = false
+draft = true
 tags = ["<优化>"]
 categories = ["<Category>"]
 
 showToc = true
 TocOpen = true
 
+prompt_type = "<A|B|C|D|E|F>"
+lint_allow = ["cjk-body"]
+
 [cover]
     image = "<category>/<slug>/cover.jpg"   # 此时 cover 应已落地
     alt = "<cover alt 文本>"
 
-# Draft exemption per docs/article-writing-workflow.md §附 G (D6 新增)
-# 原因：本文件仍是中文版（[zh-final]），阶段 7 英文版 commit 前必须移除
-lint_allow = ["cjk-body"]
 +++
 ```
 
@@ -117,9 +117,9 @@ lint_allow = ["cjk-body"]
 # V2：cross-reference 锚点（CLAUDE.md §3.8 rule 6）
 # 调用 verify-cross-refs skill
 
-# V3：build（CLAUDE.md §5 pre-action #3）
-hugo --gc
-# 必须 0 errors
+# V3：build（CLAUDE.md §5）
+preview=$(mktemp -d) && hugo --buildDrafts --destination "$preview"
+# 另按 CLAUDE.md §5 检查生产构建
 ```
 
 ### 7. commit 边界
@@ -139,7 +139,7 @@ git commit -m "[zh-final] <topic> — 中文定稿 + 实操反馈整合"
 - ❌ **AI 编造 first-person**："我 went through debugging marathon..." 而无用户实操
 - ❌ **润色用户原话**：用户说"我卡在 X 那步半小时" → 改"我花了大量时间调试 X"（改写）
 - ❌ **添加 cross-reference 凭空结论**："AdSense 收款可直接复用 PayPal 通道"（D5 教训）
-- ❌ **删 lint_allow**：忘了删 → lint 会卡；提前删 → lint 会扫到 CJK
+- ❌ **提前删除 lint_allow**：仅在英文版移除
 - ❌ **章节重构后没跑 verify-cross-refs**：§步骤 9 引用失效
 
 ## 硬约束引用
@@ -156,8 +156,8 @@ git commit -m "[zh-final] <topic> — 中文定稿 + 实操反馈整合"
 
 | 场景 | 处理 |
 |---|---|
-| 用户反馈 markdown 缺失 | 暂停，要求用户补反馈（不能凭空编实操） |
-| 真实截图未脱敏 | 暂停，要求先跑 redact-image skill |
+| 用户反馈 markdown 缺失 | 可用已提供的实操记录，缺证据不得编造 |
+| 真实截图未脱敏 | 先按 redact-image 处理，其他段落可继续 |
 | 出现"我 learned this the hard way"且无锚点 | 立即改客观描述或加占位语 |
 | 章节重构后 §X 引用失效 | 跑 verify-cross-refs，按报告修正 |
 | lint_allow 忘记加 | 立即报错，提示 CLAUDE.md §3.2 |
