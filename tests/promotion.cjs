@@ -94,6 +94,18 @@ async function verify(browser) {
       assert.equal(new URL(await page.locator(store).first().getAttribute("href")).search, "");
     }
   }
+  // Exercise the three newsletter landing links without unrelated query parameters.
+  for (const channel of ["tailwindweekly", "frontendfocus", "consoledev"]) {
+    const fragment = channel === "consoledev" ? "#video" : "";
+    await page.goto(origin + "/classsnip/?" + utm(channels[channel]) + fragment);
+    if (fragment) assert.ok(await page.locator("#video video").isVisible());
+    await page.locator("#mapped-code").click();
+    await page.locator(store).first().click();
+    await page.locator(pro).click();
+    await page.waitForFunction(() => window.calls.some(c => c.url.endsWith("/pricing.txt")));
+    assert.deepEqual((await calls()).filter(u => u.startsWith("/signals/classsnip/")).sort(),
+      events.map(e => `/signals/classsnip/${channel}/${e}.txt`).sort());
+  }
   await page.goto(origin + "/?" + utm(channels.hn));
   await page.locator('a.studio-card[href*="/classsnip/"]').click();
   assert.ok((await calls()).includes("/signals/classsnip/hn/view.txt"));

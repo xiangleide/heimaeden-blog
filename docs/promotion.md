@@ -15,6 +15,12 @@ python3 scripts/studio-report.py --links > .studio-local/links.csv
 - 从首页、目录进入产品页时保留已识别的标签。Chrome 商店按钮带上已识别的标签，其他流量用官网来源。可在 [Chrome 商店后台的曝光报告](https://developer.chrome.com/blog/cws-analytics-revamp)核对来源、媒介和活动下的商店详情页访问。Creem 购买地址保持原样。
 - 扩展设置中的升级链接使用 `extension / product / upgrade` 并保留 `#pricing`。它表示本次访问从升级入口进入，无法还原用户最初安装时的渠道。该标签要等用户更新扩展后才会出现。直接访问旧版价格锚点仍归入 `untagged`。
 
+### 开发者周刊
+
+Tailwind Weekly、Frontend Focus 和 Console.dev 分别使用 `tailwindweekly`、`frontendfocus` 和 `consoledev` 作为渠道名与 utm_source。共用 `newsletter` 媒介和 `tool_tip` 活动。用上面的脚本生成产品页链接，直达视频时在完整查询串后追加 `#video`。
+
+上线后再使用新链接。编辑预览、读者访问和转发可能共用同一标签。若编辑删除参数，无法据此确认来源。商店按钮点击不代表安装，demo 记录交互示例，不代表视频播放。
+
 ## 生成报表
 
 按 UTC 日期统计，起止日期均包含，最长 31 天。下面以一周为例。根据实际启用日期替换区间，数据不会追溯补录。模板只需创建一次，请避免覆盖已填写的文件。
