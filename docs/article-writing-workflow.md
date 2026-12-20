@@ -11,21 +11,21 @@
 
 | 阶段 | 执行者 | 输出产物 |
 |---|---|---|
-| 0. 选题 | **AI 推荐 + 用户确认** | 选题 + 角度 |
+| 0. 选题 | 用户指定或从推荐中选择 | 选题 + 角度 |
 | 1. 初稿 | AI | 中文 step-by-step + 截图标注位 + 联盟预留位 + 步骤0搜索任务 |
 | 2. 实操 | **用户** | 真实操作结果 + 错误日志 + 时间戳 |
 | 3. 反馈 | **用户** | 卡住点 / 报错 / 补充事实 |
-| 4. 截图 | **用户** | 按初稿 §1.1 标注位提供真实截图 |
+| 4. 截图 | **用户** | 按初稿 §1.2 标注位提供真实截图 |
 | 5. 第二版 | AI | 中文定稿（合并初稿 + 实操反馈 + 截图 + 社区坑附录） |
 | 6. 用户确认 | **用户** | 增删事实 |
 | 7. 翻译 | AI | 英文版（仅字面对应 + 地道英语 + SEO） |
-| 8. 提交 | AI | commit + hold push 等 ack |
+| 8. 提交 | AI | 按授权提交或发布 |
 
 ---
 
 ## 0. 选题推荐（AI 主导，基于上下文）
 
-### AI 推荐前必须扫描
+已指定选题时直接进入初稿。需要推荐时按下列信息筛选。
 
 1. **读者问题**　从[工作室产品与入口](../README.md#产品与入口)、用户提供的反馈或可复现的开发问题出发，明确读者希望完成的任务。
 2. **现有内容**　检查 `content/posts/` 下的 `static-site`、`remote-payment`、`ai-agent` 三个分类和 `static/payout-reconciler/guides/` 下的产品指南。区分草稿和已发布内容，核对最近三篇文章是否已覆盖同一问题。
@@ -39,7 +39,7 @@
 
 ### 题目库
 
-> 协作产物，本次会话**未创建**。下次会话讨论后写入 `docs/archive/topic-pool-2026-08-27-archive.md`。
+> 历史选题见 `docs/archive/topic-pool-2026-08-27-archive.md`。
 >
 > 题目库格式见附录 F。
 
@@ -86,7 +86,7 @@
 - ✅ 断更一天的代价 < 一批薄内容被整体降权的代价
 - ✅ "本篇有 1 条报错我没能 100% 复现" → 在 §已知问题与社区报告 显式标注 + 给来源链接，**绝不在正文编造修复命令**
 
-**写入位置**：本规则应在每篇 [draft] commit 时由 AI 自检——若 §0 踩坑搜索输出 < 3 条，或用户在阶段 3 没反馈实操过程，立即暂停进度并回到用户。
+初稿允许标注待验证项。定稿前核对来源和实际操作结果，关键证据不足时只暂停相关结论，不能为满足数量补造案例。
 
 ### 1.2 截图标注位（每一步骤都需要）
 
@@ -95,7 +95,7 @@
 - **位置**：[具体页面 / 设置项 / 区域]
 - **脱敏要求**：[打码邮箱 / 隐藏 4 字段 / 高亮目标区域]
 - **文件命名**：`step-N-描述.png`（kebab-case + 数字前缀）
-- **放哪**：Page Bundle 同目录（如 `content/posts/static-site/<slug>/step-1.png`）
+- **放哪**：`assets/images/<category>/<slug>/step-1.png`（仅已核对的脱敏成品，见 CLAUDE.md §3.3.4）
 ```
 
 ### 1.3 联盟链接预留位（适合联盟的文章）
@@ -134,7 +134,7 @@
 - Cloudflare Community
 - Hugo Discourse
 
-**输出**：3-5 条最常见的踩坑 + 来源链接
+**输出**：有证据支持的常见问题与来源链接，按相关性取舍
 
 **为什么**：
 1. 实操时对可能的坑有心理预期
@@ -145,7 +145,6 @@
 ### 1.5 commit 边界
 
 - commit message 前缀：`[draft] <topic>`
-- **不自动 push**，hold 等用户 ack
 
 ---
 
@@ -161,7 +160,7 @@
 
 ## 3. 反馈（用户提供）
 
-把实操结果整理为 markdown 反馈，发回给 AI：
+可以直接提供实操记录或复用已有对话和日志，重点核对：
 - 哪些步骤需要调整描述
 - 哪些错误初稿没预见
 - 哪些链接/截图位置需要修正
@@ -170,11 +169,11 @@
 
 ## 4. 截图（用户提供）
 
-按初稿 §1.1 标注位：
+按初稿 §1.2 标注位：
 - 区域（仅截需要的部分）
 - 脱敏（打码邮箱 / 隐藏 4 字段 / 高亮目标区域）
 - 命名规范：`step-N-描述.png`
-- 放到 Page Bundle 同目录（如 `content/posts/static-site/<slug>/step-1.png`）
+- 放到 `assets/images/<category>/<slug>/step-1.png`（仅已核对的脱敏成品，见 CLAUDE.md §3.3.4）
 
 ### 4.1 上线前文件大小审计（D20 起强制 · CLAUDE.md §3.3.5）
 
@@ -208,9 +207,9 @@
 
 **先选 prompt，再套结构**（详见 `docs/writing-prompts.md`）：
 
-每篇文章先判定 5 种 prompt 类型之一（A 纯排障 / B 方案对比 / C 踩坑叙事 / D 原理深挖 / E 方法论 retrospective），再按对应 prompt 的 output structure 套骨架。**禁止 5 篇文章同结构**——这是 Scaled Content Abuse 识别信号（参考 `docs/archive/运营方案与交叉验证文档-2026-08-27.md` §二 风险 1）。
+每篇文章先判定 6 种 prompt 类型之一（A 纯排障 / B 方案对比 / C 踩坑叙事 / D 原理深挖 / E 方法论 retrospective / F 聚簇索引），再按对应 prompt 的 output structure 套骨架。**禁止 5 篇文章同结构**——这是 Scaled Content Abuse 识别信号（参考 `docs/archive/运营方案与交叉验证文档-2026-08-27.md` §二 风险 1）。
 
-**默认结构**（仅在文章不属于 A-E 任意一种时使用，极少情况）：
+**默认结构**（仅在文章不属于 A-F 任意一种时使用，极少情况）：
 
 1. **引言**（100 词）：本文解决什么问题
 2. **前提条件**：环境 / 工具 / 账号要求
@@ -273,7 +272,7 @@ grep -lE '<topic-keyword-1>|<topic-keyword-2>' content/posts/**/*.md
 | workflow 连续性 | skill 拆解 ↔ pipeline retrospective |
 | narrative anchor 已存在 | 旧文章正文已提新文章（如 A2 §2.4 提 Y1） |
 
-**3. 执行 3 项聚簇集成**（4 步全做才算完成）：
+**3. 聚簇集成**（双方均可发布时同步完成，草稿期只记录计划）：
 
 | 步骤 | 动作 | 范围 |
 |---|---|---|
@@ -282,37 +281,31 @@ grep -lE '<topic-keyword-1>|<topic-keyword-2>' content/posts/**/*.md
 | (c) | front matter 加共用 tag | BOTH articles |
 | (d) | partner article 在同一 `[polish]` commit 同步 | **强制 — 单边 = 隐藏 bug** |
 
-**4. 验证**：
+**4. 验证**
+
+核对 `hugo.toml` 的 `[taxonomies]` 包含 `series`。预览和生产分别构建，两者均须通过。正式文章不可引用尚未发布的草稿，遇到 `REF_NOT_FOUND` 应修正或推迟互链。
 
 ```bash
-# 开发期（含 drafts）必须 0 errors
-rm -rf public resources && hugo --gc --buildDrafts
-
-# 生产模式（不含 drafts）：cluster partner 仍在 draft=true 时允许 2 个 REF_NOT_FOUND
-# 临时错误窗口：[zh-final] → en-final 转换期；partner → draft=false 时自动 resolve
-hugo --gc
+preview=$(mktemp -d) && hugo --buildDrafts --destination "$preview"
+production=$(mktemp -d) && hugo --destination "$production"
 ```
 
 **5. commit 边界**：
 
 - prefix：`[polish] <cluster-name>-mutual-links`
 - 范围：BOTH articles in same commit
-- 不自动 push（per CLAUDE.md §6）
 
 **触发历史**：D21 Y1 mock-reader-feedback-skill-deep-dive ↔ A2 claude-code-editorial-pipeline cluster integration. Pre-rule A2 §2.4 / §6 早有 Y1 narrative 提及（commit `7d2cdee` D10）但用 plain text 而非 `{{< ref >}}` shortcode — 渲染后 broken link。同时 Y1 + A2 front matter 都缺 `series` + 共用 tag — 集群信号存在但形式化集成缺失。
 
 ### 5.3 commit 边界
 
 - commit message 前缀：`[zh-final] <topic>`
-- **不自动 push**，hold 等用户 ack
 
 ---
 
 ## 6. 用户确认
 
-- review 第二版
-- 增删事实
-- 确认无误 → 触发翻译阶段
+- 合并核对第二版的事实增删。已确认的同一版本直接进入所请求的翻译环节。
 
 ---
 
@@ -328,13 +321,12 @@ hugo --gc
 ### 7.2 commit 边界
 
 - commit message：无前缀（最终版）
-- **不自动 push**，hold 等用户 ack
 
 ---
 
 ## 8. 提交
 
-- 用户 ack 后 `git push origin main`
+- 核对目标分支和待推送内容。按 `CLAUDE.md` §6 的明确授权推送。未授权则停在本地。
 - CF Pages 自动部署
 - GSC 24-48h 开始抓取（已有 sitemap.xml 接入）
 
@@ -348,7 +340,7 @@ hugo --gc
 | **B：大幅扩展社区坑搜索**（Money Hook 推荐） | 商业价值高 / 选型对比 | 主线 + 5-10 条社区坑深度展开 |
 | **C：纯 Happy Path 短文**（不推荐） | 日常轻量 / 临时记录 | 仅 800 词左右 |
 
-**决策点**：初稿 §0 搜索结果出来后，AI 根据"发现社区坑的数量 + 数量"建议用户选 A/B/C。
+**决策点**：初稿 §0 搜索结果出来后，按社区证据的相关性和可靠性选择 A/B/C，已有偏好直接沿用。
 
 ---
 
@@ -377,13 +369,13 @@ hugo --gc
 
 ## 📋 附 D：commit 边界总览
 
-| 阶段 | commit 前缀 | push 边界 |
-|---|---|---|
-| 初稿（中文） | `[draft] <topic>` | hold 等 ack |
-| 第二版（中文） | `[zh-final] <topic>` | hold 等 ack |
-| 英文版 | （无前缀，最终版）| hold 等 ack |
+| 阶段 | commit 前缀 |
+|---|---|
+| 初稿（中文） | `[draft] <topic>` |
+| 第二版（中文） | `[zh-final] <topic>` |
+| 英文版 | 无前缀 |
 
-**所有 commit 都按 CLAUDE.md §6「git push 永远等 ack」规则**。
+本地提交与远程发布按 `CLAUDE.md` §6 分开处理。
 
 ---
 
@@ -404,7 +396,7 @@ hugo --gc
 
 ---
 
-## 📋 附 F：题目库格式（`docs/archive/topic-pool-2026-08-27-archive.md` 待创建）
+## 📋 附 F：题目库格式（`docs/archive/topic-pool-2026-08-27-archive.md`，历史归档）
 
 ```markdown
 ## 候选：<标题>
