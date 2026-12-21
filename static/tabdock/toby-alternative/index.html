@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TabDock vs Toby &amp; Arc Spaces — Local Chrome Tab Groups Alternative</title>
+  <meta name="description" content="Looking for a Toby alternative without the 60-tab paywall or forced cloud account—or an Arc Spaces workflow inside Chrome? Compare TabDock on local privacy, native Chrome Tab Groups, 1-click Toby JSON import, and one-time pricing." />
+  <meta property="og:title" content="TabDock vs Toby &amp; Arc Spaces — Local Chrome Tab Groups Alternative" />
+  <meta property="og:description" content="Unlimited free local workspaces, native Chrome Tab Group colors &amp; collapsed states, Side Panel only (no New Tab hijack), and a $14 one-time Pro upgrade." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://heimaeden.com/tabdock/toby-alternative/" />
+  <meta property="og:image" content="https://heimaeden.com/tabdock/cover.jpg" />
+  <meta property="og:image:width" content="1920" />
+  <meta property="og:image:height" content="1080" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://heimaeden.com/tabdock/cover.jpg" />
+  <link rel="canonical" href="https://heimaeden.com/tabdock/toby-alternative/" />
+  <script defer src="/studio-count.js"></script>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --surface-2: #f4f4f5;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --text: #18181b;
+      --muted: #52525b;
+      --subtle: #71717a;
+      --primary: #18181b;
+      --primary-fg: #ffffff;
+      --blue: #1a73e8;
+      --green: #188038;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f0f11;
+        --surface: #18181b;
+        --surface-2: #222226;
+        --border: #27272a;
+        --border-strong: #3f3f46;
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --subtle: #71717a;
+        --primary: #f4f4f5;
+        --primary-fg: #18181b;
+        --blue: #60a5fa;
+        --green: #34d399;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .brand:hover { text-decoration: none; }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .hero { padding: 48px 0 28px; }
+    .pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+      background: color-mix(in srgb, var(--blue) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--blue) 24%, transparent);
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 14px; font-size: clamp(28px, 4.4vw, 44px); line-height: 1.14; letter-spacing: -0.03em; }
+    .sub { margin: 0 0 24px; max-width: 740px; font-size: 17px; color: var(--muted); }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .btn:hover { text-decoration: none; opacity: 0.92; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border: 1px solid transparent;
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+    h2 { margin: 44px 0 14px; font-size: 24px; letter-spacing: -0.02em; }
+    h3 { margin: 0 0 8px; font-size: 16px; color: var(--text); }
+    p, li { color: var(--muted); font-size: 15px; }
+    code {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      margin: 18px 0 28px;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; font-size: 14px; }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); color: var(--text); font-weight: 700; }
+    tr:last-child td { border-bottom: 0; }
+    td:first-child { color: var(--text); font-weight: 600; width: 22%; }
+    .good { color: var(--green); font-weight: 600; }
+    .split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin: 20px 0 32px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .card ul { margin: 10px 0 0; padding-left: 18px; }
+    .card li + li { margin-top: 6px; }
+    .callout {
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--blue) 35%, var(--border));
+      border-radius: 14px;
+      padding: 24px;
+      margin: 36px 0;
+    }
+    .callout h2 { margin-top: 0; font-size: 21px; }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+    .faq-item:last-child { border-bottom: 0; }
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 56px;
+      padding: 28px 0 42px;
+      font-size: 13px;
+      color: var(--subtle);
+    }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 10px; }
+    .footer-links a { color: var(--muted); }
+    .footer-links a:hover { color: var(--text); }
+    .disclaimer { font-size: 12px; color: var(--subtle); margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/tabdock/" class="brand">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 128 128" aria-hidden="true">
+          <defs>
+            <linearGradient id="tdAltBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="100%" stop-color="#F1F5F9" />
+            </linearGradient>
+          </defs>
+          <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#tdAltBg)" />
+          <rect x="5.5" y="5.5" width="117" height="117" rx="26.5" fill="none" stroke="#CBD5E1" stroke-width="3" />
+          <rect x="96" y="22" width="10" height="84" rx="5" fill="#18181B" />
+          <rect x="22" y="26" width="66" height="20" rx="10" fill="#1A73E8" />
+          <circle cx="34" cy="36" r="4" fill="#FFFFFF" />
+          <rect x="30" y="54" width="58" height="20" rx="10" fill="#16A34A" />
+          <circle cx="42" cy="64" r="4" fill="#FFFFFF" />
+          <rect x="22" y="82" width="66" height="20" rx="10" fill="#18181B" />
+          <circle cx="34" cy="92" r="4" fill="#A1A1AA" />
+        </svg>
+        <span>TabDock</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/tabdock/">Overview</a>
+        <a href="/tabdock/#video">15s Demo</a>
+        <a href="/tabdock/#pricing">Pricing</a>
+        <a href="/tabdock/privacy/">Privacy</a>
+        <a href="/products/">All Products</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill">Alternative Guide &middot; Updated December 2026</div>
+      <h1>A Local Toby Alternative (and Arc Spaces Workflow) for Chrome</h1>
+      <p class="sub">
+        If you hit Toby's <strong>free tab limit</strong>, don't want a mandatory cloud account or New Tab hijack—or you are moving back from <strong>Arc Spaces</strong> to standard Chrome—here is how TabDock compares as a 100% local Chrome Side Panel workspace manager.
+      </p>
+      <div class="cta-row">
+        <a href="https://chromewebstore.google.com/detail/tabdock/ofljndgofllhphoagpjbhonjibaeicpn" target="_blank" rel="noopener" class="btn btn-primary">Add TabDock Free on Chrome</a>
+        <a href="/tabdock/#video" class="btn btn-secondary">Watch 15s Demo</a>
+      </div>
+    </section>
+
+    <h2>Side-by-Side Comparison</h2>
+    <p>
+      TabDock is built around Chrome's native <strong>Side Panel</strong> and native <strong>Tab Groups</strong> so your saved workspaces stay fast, private, and portable without locking your tabs behind a subscription.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>TabDock</th>
+            <th>Toby (Typical Workflow)</th>
+            <th>Moving From Arc Spaces</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Free Tab &amp; Workspace Limit</td>
+            <td><span class="good">Unlimited local workspaces &amp; tabs</span> in Free Forever.</td>
+            <td>Free tier is capped (typically 50–60 tabs; verify current limits on Toby's site).</td>
+            <td>Requires switching browsers or rebuilding Space habits inside Chrome.</td>
+          </tr>
+          <tr>
+            <td>Account &amp; Privacy</td>
+            <td><span class="good">Zero account, 100% local storage</span>, zero <code>host_permissions</code>, zero content scripts.</td>
+            <td>Requires a cloud account to sync and manage collections.</td>
+            <td>Uses Arc's own account and browser runtime.</td>
+          </tr>
+          <tr>
+            <td>Native Chrome Tab Groups</td>
+            <td><span class="good">Preserves group names, colors, collapsed states, and pinned tabs</span> on restore.</td>
+            <td>Collections live in Toby's card UI rather than mirroring native Chrome Tab Group states.</td>
+            <td>Sidebar Spaces live inside Arc rather than Chrome's native Tab Groups.</td>
+          </tr>
+          <tr>
+            <td>Interface Footprint</td>
+            <td><span class="good">Chrome Side Panel only</span> — never replaces your New Tab page.</td>
+            <td>Replaces Chrome's New Tab page by default.</td>
+            <td>Full custom browser sidebar UI.</td>
+          </tr>
+          <tr>
+            <td>Migration &amp; Backup</td>
+            <td><span class="good">Manual JSON backup (Free)</span> + 1-click <strong>Toby &amp; Session Buddy (v3/v4) JSON import</strong> (Pro).</td>
+            <td>Exports JSON from Toby account settings.</td>
+            <td>Save active Chrome windows directly into named workspaces as you move over.</td>
+          </tr>
+          <tr>
+            <td>Pricing</td>
+            <td><span class="good">$0 Free Forever</span>; optional <span class="good">$14 Early Bird one-time</span> Pro ($19 regular, 3 devices).</td>
+            <td>Recurring monthly/annual subscription for higher tab limits and team features.</td>
+            <td>Free browser, but no longer receiving major new feature development.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Honest Fit Check: Which Setup Makes Sense for You?</h2>
+    <div class="split">
+      <div class="card">
+        <h3>Choose TabDock if you…</h3>
+        <ul>
+          <li>Want unlimited local Chrome workspaces without hitting a 50–60 tab paywall or paying a monthly subscription.</li>
+          <li>Prefer keeping your standard Chrome New Tab page and organizing windows inside Chrome's native Side Panel.</li>
+          <li>Rely on native Chrome Tab Groups (colors, collapsed groups, pinned tabs) and want 1-click Save &amp; Close / Restore.</li>
+          <li>Are migrating from Toby or Session Buddy and want your browsing URLs to stay 100% on your own machine.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Stick with Toby or a cloud manager if you…</h3>
+        <ul>
+          <li>Need real-time multi-device cloud sync across work laptops, home desktops, and shared team collections.</li>
+          <li>Specifically want a visual New Tab dashboard full of bookmark cards rather than a Side Panel window manager.</li>
+          <li>Already rely on team-shared workspaces and cross-browser cloud sync.</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="callout">
+      <h2>Switch From Toby Without Losing Your Tabs</h2>
+      <p>
+        Start with TabDock Free (unlimited local workspaces, native Tab Groups, instant search, and JSON backup) with zero sign-up. Upgrade once ($14 Early Bird, 3 devices, 14-day refund) if you want 1-click Toby &amp; Session Buddy JSON import, automatic crash-recovery snapshots (last 20 unique), and 1-click idle tab sleep to free Chrome RAM.
+      </p>
+      <div class="cta-row">
+        <a href="https://chromewebstore.google.com/detail/tabdock/ofljndgofllhphoagpjbhonjibaeicpn" target="_blank" rel="noopener" class="btn btn-primary">Install Free on Chrome Web Store</a>
+        <a href="https://www.creem.io/product/prod_1jykdrPfydHv5rxUqSaGDt" target="_blank" rel="noopener" class="btn btn-secondary">Buy Pro — $14 Once</a>
+      </div>
+    </section>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>Can I import my existing Toby collections into TabDock?</h3>
+      <p>Yes. Export your JSON file from Toby, open TabDock Settings, and use the 1-click Toby importer (included in Pro) to preview and import your collections locally—no data ever leaves your browser.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Does TabDock hijack my Chrome New Tab page?</h3>
+      <p>Never. TabDock lives exclusively in Chrome's built-in Side Panel so your New Tab page stays untouched.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Does TabDock have a 50 or 60 tab limit on the free plan?</h3>
+      <p>No. Both Free and Pro support unlimited local workspaces and tabs inside your browser's local storage.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I use TabDock to replace Arc Spaces in Chrome?</h3>
+      <p>If your Arc workflow was grouping tabs by client or project in a vertical sidebar and switching contexts cleanly, TabDock mirrors that inside standard Chrome using the Side Panel plus native colored/collapsed Tab Groups—with 1-click Save &amp; Close to keep RAM low.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="/tabdock/">TabDock Home</a>
+        <a href="/tabdock/privacy/">Privacy Policy</a>
+        <a href="/tabdock/terms/">Terms of Service</a>
+        <a href="/products/">All Products</a>
+        <a href="mailto:support@heimaeden.com">support@heimaeden.com</a>
+      </div>
+      <div>&copy; 2026 HeimaEden. Built for focused Chrome workflows without subscriptions.</div>
+      <div class="disclaimer">
+        Toby, Arc, Session Buddy, and Google Chrome are trademarks of their respective owners. HeimaEden is not affiliated with or endorsed by Toby, The Browser Company, or Session Buddy. Third-party limits and pricing may change—please verify on their official sites.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
