@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HeimaEden Payout Reconciler — Shopify Payments to Excel, Xero &amp; QBO CSV</title>
-  <meta name="description" content="Reconcile Shopify Payments bank deposits to the exact cent. Free plan + Pro $15/mo or $144/yr (14-day Pro trial) for Excel, Xero Manual Journal CSV, and QuickBooks Online Journal CSV exports." />
+  <meta name="description" content="Compare available Shopify Payments transactions against Shopify-reported payout totals. Free plan + Pro $15/mo or $144/yr (14-day Pro trial), flat pricing with no order-volume tiers, Excel, Xero &amp; QBO CSV exports for manual review." />
   <meta property="og:title" content="HeimaEden Payout Reconciler — Flat-Rate Shopify Payments Reconciliation" />
-  <meta property="og:description" content="Exact-cent two-layer payout reconciliation for Shopify Payments. Free plan + Pro $15/mo or $144/yr (14-day Pro trial), unlimited orders, zero accounting OAuth risk, zero buyer PII." />
+  <meta property="og:description" content="Check available Shopify Payments payouts and export Excel, Xero &amp; QuickBooks Online CSVs for manual review. Free plan + Pro $15/mo or $144/yr (14-day Pro trial), no order-volume tiers, no accounting OAuth write access." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://heimaeden.com/payout-reconciler/" />
   <style>
@@ -296,9 +296,9 @@
   <main>
     <section class="hero">
       <span class="pill">Live on Shopify App Store &bull; Free Plan &bull; Pro $15/mo or $144/yr (14-Day Pro Trial)</span>
-      <h1>Match every Shopify Payments bank deposit to the exact cent.</h1>
+      <h1>Check Shopify Payments payouts and export Excel, Xero &amp; QBO CSVs.</h1>
       <p class="lead">
-        Sync up to 12 months of Shopify Payments payouts automatically, verify every bank deposit with a transparent two-layer ledger engine, and export balanced reports for <strong>Excel</strong>, <strong>Xero</strong>, and <strong>QuickBooks Online</strong> — without risky accounting OAuth write access or BFCM order-tier price jumps.
+        Sync available Shopify Payments payouts (up to a 365-day payout query window; Shopify's default order access covers orders created in the last 60 days), compare transaction totals against Shopify-reported payout amounts, and export files for manual review in <strong>Excel</strong>, <strong>Xero</strong>, and <strong>QuickBooks Online</strong> — with flat pricing (no order-volume tiers) and no accounting OAuth write access.
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" id="primary-install-cta" href="https://apps.shopify.com/payout-reconciler-1" target="_blank" rel="noopener">Install Free on Shopify App Store ↗</a>
@@ -306,86 +306,86 @@
         <a class="btn btn-secondary" href="#samples">Download Sample Export Pack</a>
       </div>
       <div class="trust-strip">
-        <span>&#10003; Exact-cent integer math (no float rounding)</span>
-        <span>&#10003; Protected Customer Data Level 1 (zero buyer PII)</span>
-        <span>&#10003; Zero accounting OAuth write access</span>
-        <span>&#10003; Works with Shopify Payments</span>
+        <span>&#10003; Integer-cent ledger math</span>
+        <span>&#10003; No buyer contact fields queried</span>
+        <span>&#10003; No accounting OAuth write access</span>
+        <span>&#10003; Requires Shopify Payments</span>
       </div>
     </section>
 
     <section class="section">
       <h2>Transparent Two-Layer Reconciliation Engine</h2>
-      <p>Raw Shopify exports break down when reserves, Shopify Capital repayments, hybrid gift cards, or cross-month refunds enter a payout. Payout Reconciler separates bank verification from order-level allocation so your books never show false discrepancies.</p>
+      <p>Raw Shopify exports get hard to read when reserves, Shopify Capital repayments, hybrid gift cards, or cross-month refunds enter a payout. Payout Reconciler separates Shopify payout-total checks from illustrative order allocation so exceptions and unallocated amounts stay visible for manual review.</p>
       <div class="grid-2">
         <div class="card card-highlight">
-          <h3>Layer 1 — Exact Bank Deposit Anchor</h3>
-          <p>Verifies <code>&Sigma; non-TRANSFER balanceTransactions.net === Payout.net</code> down to the exact cent across all 6 ledger buckets: <strong>Charges</strong>, <strong>Refunds</strong>, <strong>Adjustments</strong>, <strong>Reserved Funds</strong>, <strong>Retried Payouts</strong>, and <strong>Capital Advance</strong>.</p>
+          <h3>Layer 1 — Payout Net Check</h3>
+          <p>Compares <code>&Sigma; non-TRANSFER balanceTransactions.net</code> against Shopify-reported <code>Payout.net</code> across Shopify Payments ledger buckets (including charges, refunds, fees, reserves, Shopify Capital, and other adjustments) and flags any difference for manual review. Matching the final payout total against your bank statement remains part of your bookkeeping review.</p>
         </div>
         <div class="card">
           <h3>Layer 2 — Illustrative Order Breakdown</h3>
-          <p>Proportionally allocates <strong>Gross Sales</strong>, <strong>Discounts</strong>, <strong>Shipping</strong>, <strong>Taxes</strong>, <strong>Refunds</strong>, and <strong>Processing Fees</strong>. Any gift card split or cross-period remainder goes into an explicit <code>Unallocated / Other</code> line so every journal stays 100% balanced.</p>
+          <p>Proportionally allocates <strong>Gross Sales</strong>, <strong>Discounts</strong>, <strong>Shipping</strong>, <strong>Taxes</strong>, <strong>Refunds</strong>, and <strong>Processing Fees</strong> where order details are available. Shopify's default <code>read_orders</code> scope covers orders created in the last 60 days; older or unavailable order/refund details, gift-card splits, or cross-period remainders are routed to <code>Unallocated / Other</code> for manual review.</p>
         </div>
       </div>
     </section>
 
     <section class="section" id="samples">
-      <h2>No-Login Sample Export Pack (Inspect Before Installing)</h2>
-      <p>Accountants and bookkeepers can verify our exact column headers, numeric formatting, formula-injection sanitization, and debit/credit balance before ever connecting a store. All 4 files below were generated directly by our reconciliation engine using anonymized sample data:</p>
+      <h2>No-Login Synthetic Sample Export Pack (Inspect Before Installing)</h2>
+      <p>Accountants and bookkeepers can inspect column headers, numeric formatting, formula-injection sanitization, and debit/credit structure before installing. The 4 files below are <strong>synthetic / illustrative examples</strong> (not live Xero or QBO import proofs); Xero uses illustrative default numeric codes and tax rates that require mapping to your organization's actual codes/tax rates and verification in Xero's import preview:</p>
       <div class="sample-list">
         <a class="sample-link" href="/payout-reconciler/samples/shopify-payouts-2026-12.xlsx" download>
           <strong>Accountant Excel (.xlsx)</strong>
-          <span>2-sheet workbook: Summary + Transaction Ledger, pure numeric cells</span>
+          <span>Synthetic 2-sheet workbook: Summary + Transaction Ledger, numeric cells</span>
         </a>
         <a class="sample-link" href="/payout-reconciler/samples/shopify-payouts-2026-12-xero.csv" download>
           <strong>Xero Manual Journal CSV</strong>
-          <span>Official *Narration, *Date, *AccountCode, *TaxRate, *Amount headers</span>
+          <span>Illustrative numeric codes (800, 200, 201, 202, 820, 205, 404, 405) &amp; Tax Exempt — map to your org &amp; check import preview</span>
         </a>
         <a class="sample-link" href="/payout-reconciler/samples/shopify-payouts-2026-12-qbo.csv" download>
           <strong>QuickBooks Online Journal CSV</strong>
-          <span>Balanced multi-line Journal Entry import with Shopify Clearing Account</span>
+          <span>Illustrative multi-line Journal Entry CSV — match account names to your QBO Chart of Accounts before posting</span>
         </a>
         <a class="sample-link" href="/payout-reconciler/samples/shopify-payouts-2026-12-transactions.csv" download>
           <strong>Generic Transaction CSV</strong>
-          <span>Flat transaction audit log for custom ERP or spreadsheet workflows</span>
+          <span>Synthetic transaction log for custom ERP or spreadsheet review</span>
         </a>
       </div>
       <div class="callout">
         <strong>Standard Accounting Workflow (Shopify Clearing Account):</strong>
-        Each Xero and QBO journal debits <code>Shopify Clearing Account</code> for the exact net bank deposit. When the payout hits your bank feed, match that bank deposit to <code>Shopify Clearing Account</code> so the clearing balance nets to <code>0.00</code> — eliminating duplicate revenue or duplicate deposit entries.
+        Each Xero and QBO journal debits <code>Shopify Clearing Account</code> (illustrative Xero code <code>800</code>) for the payout net amount. When the bank deposit arrives in your bank feed, compare the amount and match it to <code>Shopify Clearing Account</code> after reviewing any flagged differences or <code>Unallocated / Other</code> lines.
       </div>
     </section>
 
     <section class="section" id="pricing">
-      <h2>Simple Flat-Rate Pricing — Unlimited Order Volume</h2>
-      <p>No surprise upgrades during Black Friday / Cyber Monday. All paid subscriptions are billed natively through Shopify with a 14-day free trial and one-click cancellation inside the app.</p>
+      <h2>Simple Flat-Rate Pricing — No Order-Volume Tiers</h2>
+      <p>Flat pricing with no order-count tiers during seasonal spikes (sync coverage and speed remain subject to Shopify API access, rate limits, and sync completion). Paid subscriptions are billed through Shopify with a 14-day Pro trial; plan changes and cancellations take effect per Shopify billing confirmation.</p>
       <div class="grid-3">
         <div class="card">
           <h3>Free Preview</h3>
           <div class="price">$0 <small>/ month</small></div>
           <ul>
-            <li>Auto-sync Last 12 Months of Shopify Payments payouts</li>
-            <li>Inspect Layer 1 &amp; Layer 2 breakdowns in-app</li>
-            <li>Interactive Sample Preview mode</li>
+            <li>Sync available Shopify Payments payouts (365-day payout query; default order details cover last 60 days)</li>
+            <li>Inspect Layer 1 checks &amp; illustrative Layer 2 breakdowns in-app</li>
+            <li>Interactive synthetic sample preview mode</li>
           </ul>
         </div>
         <div class="card card-highlight">
           <h3>Pro Flat Monthly</h3>
           <div class="price">$15 <small>/ month</small></div>
           <ul>
-            <li><strong>14-day free trial</strong></li>
-            <li>Unlimited orders &amp; unlimited payouts</li>
-            <li>All 4 export formats (Single + Full-Month Bundle)</li>
-            <li>Custom Chart of Accounts names</li>
+            <li><strong>14-day free trial</strong> (paid plan only)</li>
+            <li>Flat pricing — no order-volume pricing tiers</li>
+            <li>Single-payout &amp; available monthly exports across 4 formats (default PAID payouts by payout date; same-currency for Xero/QBO)</li>
+            <li>Shared custom account overrides (map Xero codes or QBO names)</li>
           </ul>
         </div>
         <div class="card">
           <h3>Pro Flat Annual</h3>
           <div class="price">$144 <small>/ year ($12/mo)</small></div>
           <ul>
-            <li><strong>14-day free trial</strong> &bull; Save 20%</li>
-            <li>Unlimited orders &amp; unlimited payouts</li>
-            <li>All 4 export formats (Single + Full-Month Bundle)</li>
-            <li>Custom Chart of Accounts names</li>
+            <li><strong>14-day free trial</strong> (paid plan only) &bull; Save 20%</li>
+            <li>Flat pricing — no order-volume pricing tiers</li>
+            <li>Single-payout &amp; available monthly exports across 4 formats (default PAID payouts by payout date; same-currency for Xero/QBO)</li>
+            <li>Shared custom account overrides (map Xero codes or QBO names)</li>
           </ul>
         </div>
       </div>
@@ -412,13 +412,13 @@
     <section class="section">
       <h2>Frequently Asked Questions</h2>
       <p><strong>Does this app connect to QuickBooks Online or Xero via OAuth to push entries automatically?</strong><br />
-      No — by design. Many merchants and bookkeepers prefer not to grant third-party apps write access to a live general ledger. We verify every payout to the exact cent and export balanced Xero Manual Journal CSV, QuickBooks Online Journal Entry CSV, and 2-sheet Excel files you control.</p>
+      No — by design. Many merchants and bookkeepers prefer not to grant third-party apps write access to a live general ledger. We export Excel, Xero Manual Journal CSV, QuickBooks Online Journal Entry CSV, and Generic CSV files for manual review and import. Xero requires your organization's valid numeric account codes and confirmed tax rate; QBO requires matching account names. Note that custom account override fields are currently shared across exports rather than configured separately per platform.</p>
 
-      <p><strong>What happens when an order uses Gift Cards + Shopify Payments, or has a partial manual refund?</strong><br />
-      Layer 1 locks strictly onto your Shopify Payments ledger so your bank deposit match is always 100% exact. Layer 2 allocates sales, discounts, shipping, and taxes proportionally and routes any hybrid-payment or cross-period remainder into an explicit <code>Unallocated / Other</code> line.</p>
+      <p><strong>How far back do payouts and order breakdowns go, and how do monthly exports work?</strong><br />
+      The app queries up to 365 days of available Shopify Payments payouts, but Shopify's default <code>read_orders</code> scope only covers orders created in the last 60 days. Older or unavailable order/refund details, gift-card splits, or cross-period remainders are placed in <code>Unallocated / Other</code> for manual review. Monthly exports include synced payouts (default <code>PAID</code> status) grouped by payout date rather than guaranteeing a complete calendar sales month; mixed-currency payouts must be separated for Xero/QBO journal exports (the current UI does not include a currency selector).</p>
 
-      <p><strong>Do you access buyer personal data?</strong><br />
-      No. HeimaEden Payout Reconciler operates strictly at Shopify Protected Customer Data Level 1 — we never query, log, or store buyer names, emails, phone numbers, or shipping/billing addresses.</p>
+      <p><strong>What Shopify data does the app access?</strong><br />
+      HeimaEden Payout Reconciler uses read-only Shopify scopes (<code>read_shopify_payments_accounts</code>, <code>read_shopify_payments_payouts</code>, and <code>read_orders</code>) and does not query buyer contact fields (names, emails, phone numbers, or shipping/billing addresses). See our <a href="/privacy/">Privacy Policy</a> for details on merchant OAuth sessions, store operational records, and deletion upon uninstall.</p>
     </section>
   </main>
 

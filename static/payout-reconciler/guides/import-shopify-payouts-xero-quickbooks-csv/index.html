@@ -66,27 +66,27 @@
     <ul>
       <li><strong>The Journal Entry</strong> records Gross Sales, Shipping, Sales Tax, Discounts, Refunds, Processing Fees, and <strong>Debits</strong> <code>Shopify Clearing Account</code> for the exact net payout amount.</li>
       <li><strong>The Bank Feed</strong> receives the real bank deposit from Shopify and categorizes/matches it as a <strong>Credit</strong> to <code>Shopify Clearing Account</code>.</li>
-      <li><strong>Result:</strong> <code>Shopify Clearing Account</code> nets to <code>0.00</code> after every payout, proving to the penny that your books match your bank.</li>
+      <li><strong>Result:</strong> When payout totals match your bank deposit and any flagged or unallocated items are reviewed, <code>Shopify Clearing Account</code> nets to <code>0.00</code>, giving you a clear reconciliation trail.</li>
     </ul>
 
     <h2>Step 2: Xero Manual Journal CSV Format</h2>
-    <p>Xero accepts multi-line journals via <em>Accounting &rarr; Manual Journals &rarr; Import</em>. Use Xero's exact official header row so Xero parses every payout with zero errors:</p>
+    <p>Xero accepts multi-line journals via <em>Accounting &rarr; Manual Journals &rarr; Import</em>. Use Xero's official header row, replace the illustrative numeric <code>*AccountCode</code> values below with your Xero organization's actual account codes and confirmed <code>*TaxRate</code>, and always check Xero's import preview before posting:</p>
     <pre><code>*Narration,*Date,Description,*AccountCode,*TaxRate,*Amount
-Shopify Payout #9900001001,2026-12-03,Gross Sales,Shopify Gross Sales,Tax Exempt,-300.00
-Shopify Payout #9900001001,2026-12-03,Discounts,Shopify Discounts,Tax Exempt,20.00
-Shopify Payout #9900001001,2026-12-03,Shipping Income,Shopify Shipping Income,Tax Exempt,-25.00
-Shopify Payout #9900001001,2026-12-03,Sales Tax Collected,Sales Tax Payable,Tax Exempt,-26.40
-Shopify Payout #9900001001,2026-12-03,Refunds,Shopify Refunds,Tax Exempt,64.80
-Shopify Payout #9900001001,2026-12-03,Processing Fees,Shopify Processing Fees,Tax Exempt,10.21
-Shopify Payout #9900001001,2026-12-03,Net Payout Clearing,Shopify Clearing Account,Tax Exempt,256.39</code></pre>
-    <p><em>Tip:</em> In Xero Manual Journal CSVs, credits are negative numbers and debits are positive numbers, and every journal's <code>*Amount</code> column must sum to <code>0.00</code>.</p>
+Shopify Payout #9900001001,2026-12-03,Gross Sales,200,Tax Exempt,-300.00
+Shopify Payout #9900001001,2026-12-03,Discounts,201,Tax Exempt,20.00
+Shopify Payout #9900001001,2026-12-03,Shipping Income,202,Tax Exempt,-25.00
+Shopify Payout #9900001001,2026-12-03,Sales Tax Collected,820,Tax Exempt,-26.40
+Shopify Payout #9900001001,2026-12-03,Refunds,205,Tax Exempt,64.80
+Shopify Payout #9900001001,2026-12-03,Processing Fees,404,Tax Exempt,10.21
+Shopify Payout #9900001001,2026-12-03,Net Payout Clearing,800,Tax Exempt,256.39</code></pre>
+    <p><em>Tip:</em> In Xero Manual Journal CSVs, credits are negative numbers and debits are positive numbers, and every journal's <code>*Amount</code> column must sum to <code>0.00</code>. Xero requires numeric account codes from your organization's Chart of Accounts (not account names).</p>
 
     <h2>Step 3: QuickBooks Online Journal Entry CSV Format</h2>
     <p>QuickBooks Online natively imports multi-line journal entries via <em>Settings &#9881; &rarr; Import Data &rarr; Journal Entries</em>. Group all lines of a payout under the same <code>Journal No.</code> and <code>Journal Date</code>, with separate <code>Debits</code> and <code>Credits</code> columns that sum to the exact same total.</p>
 
     <div class="box">
-      <strong>Download Ready-to-Test Sample Files (Zero Login):</strong><br />
-      Inspect our verified <a href="/payout-reconciler/samples/shopify-payouts-2026-12-xero.csv" download>Xero Manual Journal CSV</a>, <a href="/payout-reconciler/samples/shopify-payouts-2026-12-qbo.csv" download>QuickBooks Online Journal CSV</a>, and <a href="/payout-reconciler/samples/shopify-payouts-2026-12.xlsx" download>2-Sheet Accountant Excel (.xlsx)</a> — or visit the <a href="/payout-reconciler/">HeimaEden Payout Reconciler overview</a> to see how you can automate 12 months of payouts for $15/mo flat.
+      <strong>Download Synthetic Sample Files (Zero Login):</strong><br />
+      Inspect our illustrative <a href="/payout-reconciler/samples/shopify-payouts-2026-12-xero.csv" download>Xero Manual Journal CSV</a> (synthetic codes &amp; tax rates requiring org mapping and Xero import preview), <a href="/payout-reconciler/samples/shopify-payouts-2026-12-qbo.csv" download>QuickBooks Online Journal CSV</a>, and <a href="/payout-reconciler/samples/shopify-payouts-2026-12.xlsx" download>2-Sheet Accountant Excel (.xlsx)</a> — or visit the <a href="/payout-reconciler/">HeimaEden Payout Reconciler overview</a> to see how you can sync available Shopify Payments payouts for $15/mo flat (no order-volume tiers).
     </div>
 
     <div class="related">

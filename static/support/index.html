@@ -60,26 +60,26 @@
 
     <h2>Quick Start (3 Steps)</h2>
     <ol>
-      <li><strong>Open Payout Reconciler</strong> inside your Shopify Admin. Your Shopify Payments payouts for the <strong>Last 12 Months</strong> sync automatically with zero setup. (If your store does not have Shopify Payments activated yet, click <em>Try Interactive Sample Preview</em> to explore a read-only sample dataset.)</li>
-      <li><strong>Inspect Reconciliation:</strong> Click <em>Inspect</em> on any payout to verify Layer 1 (exact bank deposit match) and Layer 2 (gross sales, discounts, shipping, sales tax, refunds, and processing fees).</li>
-      <li><strong>Export &amp; Import:</strong> Start your 14-day free trial on the <em>Pricing</em> page to unlock exports, then download any single payout or an entire calendar month as Excel (<code>.xlsx</code>), Xero Manual Journal CSV, QuickBooks Online Journal CSV, or Generic CSV.</li>
+      <li><strong>Open Payout Reconciler</strong> inside your Shopify Admin. The app syncs available Shopify Payments payouts (up to a 365-day payout query window; Shopify's default <code>read_orders</code> scope covers orders created in the last 60 days, and older or unavailable order/refund details appear under <code>Unallocated / Other</code> for manual review). If Shopify Payments is not active on your store, click <em>Try Interactive Sample Preview</em> to explore a read-only synthetic dataset.</li>
+      <li><strong>Inspect Reconciliation:</strong> Click <em>Inspect</em> on any payout to review Layer 1 (comparing transaction totals against Shopify-reported payout net and flagging differences) and Layer 2 (illustrative breakdown of gross sales, discounts, shipping, sales tax, refunds, and processing fees where order details are available).</li>
+      <li><strong>Export &amp; Review:</strong> Start a 14-day Pro trial on the <em>Pricing</em> page to unlock downloads, then export a single payout or available synced payouts for a payout-date month (default <code>PAID</code> status; Xero/QBO monthly exports require a single currency) as Excel (<code>.xlsx</code>), Xero Manual Journal CSV, QuickBooks Online Journal CSV, or Generic CSV for manual review before posting.</li>
     </ol>
 
     <h2>Frequently Asked Questions</h2>
     <p><strong>What is included in Free Preview vs. a paid subscription?</strong><br />
-    In Free Preview mode, you can automatically sync your Last 12 Months of Shopify Payments payouts and inspect Layer 1 and Layer 2 breakdowns inside the app. Starting a 14-day free trial (Monthly or Annual plan) on the <em>Pricing</em> page unlocks downloadable exports for all 4 formats (Excel, Xero CSV, QuickBooks Online CSV, and Generic CSV) for both individual payouts and Monthly Bundles.</p>
+    In Free Preview mode, you can sync available Shopify Payments payouts (365-day payout query; default order details cover orders created in the last 60 days) and inspect Layer 1 checks and illustrative Layer 2 breakdowns inside the app. Starting a 14-day trial on a Pro plan (Monthly $15/mo or Annual $144/yr, no order-volume pricing tiers) unlocks downloadable exports across all 4 formats for single payouts and available synced monthly bundles (default <code>PAID</code> payouts by payout date, not guaranteed to represent a full calendar sales month).</p>
 
     <p><strong>What happens if Shopify Payments is not activated on my store?</strong><br />
-    If Shopify Payments is not active on your store (such as a test or development store), Payout Reconciler displays a clear informational banner without errors. You can click <em>Try Interactive Sample Preview</em> to inspect realistic Layer 1/Layer 2 breakdowns and download sample files across all 4 export formats in a read-only preview mode without writing any data to your store.</p>
+    If Shopify Payments is not active on your store (such as a test or development store), Payout Reconciler displays a clear informational banner without errors. You can click <em>Try Interactive Sample Preview</em> to inspect synthetic Layer 1/Layer 2 breakdowns and download illustrative sample files across all 4 export formats in a read-only preview mode without writing any data to your store.</p>
 
     <p><strong>How do I match the bank deposit in Xero or QuickBooks Online?</strong><br />
-    Each journal entry debits <code>Shopify Clearing Account</code> for the exact net payout amount. When the bank deposit arrives in your bank feed, categorize/match it to <code>Shopify Clearing Account</code> so the clearing balance nets to 0.00.</p>
+    Each journal entry debits <code>Shopify Clearing Account</code> (illustrative Xero code <code>800</code>) for the payout net amount. Compare that total against the actual bank deposit in your bank feed, review any flagged differences or <code>Unallocated / Other</code> lines before posting, and match the bank deposit to your clearing account.</p>
 
     <p><strong>Can I use my own Chart of Accounts names or Xero account codes?</strong><br />
-    Yes. Expand <em>Account Names (Optional)</em> at the bottom of the Payouts page to customize any of the 9 account names or codes used in Xero and QuickBooks Online CSV exports.</p>
+    Yes. Expand <em>Account Names (Optional)</em> at the bottom of the Payouts page to customize the account overrides used in CSV exports. Note that Xero requires your organization's actual numeric account codes and confirmed tax rate, while QuickBooks Online requires matching account names — and the current override fields are shared across exports rather than configured separately per platform.</p>
 
     <p><strong>How do I cancel or switch my subscription?</strong><br />
-    Open the <em>Pricing</em> page inside the app at any time to switch between Monthly and Annual plans, or click <em>Cancel Subscription (Switch to Free Preview)</em> and confirm in the two-step confirmation prompt to cancel your Shopify subscription and return to Free Preview mode immediately.</p>
+    Open the <em>Pricing</em> page inside the app to switch between Monthly and Annual plans, or click <em>Cancel Subscription (Switch to Free Preview)</em> and confirm in the prompt. Plan changes and cancellations take effect according to Shopify's billing confirmation and subscription status.</p>
 
   </main>
 

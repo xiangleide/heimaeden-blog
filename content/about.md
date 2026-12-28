@@ -16,7 +16,7 @@ With years of backend engineering experience, I build small, reliable software t
 ## What I Build
 
 - **Chrome Extensions** — [ClassSnip](/classsnip/) (100% local CSS, Tailwind v4 & SVG inspector) and [TabDock](/tabdock/) (local Side Panel workspace & native Tab Groups manager).
-- **Shopify Apps** — [Payout Reconciler](/payout-reconciler/) (penny-exact Shopify Payments reconciliation & Xero/QBO/Excel exports, plus a free browser-only [CSV tool](/payout-reconciler/tool/)).
+- **Shopify Apps** — [Payout Reconciler](/payout-reconciler/) (Shopify Payments payout reconciliation & Excel/Xero/QBO CSV exports for manual accounting review, plus a free browser-only [CSV tool](/payout-reconciler/tool/)).
 - **[Indie games](/games/)** — meet Quackfall, a puzzle game about rubber ducks and chain reactions.
 
 ## Core Principles

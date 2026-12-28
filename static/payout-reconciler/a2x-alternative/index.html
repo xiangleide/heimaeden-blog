@@ -77,7 +77,7 @@
     <div class="meta">Comparison Guide &bull; Updated December 2026 &bull; 4 min read</div>
 
     <p>
-      A2X is the industry benchmark for automated multi-channel ecommerce accounting. However, many solo Shopify merchants and independent bookkeepers only need one job done reliably: turning each Shopify Payments bank payout into a balanced, penny-exact journal entry for <strong>Xero</strong>, <strong>QuickBooks Online</strong>, or <strong>Excel</strong>—without order-volume pricing tiers or granting third-party OAuth write access to a live general ledger.
+      A2X is the industry benchmark for automated multi-channel ecommerce accounting. However, many solo Shopify merchants and independent bookkeepers only need a simpler workflow: checking available Shopify Payments payouts and exporting CSV or Excel files for manual review in <strong>Xero</strong>, <strong>QuickBooks Online</strong>, or <strong>Excel</strong>—without order-volume pricing tiers or granting third-party OAuth write access to a live general ledger.
     </p>
 
     <div class="cta-row">
@@ -98,22 +98,22 @@
         <tbody>
           <tr>
             <td>Pricing Model</td>
-            <td><strong>Free plan</strong> + <strong>Pro $15/mo</strong> (or $144/yr) with a 14-day Pro trial. No order-count tiers or seasonal spike overages.</td>
+            <td><strong>Free plan</strong> + <strong>Pro $15/mo</strong> (or $144/yr) with a 14-day Pro trial. Flat pricing with no order-volume pricing tiers (subject to Shopify API access &amp; sync completion).</td>
             <td>Tiered by monthly order volume and channels (verify current tiers on A2X's official pricing page).</td>
           </tr>
           <tr>
             <td>Accounting Ledger Access</td>
-            <td><strong>Zero OAuth write access.</strong> Exports ready-to-import, balanced CSVs (Xero Manual Journal, QBO Journal Entry) &amp; 2-sheet Excel (<code>.xlsx</code>) using a <code>Shopify Clearing Account</code>.</td>
+            <td><strong>No accounting OAuth write access.</strong> Exports CSVs (Xero Manual Journal, QBO Journal Entry) &amp; 2-sheet Excel (<code>.xlsx</code>) for manual review &amp; import using a <code>Shopify Clearing Account</code> (Xero requires valid account codes &amp; tax rate; QBO requires matching account names).</td>
             <td>Direct OAuth integration that automatically posts draft or approved entries directly into Xero / QuickBooks Online.</td>
           </tr>
           <tr>
             <td>Reconciliation Architecture</td>
-            <td><strong>2-layer penny-exact math:</strong> Layer 1 guarantees <code>&Sigma; non-transfer net === bank payout</code>; Layer 2 breaks down sales, discounts, shipping, tax, refunds &amp; fees with an explicit <code>Unallocated / Other</code> line for gift cards or partial refunds.</td>
+            <td><strong>2-layer integer-cent math:</strong> Layer 1 compares <code>&Sigma; non-transfer net</code> against Shopify-reported payout net and flags differences; Layer 2 provides an illustrative order breakdown where details are available (default last 60 days) with an explicit <code>Unallocated / Other</code> line for manual review.</td>
             <td>Mature automated accrual summaries with month-end split entries, SKU/COGS tracking, and multi-marketplace support.</td>
           </tr>
           <tr>
             <td>Buyer PII &amp; Permissions</td>
-            <td>Minimal read-only Shopify scopes (<code>read_orders</code>, <code>read_shopify_payments_accounts</code>, <code>read_shopify_payments_payouts</code>). Zero buyer PII stored.</td>
+            <td>Read-only Shopify scopes (<code>read_orders</code>, <code>read_shopify_payments_accounts</code>, <code>read_shopify_payments_payouts</code>). No buyer contact fields queried; see Privacy Policy for store/merchant session records.</td>
             <td>Connects Shopify and your accounting software via OAuth with account-mapping configuration.</td>
           </tr>
           <tr>
@@ -131,8 +131,8 @@
         <h3>Choose HeimaEden if you…</h3>
         <ul>
           <li>Sell primarily through Shopify Payments and want predictable <strong>flat $15/mo</strong> bookkeeping prep regardless of Black Friday order spikes.</li>
-          <li>Prefer importing verified, balanced Xero / QBO CSVs or Excel files yourself rather than giving an external app write access to your books.</li>
-          <li>Are a bookkeeper who wants a clean <code>Shopify Clearing Account</code> workflow that nets to <code>0.00</code> on every bank deposit.</li>
+          <li>Prefer reviewing and importing Xero / QBO CSVs or Excel files yourself rather than giving an external app write access to your books.</li>
+          <li>Are a bookkeeper who wants a clean <code>Shopify Clearing Account</code> CSV workflow for manual review before posting.</li>
           <li>Want to inspect real sample files or test your own payout CSV locally before installing anything.</li>
         </ul>
       </div>
@@ -149,7 +149,7 @@
     <h2>Test Your Next Payout in 30 Seconds (Zero Sign-Up)</h2>
     <div class="box">
       <strong>Start with the free local tool or sample pack:</strong><br />
-      Upload your Shopify Payout Transactions CSV into our <a href="/payout-reconciler/tool/">100% browser-only Payout CSV Verifier</a> (nothing leaves your browser) to confirm <code>&Sigma; Net === Bank Deposit</code>, or download our verified <a href="/payout-reconciler/#samples">4-Format Accountant Sample Pack</a> (Excel <code>.xlsx</code>, Xero Manual Journal CSV, QBO Journal Entry CSV, Generic CSV). HeimaEden Payout Reconciler is now live on the <a href="https://apps.shopify.com/payout-reconciler-1" target="_blank" rel="noopener">Shopify App Store</a> (Free plan available; 14-day trial on Pro plans)—see the <a href="/payout-reconciler/">product overview</a> for full details.
+      Upload your Shopify Payout Transactions CSV into our <a href="/payout-reconciler/tool/">100% browser-only Payout CSV Verifier</a> (nothing leaves your browser) to compare Layer 1 transaction totals against Shopify-reported payout net, or download our synthetic <a href="/payout-reconciler/#samples">4-Format Sample Pack</a> (Excel <code>.xlsx</code>, Xero Manual Journal CSV with illustrative numeric codes, QBO Journal Entry CSV, Generic CSV). HeimaEden Payout Reconciler is now live on the <a href="https://apps.shopify.com/payout-reconciler-1" target="_blank" rel="noopener">Shopify App Store</a> (Free plan available; 14-day trial on Pro plans)—see the <a href="/payout-reconciler/">product overview</a> for full details.
     </div>
 
     <div class="related">

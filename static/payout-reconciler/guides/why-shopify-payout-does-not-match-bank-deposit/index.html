@@ -81,13 +81,13 @@
     <h2>The Clean Fix: Two-Layer Reconciliation</h2>
     <p>Instead of forcing your Sales Report to equal your bank account, reconcile in two explicit layers:</p>
     <ol>
-      <li><strong>Layer 1 (Exact Bank Anchor):</strong> Sum all non-<code>transfer</code> rows in your Shopify Payments payout transactions across <em>Charges</em>, <em>Refunds</em>, <em>Adjustments</em>, <em>Reserved Funds</em>, <em>Retried Payouts</em>, and <em>Shopify Capital</em>. This sum must equal your bank deposit to the exact cent: <code>&Sigma; non-TRANSFER net === Payout Net</code>.</li>
-      <li><strong>Layer 2 (Order Allocation):</strong> Proportionally split the payout into Gross Sales, Discounts, Shipping, Taxes, Refunds, and Processing Fees, routing any hybrid gift-card or cross-period remainder into an explicit <code>Unallocated / Other</code> line so your accounting journal stays balanced.</li>
+      <li><strong>Layer 1 (Payout Net Check):</strong> Sum all non-<code>transfer</code> rows in your Shopify Payments payout transactions across <em>charges</em>, <em>refunds</em>, <em>fees</em>, <em>adjustments</em>, <em>reserves</em>, <em>Shopify Capital</em>, and other adjustments, compare against Shopify-reported <code>Payout Net</code>, flag any difference for review, and verify the payout total against your bank deposit.</li>
+      <li><strong>Layer 2 (Illustrative Order Allocation):</strong> Proportionally split available order details (Shopify's default <code>read_orders</code> scope covers orders created in the last 60 days) into Gross Sales, Discounts, Shipping, Taxes, Refunds, and Processing Fees, routing older/unavailable details, hybrid gift-card splits, or cross-period remainders into an explicit <code>Unallocated / Other</code> line for manual review.</li>
     </ol>
 
     <div class="box">
       <strong>Verify Your Own Payout CSV Right Now (Free, Browser-Only):</strong><br />
-      Export a Payout Transactions CSV from <em>Shopify Admin &rarr; Finances &rarr; Payouts</em> and drop it into our <a href="/payout-reconciler/tool/">Free Client-Side Payout CSV Summarizer</a> (zero server upload) to verify Layer 1 totals in 3 seconds — or check out <a href="/payout-reconciler/">HeimaEden Payout Reconciler</a> to automate 12 months of two-layer payouts and export balanced Excel, Xero, and QuickBooks Online CSVs.
+      Export a Payout Transactions CSV from <em>Shopify Admin &rarr; Finances &rarr; Payouts</em> and drop it into our <a href="/payout-reconciler/tool/">Free Client-Side Payout CSV Summarizer</a> (zero server upload) to compare Layer 1 totals in 3 seconds — or check out <a href="/payout-reconciler/">HeimaEden Payout Reconciler</a> to sync available Shopify Payments payouts and export Excel, Xero, and QuickBooks Online CSVs for manual review.
     </div>
 
     <div class="related">

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Payout CSV Summarizer for Shopify (100% Client-Side) — HeimaEden</title>
-  <meta name="description" content="Verify your Shopify Payments Payout Transactions CSV directly in your browser with zero server uploads. Exact-cent Layer 1 totals across charges, refunds, reserves, Capital, and fees." />
+  <meta name="description" content="Check your Shopify Payments Payout Transactions CSV directly in your browser with zero server uploads. Integer-cent Layer 1 totals across charges, refunds, reserves, Capital, and fees." />
   <style>
     :root {
       --bg: #f8fafc;
@@ -304,7 +304,7 @@
 
   <main>
     <section class="card">
-      <span class="privacy-badge">&#128274; 100% Client-Side &bull; Zero Server Upload &bull; Exact Integer-Cent Math</span>
+      <span class="privacy-badge">&#128274; 100% Client-Side &bull; Zero Server Upload &bull; Integer-Cent Math</span>
       <h1>Payout CSV Summarizer for Shopify</h1>
       <p>
         Drop a raw Shopify Payments <strong>Payout Transactions CSV</strong> exported from <em>Shopify Admin &rarr; Finances &rarr; Payouts &rarr; Export</em>. Everything runs locally in your browser to summarize Layer 1 ledger buckets (Charges, Refunds, Adjustments, Reserves, Capital, Fees) and automatically exclude <code>transfer</code> bank payout rows.
@@ -339,7 +339,7 @@
       <div class="manual-verify-box" id="manualVerifyBox">
         <strong style="font-size: 14px; color: var(--text);">Optional: Compare Against Bank Deposit Amount</strong>
         <p id="manualVerifyHint" style="margin: 4px 0 0; font-size: 13px;">
-          Enter the net deposit from your bank statement to verify exact-cent reconciliation against Calculated Ledger Net.
+          Enter the net deposit from your bank statement to compare against Calculated Ledger Net.
         </p>
         <div class="manual-verify-row">
           <input
@@ -390,7 +390,7 @@
       <div class="upgrade-box">
         <strong>Why aren't Gross Sales, Discounts, Shipping, and Sales Tax shown here?</strong>
         <p style="margin: 8px 0 12px; color: #78350f;">
-          Shopify's raw Payout Transactions CSV does not include order-level shipping, tax, or discount columns — and cross-month refunds often reference orders outside a single month's export. <strong>HeimaEden Payout Reconciler</strong> connects natively via Shopify Admin GraphQL (12-month history, zero buyer PII) to break down every payout into Layer 1 + Layer 2 and export balanced Xero, QuickBooks Online, and 2-sheet Excel files in one click for <strong>$15/mo flat (unlimited orders)</strong>.
+          Shopify's raw Payout Transactions CSV does not include order-level shipping, tax, or discount columns — and cross-month refunds often reference orders outside a single month's export. <strong>HeimaEden Payout Reconciler</strong> connects via read-only Shopify Admin GraphQL (available Shopify Payments payouts; default order access covers orders created in the last 60 days; no buyer contact fields queried) to inspect Layer 1 checks and illustrative Layer 2 breakdowns, and export Excel, Xero, and QuickBooks Online CSVs for manual review — <strong>$15/mo flat (no order-volume tiers)</strong>.
         </p>
         <a class="btn btn-primary" href="/payout-reconciler/">Explore Automated Shopify App &amp; Sample Pack &rarr;</a>
       </div>
