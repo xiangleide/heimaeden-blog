@@ -13,7 +13,7 @@
     {{ $items := slice
       (dict "id" "classsnip" "name" "ClassSnip" "note" "Chrome · Free / $19 once" "copy" "Pick an element to see its CSS, Tailwind classes and SVG code." "link" "Try the inspector")
       (dict "id" "tabdock" "name" "TabDock" "note" "Chrome · Free / $14 once" "copy" "Save a window full of tabs and restore it with every group in place." "link" "Try a workspace")
-      (dict "id" "payout-reconciler" "name" "Payout Reconciler" "note" "Shopify · App in review" "copy" "Match payouts to deposits and preview exports for Excel, Xero and QuickBooks." "link" "Explore the app") }}
+      (dict "id" "payout-reconciler" "name" "Payout Reconciler" "note" "Live on Shopify App Store" "copy" "Match payouts to deposits and preview exports for Excel, Xero and QuickBooks." "link" "Explore the app") }}
     {{ range $items }}
     <a class="studio-card" href="/{{ .id }}/">
       <img src="/images/products/{{ .id }}-preview.png" alt="" decoding="async">

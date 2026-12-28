@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HeimaEden Payout Reconciler — Shopify Payments to Excel, Xero &amp; QBO CSV</title>
-  <meta name="description" content="Reconcile Shopify Payments bank deposits to the exact cent. Export balanced 2-sheet Excel, Xero Manual Journal CSV, and QuickBooks Online Journal CSV reports for $15/mo flat." />
+  <meta name="description" content="Reconcile Shopify Payments bank deposits to the exact cent. Free plan + Pro $15/mo or $144/yr (14-day Pro trial) for Excel, Xero Manual Journal CSV, and QuickBooks Online Journal CSV exports." />
   <meta property="og:title" content="HeimaEden Payout Reconciler — Flat-Rate Shopify Payments Reconciliation" />
-  <meta property="og:description" content="Exact-cent two-layer payout reconciliation for Shopify Payments. Unlimited orders for $15/mo flat, 14-day free trial, zero accounting OAuth risk, zero buyer PII." />
+  <meta property="og:description" content="Exact-cent two-layer payout reconciliation for Shopify Payments. Free plan + Pro $15/mo or $144/yr (14-day Pro trial), unlimited orders, zero accounting OAuth risk, zero buyer PII." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://heimaeden.com/payout-reconciler/" />
   <style>
@@ -295,14 +295,14 @@
 
   <main>
     <section class="hero">
-      <span class="pill">Flat-Rate $15/mo &bull; Unlimited Orders &bull; 14-Day Free Trial</span>
+      <span class="pill">Live on Shopify App Store &bull; Free Plan &bull; Pro $15/mo or $144/yr (14-Day Pro Trial)</span>
       <h1>Match every Shopify Payments bank deposit to the exact cent.</h1>
       <p class="lead">
         Sync up to 12 months of Shopify Payments payouts automatically, verify every bank deposit with a transparent two-layer ledger engine, and export balanced reports for <strong>Excel</strong>, <strong>Xero</strong>, and <strong>QuickBooks Online</strong> — without risky accounting OAuth write access or BFCM order-tier price jumps.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" id="demo-cta" href="/payout-reconciler/tool/?demo=1">Try a free demo · No signup</a>
-        <a class="btn btn-secondary" id="primary-install-cta" href="mailto:support@heimaeden.com?subject=Early%20Access%20%E2%80%94%20HeimaEden%20Payout%20Reconciler">Request Early Access (In Shopify Review)</a>
+        <a class="btn btn-primary" id="primary-install-cta" href="https://apps.shopify.com/payout-reconciler-1" target="_blank" rel="noopener">Install Free on Shopify App Store ↗</a>
+        <a class="btn btn-secondary" id="demo-cta" href="/payout-reconciler/tool/?demo=1">Try a free demo · No signup</a>
         <a class="btn btn-secondary" href="#samples">Download Sample Export Pack</a>
       </div>
       <div class="trust-strip">
@@ -436,17 +436,21 @@
   </footer>
 
   <script>
-    // Single constant to swap in the live Shopify App Store URL once approved:
-    const APP_STORE_URL = "";
+    // Official live Shopify App Store URL (mirrors the static HTML href for no-JS fallback):
+    const APP_STORE_URL = "https://apps.shopify.com/payout-reconciler-1";
     if (APP_STORE_URL) {
       const cta = document.getElementById("primary-install-cta");
       if (cta) {
         const demo = document.getElementById("demo-cta");
-        demo.className = "btn btn-secondary";
+        if (demo) {
+          demo.className = "btn btn-secondary";
+          demo.before(cta);
+        }
         cta.className = "btn btn-primary";
-        demo.before(cta);
         cta.href = APP_STORE_URL;
-        cta.textContent = "Install on Shopify App Store (14-Day Free Trial)";
+        cta.target = "_blank";
+        cta.rel = "noopener";
+        cta.textContent = "Install Free on Shopify App Store ↗";
       }
     }
 

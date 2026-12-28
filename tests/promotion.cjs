@@ -106,16 +106,35 @@ async function verify(browser) {
     assert.deepEqual((await calls()).filter(u => u.startsWith("/signals/classsnip/")).sort(),
       events.map(e => `/signals/classsnip/${channel}/${e}.txt`).sort());
   }
+  const shopifyUrl = "https://apps.shopify.com/payout-reconciler-1";
+  await page.goto(origin + "/");
+  assert.ok((await page.locator('a.studio-card[href="/payout-reconciler/"]').textContent()).includes("Live on Shopify App Store"));
   await page.goto(origin + "/?" + utm(channels.hn));
   await page.locator('a.studio-card[href*="/classsnip/"]').click();
   assert.ok((await calls()).includes("/signals/classsnip/hn/view.txt"));
   await page.goto(origin + "/products/");
+  assert.equal(await page.locator(`#shopify-apps a[href="${shopifyUrl}"]`).count(), 1);
+  assert.ok((await page.locator("#shopify-apps .hm-badge-live").textContent()).includes("Live on Shopify App Store"));
+  assert.equal(await page.locator('#shopify-apps a[href="/payout-reconciler/tool/"]').count(), 1);
   await page.locator('[data-product="tabdock"] ' + store).click();
   assert.deepEqual(await calls(), ["/signals/tabdock-store.txt"]);
   await page.goto(origin + "/payout-reconciler/");
+  assert.equal(await page.locator("#primary-install-cta").getAttribute("href"), shopifyUrl);
   await page.locator("#primary-install-cta").click();
   await page.locator("a[download]").first().click();
-  assert.deepEqual(await calls(), ["/signals/early-access.txt", "/signals/export.txt"]);
+  assert.deepEqual(await calls(), ["/signals/shopify-store.txt", "/signals/export.txt"]);
+  const noJsContext = await browser.newContext({javaScriptEnabled: false, serviceWorkers: "block"});
+  await noJsContext.route("**/*", async route => {
+    const url = new URL(route.request().url());
+    if (url.origin !== origin) return route.abort();
+    const file = path.join(root, url.pathname, url.pathname.endsWith("/") ? "index.html" : "");
+    return fs.existsSync(file) ? route.fulfill({path: file}) : route.abort();
+  });
+  const noJsPage = await noJsContext.newPage();
+  await noJsPage.goto(origin + "/payout-reconciler/");
+  assert.equal(await noJsPage.locator("#primary-install-cta").getAttribute("href"), shopifyUrl);
+  assert.ok(await noJsPage.locator("#primary-install-cta").isVisible());
+  await noJsContext.close();
   assert.deepEqual(errors, []);
   console.log("Both products, all channel paths, CTA links, deduplication, legacy events and privacy checks passed.");
 }
