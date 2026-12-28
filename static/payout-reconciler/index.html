@@ -351,7 +351,7 @@
       </div>
       <div class="callout">
         <strong>Standard Accounting Workflow (Shopify Clearing Account):</strong>
-        Each Xero and QBO journal debits <code>Shopify Clearing Account</code> (illustrative Xero code <code>800</code>) for the payout net amount. When the bank deposit arrives in your bank feed, compare the amount and match it to <code>Shopify Clearing Account</code> after reviewing any flagged differences or <code>Unallocated / Other</code> lines.
+        Each Xero and QBO journal posts the net payout amount to <code>Shopify Clearing Account</code> (illustrative Xero code <code>800</code>) according to its sign — debiting the clearing account for positive net payouts and crediting it for negative net payouts. When the matching bank transfer appears in your bank feed, compare the amount and match it to <code>Shopify Clearing Account</code> after reviewing any flagged differences or <code>Unallocated / Other</code> lines.
       </div>
     </section>
 
@@ -412,7 +412,7 @@
     <section class="section">
       <h2>Frequently Asked Questions</h2>
       <p><strong>Does this app connect to QuickBooks Online or Xero via OAuth to push entries automatically?</strong><br />
-      No — by design. Many merchants and bookkeepers prefer not to grant third-party apps write access to a live general ledger. We export Excel, Xero Manual Journal CSV, QuickBooks Online Journal Entry CSV, and Generic CSV files for manual review and import. Xero requires your organization's valid numeric account codes and confirmed tax rate; QBO requires matching account names. Note that custom account override fields are currently shared across exports rather than configured separately per platform.</p>
+      No — by design. Many merchants and bookkeepers prefer not to grant third-party apps write access to a live general ledger. We export Excel, Xero Manual Journal CSV, QuickBooks Online Journal Entry CSV, and Generic CSV files for manual review and import. Xero requires valid account codes from your organization's Chart of Accounts and a confirmed tax rate (verify in Xero's import preview); QBO requires matching account names. Note that custom account override fields are currently shared across exports rather than configured separately per platform.</p>
 
       <p><strong>How far back do payouts and order breakdowns go, and how do monthly exports work?</strong><br />
       The app queries up to 365 days of available Shopify Payments payouts, but Shopify's default <code>read_orders</code> scope only covers orders created in the last 60 days. Older or unavailable order/refund details, gift-card splits, or cross-period remainders are placed in <code>Unallocated / Other</code> for manual review. Monthly exports include synced payouts (default <code>PAID</code> status) grouped by payout date rather than guaranteeing a complete calendar sales month; mixed-currency payouts must be separated for Xero/QBO journal exports (the current UI does not include a currency selector).</p>

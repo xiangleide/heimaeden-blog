@@ -64,8 +64,8 @@
     <h2>Step 1: Create One "Shopify Clearing Account"</h2>
     <p>In your Chart of Accounts (Xero or QuickBooks Online), add a single Current Asset / Bank Clearing account named <code>Shopify Clearing Account</code>. Why? Because your bank feed already imports the net cash deposit from Shopify. If your journal debited your checking account directly, you would double-count cash.</p>
     <ul>
-      <li><strong>The Journal Entry</strong> records Gross Sales, Shipping, Sales Tax, Discounts, Refunds, Processing Fees, and <strong>Debits</strong> <code>Shopify Clearing Account</code> for the exact net payout amount.</li>
-      <li><strong>The Bank Feed</strong> receives the real bank deposit from Shopify and categorizes/matches it as a <strong>Credit</strong> to <code>Shopify Clearing Account</code>.</li>
+      <li><strong>The Journal Entry</strong> records Gross Sales, Shipping, Sales Tax, Discounts, Refunds, Processing Fees, and posts the net payout amount to <code>Shopify Clearing Account</code> according to its sign (<strong>Debit</strong> for positive net payouts, <strong>Credit</strong> for negative net payouts).</li>
+      <li><strong>The Bank Feed</strong> receives the matching bank deposit (or withdrawal on a negative payout) from Shopify and matches it against <code>Shopify Clearing Account</code> in the opposite direction.</li>
       <li><strong>Result:</strong> When payout totals match your bank deposit and any flagged or unallocated items are reviewed, <code>Shopify Clearing Account</code> nets to <code>0.00</code>, giving you a clear reconciliation trail.</li>
     </ul>
 
@@ -79,7 +79,7 @@ Shopify Payout #9900001001,2026-12-03,Sales Tax Collected,820,Tax Exempt,-26.40
 Shopify Payout #9900001001,2026-12-03,Refunds,205,Tax Exempt,64.80
 Shopify Payout #9900001001,2026-12-03,Processing Fees,404,Tax Exempt,10.21
 Shopify Payout #9900001001,2026-12-03,Net Payout Clearing,800,Tax Exempt,256.39</code></pre>
-    <p><em>Tip:</em> In Xero Manual Journal CSVs, credits are negative numbers and debits are positive numbers, and every journal's <code>*Amount</code> column must sum to <code>0.00</code>. Xero requires numeric account codes from your organization's Chart of Accounts (not account names).</p>
+    <p><em>Tip:</em> In Xero Manual Journal CSVs, credits are negative numbers and debits are positive numbers, and every journal's <code>*Amount</code> column must sum to <code>0.00</code>. Xero requires valid account codes from your organization's Chart of Accounts (letters, numbers, or symbols per Xero's rules — not display names).</p>
 
     <h2>Step 3: QuickBooks Online Journal Entry CSV Format</h2>
     <p>QuickBooks Online natively imports multi-line journal entries via <em>Settings &#9881; &rarr; Import Data &rarr; Journal Entries</em>. Group all lines of a payout under the same <code>Journal No.</code> and <code>Journal Date</code>, with separate <code>Debits</code> and <code>Credits</code> columns that sum to the exact same total.</p>
