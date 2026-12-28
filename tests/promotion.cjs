@@ -113,16 +113,33 @@ async function verify(browser) {
   await page.locator('a.studio-card[href*="/classsnip/"]').click();
   assert.ok((await calls()).includes("/signals/classsnip/hn/view.txt"));
   await page.goto(origin + "/products/");
-  assert.equal(await page.locator(`#shopify-apps a[href="${shopifyUrl}"]`).count(), 1);
+  const catalogShopify = page.locator(`#shopify-apps a[href="${shopifyUrl}"]`);
+  assert.equal(await catalogShopify.count(), 1);
   assert.ok((await page.locator("#shopify-apps .hm-badge-live").textContent()).includes("Live on Shopify App Store"));
   assert.equal(await page.locator('#shopify-apps a[href="/payout-reconciler/tool/"]').count(), 1);
   await page.locator('[data-product="tabdock"] ' + store).click();
-  assert.deepEqual(await calls(), ["/signals/tabdock-store.txt"]);
+  await catalogShopify.click();
+  assert.equal(new URL(await catalogShopify.getAttribute("href")).search, "");
+  assert.deepEqual(await calls(), ["/signals/tabdock-store.txt", "/signals/shopify-store.txt"]);
   await page.goto(origin + "/payout-reconciler/");
   assert.equal(await page.locator("#primary-install-cta").getAttribute("href"), shopifyUrl);
   await page.locator("#primary-install-cta").click();
   await page.locator("a[download]").first().click();
   assert.deepEqual(await calls(), ["/signals/shopify-store.txt", "/signals/export.txt"]);
+  await page.goto(origin + "/payout-reconciler/a2x-alternative/");
+  const a2xShopify = page.locator(`a[href="${shopifyUrl}"]`);
+  assert.equal(await a2xShopify.count(), 1);
+  await a2xShopify.click();
+  assert.equal(new URL(await a2xShopify.getAttribute("href")).search, "");
+  assert.deepEqual(await calls(), ["/signals/shopify-store.txt"]);
+  for (const pagePath of ["/products/", "/payout-reconciler/a2x-alternative/"]) {
+    for (const opt of ["globalPrivacyControl", "doNotTrack", ""]) {
+      const target = (opt ? origin : "http://localhost") + pagePath + (opt ? "?opt=" + opt : "");
+      await page.goto(target);
+      await page.locator(`a[href="${shopifyUrl}"]`).click();
+      assert.deepEqual(await calls(), []);
+    }
+  }
   const noJsContext = await browser.newContext({javaScriptEnabled: false, serviceWorkers: "block"});
   await noJsContext.route("**/*", async route => {
     const url = new URL(route.request().url());
@@ -131,9 +148,15 @@ async function verify(browser) {
     return fs.existsSync(file) ? route.fulfill({path: file}) : route.abort();
   });
   const noJsPage = await noJsContext.newPage();
-  await noJsPage.goto(origin + "/payout-reconciler/");
-  assert.equal(await noJsPage.locator("#primary-install-cta").getAttribute("href"), shopifyUrl);
-  assert.ok(await noJsPage.locator("#primary-install-cta").isVisible());
+  for (const [p, sel] of [
+    ["/payout-reconciler/", "#primary-install-cta"],
+    ["/products/", `#shopify-apps a[href="${shopifyUrl}"]`],
+    ["/payout-reconciler/a2x-alternative/", `a[href="${shopifyUrl}"]`]
+  ]) {
+    await noJsPage.goto(origin + p);
+    assert.equal(await noJsPage.locator(sel).getAttribute("href"), shopifyUrl);
+    assert.ok(await noJsPage.locator(sel).isVisible());
+  }
   await noJsContext.close();
   assert.deepEqual(errors, []);
   console.log("Both products, all channel paths, CTA links, deduplication, legacy events and privacy checks passed.");

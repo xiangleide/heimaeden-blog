@@ -73,7 +73,8 @@
       const event = link.hostname === "www.creem.io" ? "pro" : "store";
       count(product + "-" + event);
       if (product === page) mark(event);
-    } else if (link.id === "primary-install-cta") {
+    } else if (link.id === "primary-install-cta" ||
+        (link.origin === "https://apps.shopify.com" && link.pathname.replace(/\/$/, "") === "/payout-reconciler-1")) {
       count(link.protocol === "mailto:" ? "early-access" : "shopify-store");
     } else if (link.pathname.startsWith("/payout-reconciler/samples/")) {
       count("export");
